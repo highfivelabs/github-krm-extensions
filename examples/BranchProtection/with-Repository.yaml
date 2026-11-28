@@ -11,18 +11,17 @@ spec:
   description: first
   has_wiki: false
 ---
-apiVersion: repository.github.hfl.dev/v1alpha1
-kind: RepositoryPullRequest
+apiVersion: branch.github.hfl.dev/v1alpha1
+kind: BranchProtection
 metadata:
-  name: example-repositorypullrequest
+  name: example-branchprotection
   namespace: default
 spec:
-  owner: <org>
-  head: example-repositorypullrequest
-  base: main
-  title: example-repositorypullrequest
-  body: first
+  pattern: example-branchprotection/*
+  requiresLinearHistory: false
+  allowsDeletions: false
   fieldRefs:
-    repo:
+    repositoryId:
       kind: Repository
       name: example-repository
+      fieldPath: status.atProvider.node_id
