@@ -1,22 +1,47 @@
 # Upjet references that gen/examples.py (krm-rest-runtime) would turn into
 # examples/<Kind>/with-<Target>.yaml, but that don't hold here, with why.
-# Each such example takes the target's status.id (Upjet's default
-# extractor, the target's external name); these fields take something else.
 upjet:
+  ActionsSecret: >-
+    its sealed value needs the repository's Actions public key, which the
+    fake API doesn't serve (the hook answers "public key: not found").
+  ActionsEnvironmentSecret: >-
+    its sealed value needs the environment's Actions public key, which the
+    fake API doesn't serve.
+  CodespacesSecret: >-
+    its sealed value needs the repository's Codespaces public key, which
+    the fake API doesn't serve.
   ActionsOrganizationSecretRepository: >-
-    secretName is the secret's name, but ActionsOrganizationSecret is an
-    upsert named by its own spec.secretName and has no status.id; its sealed
-    value also needs the organization's public key, which the fake API
-    doesn't serve.
+    its ActionsOrganizationSecret's sealed value needs the organization's
+    public key, which the fake API doesn't serve.
+  RepositoryCustomProperty: >-
+    the fake API holds no /repos/{owner}/{repo}/properties/values for a
+    repository it made, so the value's read answers not found; GitHub also
+    needs the organization's property defined first (the live test makes
+    one).
+  ActionsOrganizationVariableRepository: >-
+    the variable's example has visibility private, and GitHub answers 409
+    to setting a variable's selected repositories unless its visibility is
+    selected. The fake takes it.
   CodespacesOrganizationSecretRepositories: >-
-    secretName is the secret's name, but CodespacesOrganizationSecret is an
-    upsert named by its own spec.secretName and has no status.id.
-  BranchProtection: >-
-    repositoryId is the repository's GraphQL node ID
-    (createBranchProtectionRule), but Repository's status.id is its name
-    (Upjet's external name). The fake takes any string; GitHub doesn't. The
-    live test reads the repository's node_id instead.
-  TeamSettings: >-
-    teamId is the team's GraphQL node ID (node(id:)), but Team's status.id
-    is its slug. The fake takes any string; GitHub doesn't. The live test
-    reads the team's node_id instead.
+    the secret's example has visibility all, and GitHub answers 409 to
+    setting a secret's selected repositories unless its visibility is
+    selected. The fake takes it.
+  BranchDefault: >-
+    default_branch names a branch that the example's repository doesn't
+    have (it is made empty), which GitHub refuses. The fake takes it.
+  BranchProtectionV3: >-
+    it protects main, which the example's repository (made empty) doesn't
+    have; GitHub answers branch not found. The fake takes it.
+  Release: >-
+    GitHub makes no release in an empty repository, and the example's
+    repository is made empty. The fake takes it.
+  RepositoryPullRequest: >-
+    head names a branch that the example's repository (made empty) doesn't
+    have, which GitHub refuses. The fake takes it.
+  RepositoryCollaborator: >-
+    permission is a placeholder (example-permission); GitHub takes only
+    pull, triage, push, maintain, admin or a custom role's name. The fake
+    takes it.
+  RepositoryPagesSite: >-
+    it sends no source or build_type, and the example's repository is made
+    empty with no branch to publish; GitHub refuses it. The fake takes it.

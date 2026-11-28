@@ -1,0 +1,12 @@
+service,resources_total,resources_official,resources_ours_beyond,pct_covered
+agents,2,0,0,0.0
+app,1,0,0,0.0
+enterprises,9,0,4,44.4
+gists,3,0,0,0.0
+notifications,2,0,0,0.0
+organizations,3,0,0,0.0
+orgs,65,0,25,38.5
+repos,61,0,30,49.2
+teams,3,0,2,66.7
+user,13,0,4,30.8
+users,3,0,0,0.0

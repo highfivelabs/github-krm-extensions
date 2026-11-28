@@ -1185,6 +1185,7 @@ kinds:
     draft: true
     events_url: https://example.com/
     html_url: https://example.com/
+    id: 1
     issue_dependencies_summary:
       blocked_by: 1
       blocking: 1
@@ -1434,6 +1435,7 @@ kinds:
       type: User
       url: https://api.github.com/users/octocat
     default: true
+    id: 208045946
     node_id: MDU6TGFiZWwyMDgwNDU5NDY=
     url: https://api.github.com/repositories/42/labels/bug
   readiness: live
@@ -2305,6 +2307,7 @@ kinds:
       type: User
       url: https://api.github.com/users/octocat
     html_url: https://github.com/octocat/Hello-World/milestones/v1.0
+    id: 1002604
     labels_url: https://api.github.com/repos/octocat/Hello-World/milestones/1/labels
     node_id: MDk6TWlsZXN0b25lMTAwMjYwNA==
     open_issues: 4
@@ -2474,6 +2477,7 @@ kinds:
     deletions: 3
     diff_url: https://github.com/octocat/Hello-World/pull/1347.diff
     html_url: https://github.com/octocat/Hello-World/pull/1347
+    id: 1
     issue_url: https://api.github.com/repos/octocat/Hello-World/issues/1347
     labels: []
     locked: true
