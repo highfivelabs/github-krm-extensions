@@ -13,6 +13,8 @@ import (
 var Vendor = &rest.Vendor{
 	Name:           "github",
 	DefaultBaseURL: "https://api.github.com",
+	// No AllowedHosts: GitHub is api.github.com or a GitHub Enterprise Server, at any host; under the
+	// "public" endpoint policy (--endpoints), any public https host.
 	CredentialKeys: []string{"token"},
 	Authorize:      func(r *http.Request, c map[string]string) { r.Header.Set("Authorization", "Bearer "+c["token"]) },
 	Headers:        map[string]string{"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},

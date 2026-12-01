@@ -5,7 +5,7 @@ go 1.27.0
 toolchain go1.27.4
 
 require (
-	github.com/highfivelabs/krm-rest-runtime v0.0.0-20261127010445-c36967c333b9
+	github.com/highfivelabs/krm-rest-runtime v0.0.0-20261201081721-9223c1bff7e3
 	golang.org/x/crypto v0.59.0
 )
 
