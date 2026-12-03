@@ -21,4 +21,8 @@ var Vendor = &rest.Vendor{
 	// The GraphQL kinds' endpoint is /graphql on api.github.com, and
 	// /api/graphql on GitHub Enterprise Server, whose REST API is /api/v3.
 	RESTPath: "/v3",
+	// GitHub allows a token 5,000 requests an hour (15,000 on GitHub
+	// Enterprise Cloud): 1.25 a second is 4,500. --api-qps names another,
+	// for an Enterprise Cloud organization or a GitHub Enterprise Server.
+	RateLimit: rest.RateLimit{QPS: 1.25, Burst: 20},
 }
