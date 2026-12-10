@@ -2,7 +2,6 @@ terraform: [github_branch]
 shape: upsert
 params:
   owner:
-    description: The account owner of the repository. The name is not case sensitive.
   repo:
   branch:
 fields:

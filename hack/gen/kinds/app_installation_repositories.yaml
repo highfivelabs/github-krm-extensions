@@ -4,7 +4,6 @@ shape: set
 params:
   installation_id:
     type: integer
-    description: The unique identifier of the installation.
 fields:
   repository_ids:
     type: array

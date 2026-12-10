@@ -50,15 +50,11 @@ spec:
             properties:
               ownerId:
                 type: string
-                description: The node ID of the enterprise (an IP allow list's owner) the entry belongs to.
               allowListValue:
-                description: An IP address or range of IP addresses in CIDR notation (Terraform's ip).
                 type: string
               name:
-                description: An optional name for the IP allow list entry.
                 type: string
               isActive:
-                description: Whether the entry is currently active.
                 type: boolean
                 default: true
               connectionRef:

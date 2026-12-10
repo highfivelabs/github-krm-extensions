@@ -50,20 +50,16 @@ spec:
             properties:
               org:
                 type: string
-                description: The organization name. The name is not case sensitive.
               team_slug:
                 type: string
-                description: The slug of the team name.
               members:
                 type: array
                 items:
                   type: object
                   properties:
                     login:
-                      description: The handle for the GitHub user account.
                       type: string
                     role:
-                      description: The role that this user should have in the team.
                       type: string
                       enum:
                       - member

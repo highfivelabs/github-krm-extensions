@@ -589,7 +589,7 @@ kinds:
     default_branch: master
     delete_branch_on_merge: false
     deployments_url: http://api.github.com/repos/octocat/Hello-World/deployments
-    description: This your first repo!
+    description: example-description
     disabled: true
     downloads_url: http://api.github.com/repos/octocat/Hello-World/downloads
     events_url: http://api.github.com/repos/octocat/Hello-World/events
@@ -622,7 +622,7 @@ kinds:
     languages_url: http://api.github.com/repos/octocat/Hello-World/languages
     license:
       key: mit
-      name: MIT License
+      name: example-name
       url: https://api.github.com/licenses/mit
       spdx_id: MIT
       node_id: MDc6TGljZW5zZW1pdA==
@@ -632,7 +632,7 @@ kinds:
     merges_url: http://api.github.com/repos/octocat/Hello-World/merges
     milestones_url: http://api.github.com/repos/octocat/Hello-World/milestones{/number}
     mirror_url: git:git.example.com/octocat/Hello-World
-    name: Team Environment
+    name: example-name
     node_id: MDEwOlJlcG9zaXRvcnkxMjk2MjY5
     notifications_url: http://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}
     open_issues: 1
@@ -1203,8 +1203,8 @@ kinds:
         html_url: https://github.com/octocat
         id: 1
         node_id: MDQ6VXNlcjE=
-      name: Probot Owners
-      description: The description of the app.
+      name: example-name
+      description: example-description
       external_url: https://example.com
       html_url: https://github.com/apps/super-ci
       created_at: '2017-07-08T16:18:44-04:00'
@@ -1266,7 +1266,7 @@ kinds:
       contents_url: http://api.github.com/repos/octocat/Hello-World/contents/{+path}
       contributors_url: http://api.github.com/repos/octocat/Hello-World/contributors
       deployments_url: http://api.github.com/repos/octocat/Hello-World/deployments
-      description: This your first repo!
+      description: example-description
       downloads_url: http://api.github.com/repos/octocat/Hello-World/downloads
       events_url: http://api.github.com/repos/octocat/Hello-World/events
       fork: true
@@ -1287,7 +1287,7 @@ kinds:
       languages_url: http://api.github.com/repos/octocat/Hello-World/languages
       merges_url: http://api.github.com/repos/octocat/Hello-World/merges
       milestones_url: http://api.github.com/repos/octocat/Hello-World/milestones{/number}
-      name: Team Environment
+      name: example-name
       notifications_url: http://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}
       owner:
         avatar_url: https://github.com/images/error/octocat_happy.gif
@@ -1338,7 +1338,7 @@ kinds:
       open_issues_count: 0
       license:
         key: mit
-        name: MIT License
+        name: example-name
         url: https://api.github.com/licenses/mit
         spdx_id: MIT
         node_id: MDc6TGljZW5zZW1pdA==
@@ -1479,7 +1479,7 @@ kinds:
       members_url: https://api.github.com/orgs/github/members{/member}
       public_members_url: https://api.github.com/orgs/github/public_members{/member}
       avatar_url: https://github.com/images/error/octocat_happy.gif
-      description: A great organization
+      description: example-description
     organization_url: https://api.github.com/orgs/octocat
     permissions:
       can_create_repository: true
@@ -1721,8 +1721,8 @@ kinds:
       node_id: MDQ6VGVhbTE=
       url: https://api.github.com/organizations/1/team/1
       members_url: https://api.github.com/organizations/1/team/1/members{/member}
-      name: Justice League
-      description: A great team.
+      name: example-name
+      description: example-description
       permission: admin
       html_url: https://github.com/orgs/rails/teams/core
       repositories_url: https://api.github.com/organizations/1/team/1/repos
@@ -2348,7 +2348,7 @@ kinds:
     html_url: https://example.com
     https_certificate:
       state: approved
-      description: Certificate is approved
+      description: example-description
       domains: []
     https_enforced: true
     pending_domain_unverified_at: '2000-01-01T00:00:00Z'
@@ -2421,7 +2421,7 @@ kinds:
         href: example-href
       self:
         href: example-href
-    active_lock_reason: too heated
+    active_lock_reason: example-active-lock-reason
     additions: 100
     assignee:
       avatar_url: https://github.com/images/error/octocat_happy.gif
@@ -2526,7 +2526,7 @@ kinds:
         subscriptions_url: https://api.github.com/users/octocat/subscriptions
         type: User
         url: https://api.github.com/users/octocat
-      description: Tracking milestone for version 1.0
+      description: example-description
       due_on: '2012-10-09T23:39:01Z'
       closed_at: '2013-02-12T13:22:01Z'
       id: 1002604
@@ -2800,7 +2800,7 @@ kinds:
     default_branch: master
     delete_branch_on_merge: false
     deployments_url: http://api.github.com/repos/octocat/Hello-World/deployments
-    description: This your first repo!
+    description: example-description
     disabled: true
     downloads_url: http://api.github.com/repos/octocat/Hello-World/downloads
     events_url: http://api.github.com/repos/octocat/Hello-World/events
@@ -2831,7 +2831,7 @@ kinds:
     languages_url: http://api.github.com/repos/octocat/Hello-World/languages
     license:
       key: mit
-      name: MIT License
+      name: example-name
       url: https://api.github.com/licenses/mit
       spdx_id: MIT
       node_id: MDc6TGljZW5zZW1pdA==
@@ -2839,7 +2839,7 @@ kinds:
     merges_url: http://api.github.com/repos/octocat/Hello-World/merges
     milestones_url: http://api.github.com/repos/octocat/Hello-World/milestones{/number}
     mirror_url: git:git.example.com/octocat/Hello-World
-    name: Team Environment
+    name: example-name
     network_count: 1
     node_id: MDEwOlJlcG9zaXRvcnkxMjk2MjY5
     notifications_url: http://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}
@@ -3528,7 +3528,6 @@ kinds:
       members_url: https://api.github.com/orgs/github/members{/member}
       public_members_url: https://api.github.com/orgs/github/public_members{/member}
       avatar_url: https://github.com/images/error/octocat_happy.gif
-      description: A great organization
       html_url: https://github.com/octocat
       has_organization_projects: true
       has_repository_projects: true
@@ -3547,7 +3546,6 @@ kinds:
       url: https://api.github.com/organizations/1/team/1
       members_url: https://api.github.com/organizations/1/team/1/members{/member}
       name: Justice League
-      description: A great team.
       permission: admin
       html_url: https://github.com/orgs/rails/teams/core
       repositories_url: https://api.github.com/organizations/1/team/1/repos

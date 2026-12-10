@@ -3,7 +3,6 @@ kind: IssueLabelSet
 shape: set
 params:
   owner:
-    description: The account owner of the repository. The name is not case sensitive.
   repo:
 fields:
   labels:
@@ -12,9 +11,9 @@ fields:
       type: object
       required: [name, color]
       properties:
-        name: {type: string, description: The name of the label.}
+        name: {type: string}
         color: {type: string}
-        description: {type: string, description: A short description of the label.}
+        description: {type: string}
 required: [labels]
 set: {field: labels, key: name, param: name}
 sample:

@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {repo} in /repos/{owner}/{repo}.
               default_branch:
-                description: Updates the default branch for this repository.
                 type: string
               connectionRef:
                 type: object

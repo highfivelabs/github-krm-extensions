@@ -52,13 +52,11 @@ spec:
                 type: string
                 description: Fills {enterprise} in /enterprises/{enterprise}/actions/permissions/workflow.
               default_workflow_permissions:
-                description: The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
                 type: string
                 enum:
                 - read
                 - write
               can_approve_pull_request_reviews:
-                description: Whether GitHub Actions can approve pull requests. Enabling this can be a security risk.
                 type: boolean
               connectionRef:
                 type: object

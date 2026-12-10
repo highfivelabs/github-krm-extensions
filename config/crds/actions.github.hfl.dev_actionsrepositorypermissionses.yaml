@@ -55,17 +55,14 @@ spec:
                 type: string
                 description: Fills {repo} in /repos/{owner}/{repo}/actions/permissions.
               enabled:
-                description: Whether GitHub Actions is enabled on the repository.
                 type: boolean
               allowed_actions:
-                description: The permissions policy that controls the actions and reusable workflows that are allowed to run.
                 type: string
                 enum:
                 - all
                 - local_only
                 - selected
               sha_pinning_required:
-                description: Whether actions must be pinned to a full-length commit SHA.
                 type: boolean
               connectionRef:
                 type: object

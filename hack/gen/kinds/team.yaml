@@ -17,15 +17,12 @@ params:
 fields:
   description:
     type: string
-    description: The description of the team.
   maintainers:
     type: array
-    description: List GitHub usernames for organization members who will become team maintainers.
     items:
       type: string
   name:
     type: string
-    description: The name of the team.
   notification_setting:
     type: string
     enum:
@@ -33,14 +30,10 @@ fields:
     - notifications_disabled
   parent_team_id:
     type: integer
-    description: The ID of a team to set as the parent team.
   parent_team_slug:
     type: string
-    description: The slug of a team to set as the parent team. Ignored when `parent_team_id` is also provided.
   permission:
     type: string
-    description: '**Closing down notice**. The permission that new repositories will be added to the team
-      with when none is specified.'
     enum:
     - pull
     - push
@@ -51,8 +44,6 @@ fields:
     - closed
   repo_names:
     type: array
-    description: The full name (e.g., "organization-name/repository-name") of repositories to add the
-      team to.
     items:
       type: string
 required:
@@ -85,7 +76,6 @@ serverFields:
     members_url: https://api.github.com/orgs/github/members{/member}
     public_members_url: https://api.github.com/orgs/github/public_members{/member}
     avatar_url: https://github.com/images/error/octocat_happy.gif
-    description: A great organization
     html_url: https://github.com/octocat
     has_organization_projects: true
     has_repository_projects: true
@@ -104,7 +94,6 @@ serverFields:
     url: https://api.github.com/organizations/1/team/1
     members_url: https://api.github.com/organizations/1/team/1/members{/member}
     name: Justice League
-    description: A great team.
     permission: admin
     html_url: https://github.com/orgs/rails/teams/core
     repositories_url: https://api.github.com/organizations/1/team/1/repos

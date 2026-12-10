@@ -50,83 +50,59 @@ spec:
             properties:
               repositoryId:
                 type: string
-                description: The repository's node ID (node_id in the REST API's repository).
               pattern:
-                description: Identifies the protection rule pattern (Terraform's pattern).
                 type: string
               allowsDeletions:
-                description: Allow the branch to be deleted (allows_deletions).
                 type: boolean
               allowsForcePushes:
-                description: Allow force pushes on the branch (allows_force_pushes).
                 type: boolean
               blocksCreations:
-                description: Restrict pushes that create matching branches (restrict_pushes.blocks_creations).
                 type: boolean
               dismissesStaleReviews:
-                description: Dismiss approved reviews automatically when a new commit is pushed (dismiss_stale_reviews).
                 type: boolean
               isAdminEnforced:
-                description: Enforce the rule for repository administrators too (enforce_admins).
                 type: boolean
               lockBranch:
-                description: Make the branch read-only, preventing any pushes to it (lock_branch).
                 type: boolean
               requireLastPushApproval:
-                description: The most recent push must be approved by someone other than the last pusher (require_last_push_approval).
                 type: boolean
               requiredApprovingReviewCount:
-                description: Number of approvals a pull request needs, 0-6 (required_approving_review_count).
                 type: integer
               requiredStatusCheckContexts:
-                description: The status checks to require in order to merge into this branch (required_status_checks.contexts).
                 type: array
                 items:
                   type: string
               requiresApprovingReviews:
-                description: Require approving reviews on pull requests (required_pull_request_reviews).
                 type: boolean
               requiresCodeOwnerReviews:
-                description: Require an approved review in pull requests including files with a designated code owner (require_code_owner_reviews).
                 type: boolean
               requiresCommitSignatures:
-                description: Require all commits to be signed (require_signed_commits).
                 type: boolean
               requiresConversationResolution:
-                description: Require all conversations on code to be resolved before a pull request can be merged (require_conversation_resolution).
                 type: boolean
               requiresLinearHistory:
-                description: Prevent anyone from pushing merge commits to the branch (required_linear_history).
                 type: boolean
               requiresStatusChecks:
-                description: Require status checks to pass before merging (required_status_checks).
                 type: boolean
               requiresStrictStatusChecks:
-                description: Require branches to be up to date before merging (required_status_checks.strict).
                 type: boolean
               restrictsPushes:
-                description: Restrict who can push to matching branches (restrict_pushes).
                 type: boolean
               restrictsReviewDismissals:
-                description: Restrict who can dismiss pull request reviews (restrict_dismissals).
                 type: boolean
               pushActorIds:
-                description: Node IDs of the users, teams and apps that may push to the branch (restrict_pushes.push_allowances, as IDs).
                 type: array
                 items:
                   type: string
               reviewDismissalActorIds:
-                description: Node IDs of the users, teams and apps that may dismiss reviews (dismissal_restrictions, as IDs).
                 type: array
                 items:
                   type: string
               bypassPullRequestActorIds:
-                description: Node IDs of the users, teams and apps that may bypass pull request requirements (pull_request_bypassers, as IDs).
                 type: array
                 items:
                   type: string
               bypassForcePushActorIds:
-                description: Node IDs of the users, teams and apps that may bypass force push restrictions (force_push_bypassers, as IDs).
                 type: array
                 items:
                   type: string

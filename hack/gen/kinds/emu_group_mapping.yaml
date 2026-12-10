@@ -2,9 +2,7 @@ terraform: [github_emu_group_mapping]
 shape: upsert
 params:
   org:
-    description: The organization name. The name is not case sensitive.
   team_slug:
-    description: The slug of the team name.
   group_id:
     type: integer
     inBody: true

@@ -50,7 +50,6 @@ spec:
             properties:
               owner:
                 type: string
-                description: The account owner of the repository. The name is not case sensitive.
               repo:
                 type: string
               branch:

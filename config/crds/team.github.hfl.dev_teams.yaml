@@ -51,15 +51,12 @@ spec:
               org:
                 type: string
               description:
-                description: The description of the team.
                 type: string
               maintainers:
-                description: List GitHub usernames for organization members who will become team maintainers.
                 type: array
                 items:
                   type: string
               name:
-                description: The name of the team.
                 type: string
               notification_setting:
                 type: string
@@ -67,13 +64,10 @@ spec:
                 - notifications_enabled
                 - notifications_disabled
               parent_team_id:
-                description: The ID of a team to set as the parent team.
                 type: integer
               parent_team_slug:
-                description: The slug of a team to set as the parent team. Ignored when `parent_team_id` is also provided.
                 type: string
               permission:
-                description: "**Closing down notice**. The permission that new repositories will be added to the team with when none is specified."
                 type: string
                 enum:
                 - pull
@@ -84,7 +78,6 @@ spec:
                 - secret
                 - closed
               repo_names:
-                description: The full name (e.g., "organization-name/repository-name") of repositories to add the team to.
                 type: array
                 items:
                   type: string

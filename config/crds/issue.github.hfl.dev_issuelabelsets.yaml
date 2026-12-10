@@ -50,7 +50,6 @@ spec:
             properties:
               owner:
                 type: string
-                description: The account owner of the repository. The name is not case sensitive.
               repo:
                 type: string
               labels:
@@ -59,12 +58,10 @@ spec:
                   type: object
                   properties:
                     name:
-                      description: The name of the label.
                       type: string
                     color:
                       type: string
                     description:
-                      description: A short description of the label.
                       type: string
                   required:
                   - color
