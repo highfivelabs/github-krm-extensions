@@ -61,10 +61,12 @@ spec:
                 - all
                 - private
                 - selected
+                description: Which of the organization's repositories can use it; with selected, only those in selected_repository_ids.
               selected_repository_ids:
                 type: array
                 items:
                   type: integer
+                description: "The repositories that can use it. Only with visibility: selected."
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

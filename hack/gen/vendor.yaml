@@ -208,3 +208,39 @@ hardBlocks:
     An action (accept an invitation: `PATCH /user/repository_invitations/{invitation_id}`),
     not a resource to keep in a state: the invitation is gone once accepted, and nothing
     reads or undoes the acceptance.
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  ActionsOrganizationWorkflowPermissions:
+    spec.can_approve_pull_request_reviews: 'Whether GitHub Actions may approve pull requests. Turning it on is a security risk: a workflow can then approve changes.'
+  EnterpriseActionsWorkflowPermissions:
+    spec.can_approve_pull_request_reviews: 'Whether GitHub Actions may approve pull requests. Turning it on is a security risk: a workflow can then approve changes.'
+  WorkflowRepositoryPermissions:
+    spec.can_approve_pull_request_reviews: 'Whether GitHub Actions may approve pull requests. Turning it on is a security risk: a workflow can then approve changes.'
+  ActionsEnvironmentSecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
+  ActionsOrganizationSecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
+    spec.visibility: Which of the organization's repositories can use it; with selected, only those in selected_repository_ids.
+    spec.selected_repository_ids: 'The repositories that can use it. Only with visibility: selected.'
+  ActionsSecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
+  CodespacesOrganizationSecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
+  CodespacesSecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
+  CodespacesUserSecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
+  DependabotOrganizationSecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
+  DependabotSecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
+  ActionsOrganizationVariable:
+    spec.visibility: Which of the organization's repositories can use it; with selected, only those in selected_repository_ids.
+    spec.selected_repository_ids: 'The repositories that can use it. Only with visibility: selected.'
+  BranchProtectionV3:
+    spec.required_status_checks: Set null to turn this protection off.
+    spec.enforce_admins: Set null to turn this protection off.
+    spec.required_pull_request_reviews: Set null to turn this protection off.
+    spec.restrictions: Set null to turn this protection off. Restrictions apply to organization-owned repositories only.

@@ -81,9 +81,11 @@ spec:
                 required:
                 - contexts
                 - strict
+                description: Set null to turn this protection off.
               enforce_admins:
                 nullable: true
                 type: boolean
+                description: Set null to turn this protection off.
               required_pull_request_reviews:
                 nullable: true
                 type: object
@@ -126,6 +128,7 @@ spec:
                         type: array
                         items:
                           type: string
+                description: Set null to turn this protection off.
               restrictions:
                 nullable: true
                 type: object
@@ -145,6 +148,7 @@ spec:
                 required:
                 - teams
                 - users
+                description: Set null to turn this protection off. Restrictions apply to organization-owned repositories only.
               required_linear_history:
                 type: boolean
               allow_force_pushes:

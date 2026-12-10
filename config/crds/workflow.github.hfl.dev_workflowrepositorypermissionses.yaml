@@ -61,6 +61,7 @@ spec:
                 - write
               can_approve_pull_request_reviews:
                 type: boolean
+                description: "Whether GitHub Actions may approve pull requests. Turning it on is a security risk: a workflow can then approve changes."
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
