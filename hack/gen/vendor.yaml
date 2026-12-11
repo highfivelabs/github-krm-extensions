@@ -244,3 +244,12 @@ describe:
     spec.enforce_admins: Set null to turn this protection off.
     spec.required_pull_request_reviews: Set null to turn this protection off.
     spec.restrictions: Set null to turn this protection off. Restrictions apply to organization-owned repositories only.
+    spec.allow_force_pushes: true lets anyone with write access force push; false (default) or null blocks it.
+    spec.required_pull_request_reviews.required_approving_review_count: 1 to 6 approvals; 0 requires none.
+    spec.required_status_checks.contexts: 'Deprecated by GitHub: use checks.'
+    spec.required_status_checks.checks[].app_id: The App that must report the check. Unset, GitHub picks the App that last reported it, or any if none did; -1 accepts any.
+  Issue:
+    spec.assignees: Silently dropped on a new issue without push access.
+    spec.labels: Silently dropped on a new issue without push access.
+    spec.type: Silently dropped on a new issue without push access.
+    spec.issue_field_values: Needs issue fields enabled for the repository owner; otherwise silently dropped.

@@ -67,6 +67,7 @@ spec:
                     type: array
                     items:
                       type: string
+                    description: "Deprecated by GitHub: use checks."
                   checks:
                     type: array
                     items:
@@ -76,6 +77,7 @@ spec:
                           type: string
                         app_id:
                           type: integer
+                          description: The App that must report the check. Unset, GitHub picks the App that last reported it, or any if none did; -1 accepts any.
                       required:
                       - context
                 required:
@@ -111,6 +113,7 @@ spec:
                     type: boolean
                   required_approving_review_count:
                     type: integer
+                    description: 1 to 6 approvals; 0 requires none.
                   require_last_push_approval:
                     type: boolean
                   bypass_pull_request_allowances:
@@ -154,6 +157,7 @@ spec:
               allow_force_pushes:
                 nullable: true
                 type: boolean
+                description: true lets anyone with write access force push; false (default) or null blocks it.
               allow_deletions:
                 type: boolean
               block_creations:

@@ -69,10 +69,12 @@ spec:
                 type: array
                 items:
                   x-kubernetes-preserve-unknown-fields: true
+                description: Silently dropped on a new issue without push access.
               assignees:
                 type: array
                 items:
                   type: string
+                description: Silently dropped on a new issue without push access.
               issue_field_values:
                 type: array
                 items:
@@ -85,9 +87,11 @@ spec:
                   required:
                   - field_id
                   - value
+                description: Needs issue fields enabled for the repository owner; otherwise silently dropped.
               type:
                 nullable: true
                 type: string
+                description: Silently dropped on a new issue without push access.
               parent_issue_id:
                 type: integer
               connectionRef:
