@@ -58,10 +58,8 @@ spec:
                 type: string
                 description: Fills {environment_name} in /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}.
               name:
-                description: The name of the variable.
                 type: string
               value:
-                description: The value of the variable.
                 type: string
               connectionRef:
                 type: object

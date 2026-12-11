@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {username} in /orgs/{org}/memberships/{username}.
               role:
-                description: "The role to give the user in the organization. Can be one of:  \n * `admin` - The user will become an owner of the organization.  \n * `member` - The user will become a non-owner member of the organization."
                 type: string
                 enum:
                 - admin

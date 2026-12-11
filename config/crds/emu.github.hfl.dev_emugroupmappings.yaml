@@ -50,10 +50,8 @@ spec:
             properties:
               org:
                 type: string
-                description: The organization name. The name is not case sensitive.
               team_slug:
                 type: string
-                description: The slug of the team name.
               group_id:
                 type: integer
               connectionRef:

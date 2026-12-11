@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {username} in /teams/{team_id}/memberships/{username}.
               role:
-                description: The role that this user should have in the team.
                 type: string
                 enum:
                 - member

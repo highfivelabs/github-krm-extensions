@@ -50,7 +50,6 @@ spec:
             properties:
               installation_id:
                 type: integer
-                description: The unique identifier of the installation.
               repository_ids:
                 type: array
                 items:

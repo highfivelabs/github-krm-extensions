@@ -50,21 +50,16 @@ spec:
             properties:
               teamId:
                 type: string
-                description: The team's node ID.
               enabled:
-                description: Turn on or off review request delegation for the team.
                 type: boolean
               algorithm:
-                description: The algorithm to use when assigning pull requests to team members.
                 type: string
                 enum:
                 - ROUND_ROBIN
                 - LOAD_BALANCE
               teamMemberCount:
-                description: The number of team members to assign to a pull request.
                 type: integer
               notifyTeam:
-                description: Whether to notify the entire team when at least one member is also assigned to the pull request.
                 type: boolean
               connectionRef:
                 type: object

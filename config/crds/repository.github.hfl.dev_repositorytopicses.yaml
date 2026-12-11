@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {repo} in /repos/{owner}/{repo}/topics.
               names:
-                description: An array of topics to add to the repository. Pass one or more topics to _replace_ the set of existing topics. Send an empty array (`[]`) to clear all topics from the repository. **Note:** Topic `names` will be saved as lowercase.
                 type: array
                 items:
                   type: string

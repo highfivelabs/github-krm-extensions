@@ -11,9 +11,7 @@ kind: TeamMembers
 shape: set
 params:
   org:
-    description: The organization name. The name is not case sensitive.
   team_slug:
-    description: The slug of the team name.
 fields:
   members:
     type: array
@@ -21,11 +19,10 @@ fields:
       type: object
       required: [login]
       properties:
-        login: {type: string, description: The handle for the GitHub user account.}
+        login: {type: string}
         role:
           type: string
           enum: [member, maintainer]
-          description: The role that this user should have in the team.
 required: [members]
 set: {field: members, key: login, param: username, readEach: {method: GET, path: "/orgs/{org}/teams/{team_slug}/memberships/{username}"}}
 sample:

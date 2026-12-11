@@ -52,23 +52,21 @@ spec:
                 type: string
                 description: Fills {org} in /orgs/{org}/actions/variables/{name}.
               name:
-                description: The name of the variable.
                 type: string
               value:
-                description: The value of the variable.
                 type: string
               visibility:
-                description: The type of repositories in the organization that can access the variable. `selected` means only the repositories specified by `selected_repository_ids` can access the variable.
                 type: string
                 enum:
                 - all
                 - private
                 - selected
+                description: Which of the organization's repositories can use it; with selected, only those in selected_repository_ids.
               selected_repository_ids:
-                description: An array of repository ids that can access the organization variable. You can only provide a list of repository ids when the `visibility` is set to `selected`.
                 type: array
                 items:
                   type: integer
+                description: "The repositories that can use it. Only with visibility: selected."
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

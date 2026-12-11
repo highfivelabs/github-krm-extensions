@@ -52,21 +52,18 @@ spec:
                 type: string
                 description: Fills {org} in /orgs/{org}/actions/permissions.
               enabled_repositories:
-                description: The policy that controls the repositories in the organization that are allowed to run GitHub Actions.
                 type: string
                 enum:
                 - all
                 - none
                 - selected
               allowed_actions:
-                description: The permissions policy that controls the actions and reusable workflows that are allowed to run.
                 type: string
                 enum:
                 - all
                 - local_only
                 - selected
               sha_pinning_required:
-                description: Whether actions must be pinned to a full-length commit SHA.
                 type: boolean
               connectionRef:
                 type: object

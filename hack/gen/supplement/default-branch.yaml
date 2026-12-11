@@ -10,17 +10,14 @@ paths:
     - name: owner
       in: path
       required: true
-      description: The account owner of the repository. The name is not case sensitive.
       schema:
         type: string
     - name: repo
       in: path
       required: true
-      description: The name of the repository without the `.git` extension. The name is not case sensitive.
       schema:
         type: string
     get:
-      summary: Get a repository (its default branch)
       operationId: repos/get
       responses:
         '200':
@@ -30,7 +27,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/repository-default-branch'
     patch:
-      summary: Update a repository (its default branch)
       operationId: repos/update
       requestBody:
         required: true
@@ -41,7 +37,6 @@ paths:
               properties:
                 default_branch:
                   type: string
-                  description: Updates the default branch for this repository.
               required:
               - default_branch
       responses:
@@ -58,5 +53,4 @@ components:
       properties:
         default_branch:
           type: string
-          description: The default branch of the repository.
           example: master

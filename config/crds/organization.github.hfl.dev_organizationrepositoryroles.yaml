@@ -54,11 +54,9 @@ spec:
               name:
                 type: string
               description:
-                description: A short description about who this role is for or what permissions it grants.
                 nullable: true
                 type: string
               base_role:
-                description: The system role from which this role inherits permissions.
                 type: string
                 enum:
                 - read

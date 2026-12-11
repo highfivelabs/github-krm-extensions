@@ -49,24 +49,18 @@ spec:
             type: object
             properties:
               enterprise_id:
-                description: The node ID of the enterprise the organization is made in.
                 type: string
               login:
-                description: The organization's login, its name in URLs (Terraform's name). It names the organization's profile too, as Terraform does, until name sets another.
                 type: string
               admin_logins:
-                description: The logins of the organization's administrators, named when it is made (not applied when changed later).
                 type: array
                 items:
                   type: string
               billing_email:
-                description: The email address billing receipts are sent to.
                 type: string
               name:
-                description: The organization's display name (Terraform's display_name).
                 type: string
               description:
-                description: The description of the organization.
                 type: string
               connectionRef:
                 type: object
