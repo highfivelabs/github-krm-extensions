@@ -2285,49 +2285,6 @@ kinds:
     updated_at: '2014-03-03T18:58:10Z'
     url: https://api.github.com/repos/octocat/Hello-World/milestones/1
   readiness: live
-- kind: RepositoryPagesSite
-  group: repository.github.hfl.dev
-  version: v1alpha1
-  plural: repositorypagessites
-  shape: upsert
-  create:
-    method: POST
-    path: /repos/{owner}/{repo}/pages
-  read:
-    method: GET
-    path: /repos/{owner}/{repo}/pages
-  update:
-    method: PUT
-    path: /repos/{owner}/{repo}/pages
-  delete:
-    method: DELETE
-    path: /repos/{owner}/{repo}/pages
-  caseInsensitive: *id001
-  params:
-  - name: owner
-    field: owner
-  - name: repo
-    field: repo
-  terraform:
-  - github_repository_pages
-  sample:
-    owner: example-owner
-    repo: example-repo
-  serverFields:
-    cname: example.com
-    custom_404: false
-    html_url: https://example.com
-    https_certificate:
-      state: approved
-      description: Certificate is approved
-      domains: []
-    https_enforced: true
-    pending_domain_unverified_at: '2000-01-01T00:00:00Z'
-    protected_domain_state: pending
-    public: true
-    status: built
-    url: https://api.github.com/repos/github/hello-world/pages
-  readiness: fake
 - kind: RepositoryPullRequest
   group: repository.github.hfl.dev
   version: v1alpha1
@@ -3506,6 +3463,41 @@ kinds:
   serverFields:
     enabled: false
     paused: false
+  readiness: fake
+- kind: RepositoryPagesSite
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorypagessites
+  shape: upsert
+  create:
+    method: POST
+    path: /repos/{owner}/{repo}/pages
+    request:
+      build_type: "{build_type}"
+      source: "{source}"
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/pages
+  update:
+    method: PUT
+    path: /repos/{owner}/{repo}/pages
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/pages
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform:
+  - github_repository_pages
+  sample:
+    owner: example-owner
+    repo: example-repo
+    build_type: legacy
+    source:
+      branch: main
+      path: /
   readiness: fake
 - kind: Team
   group: team.github.hfl.dev
