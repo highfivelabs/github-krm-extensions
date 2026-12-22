@@ -485,3 +485,10 @@ kinds:
   skip: "an enterprise's IP allow list needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
 - kind: EmuGroupMapping
   skip: "needs an Enterprise Managed Users organization with an identity provider group; the test organization is on the free plan (KLIVE3: left fake)"
+
+- kind: RepositoryDiscussionSetting
+  before:
+  - {method: GET, path: "/repos/{{cred:org}}/{{run}}", save: {discussionRepoNode: node_id}}
+  replaceSample: true
+  spec: {repositoryId: "{{var:discussionRepoNode}}", enabled: true}
+  change: {enabled: false}
