@@ -1,0 +1,23 @@
+# GitHub uses an empty PUT to enable security updates and DELETE to disable
+# them. GET returns an enabled boolean in either state.
+# https://docs.github.com/en/rest/repos/repos#check-if-dependabot-security-updates-are-enabled-for-a-repository
+terraform: [github_repository_dependabot_security_updates]
+kind: RepositoryDependabotSecurityUpdate
+shape: settings
+params:
+  owner:
+  repo:
+fields:
+  enabled:
+    type: boolean
+sample: {owner: example-owner, repo: example-repo}
+serverFields: {enabled: false, paused: false}
+read:
+  method: GET
+  path: /repos/{owner}/{repo}/automated-security-fixes
+state:
+  field: enabled
+  delete: "false"
+  calls:
+    "true": {method: PUT, path: "/repos/{owner}/{repo}/automated-security-fixes"}
+    "false": {method: DELETE, path: "/repos/{owner}/{repo}/automated-security-fixes"}
