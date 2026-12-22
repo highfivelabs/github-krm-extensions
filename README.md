@@ -130,7 +130,7 @@ and pass `--groups` to the manager.
 | `release.github.hfl.dev/v1alpha1` `Release` | `github_release` | crud | `GET /repos/{owner}/{repo}/releases/{release_id}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryCollaborator` | `github_repository_collaborator`, `github_repository_collaborators` | upsert | `GET /repos/{owner}/{repo}/collaborators/{username}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryCustomProperty` | `github_repository_custom_property` | upsert | `GET /repos/{owner}/{repo}/properties/values` |
-| `repository.github.hfl.dev/v1alpha1` `RepositoryDependabotSecurityUpdate` | `github_repository_dependabot_security_updates` | upsert | `GET /repos/{owner}/{repo}/automated-security-fixes` |
+| `repository.github.hfl.dev/v1alpha1` `RepositoryDependabotSecurityUpdate` | `github_repository_dependabot_security_updates` | settings | `GET /repos/{owner}/{repo}/automated-security-fixes` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryDeployKey` | `github_repository_deploy_key` | crud | `GET /repos/{owner}/{repo}/keys/{key_id}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryDeploymentBranchPolicy` | `github_repository_deployment_branch_policy`, `github_repository_environment_deployment_policy` | crud | `GET /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryEnvironment` | `github_repository_environment` | upsert | `GET /repos/{owner}/{repo}/environments/{environment_name}` |
@@ -151,6 +151,16 @@ and pass `--groups` to the manager.
 GitHub cannot delete an issue or a pull request: deleting an `Issue` or a
 `RepositoryPullRequest` object closes it (`PATCH` with `state: closed`), as
 Terraform's destroy does, and the closed one stays in the repository.
+
+`RepositoryDependabotSecurityUpdate.spec.enabled` controls whether Dependabot
+opens security update pull requests. It defaults to `true`. GitHub requires
+vulnerability alerts to be enabled before it can enable security updates.
+Deleting this object disables security updates and leaves vulnerability alerts
+unchanged.
+
+`RepositoryEnvironment.spec.can_admins_bypass` sets whether administrators
+can bypass the environment's deployment protection rules. Set it to `false`
+to require the configured rules for administrators as well.
 
 ### GitHub Enterprise Cloud kinds
 

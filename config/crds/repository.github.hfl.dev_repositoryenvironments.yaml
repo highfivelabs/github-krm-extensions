@@ -85,6 +85,8 @@ spec:
                 required:
                 - custom_branch_policies
                 - protected_branches
+              can_admins_bypass:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

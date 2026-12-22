@@ -53,7 +53,6 @@ Terraform gap types: 83 of 88 covered by these kinds; 5 not built (vendor.yaml h
 | RepositoryAutolinkReference | `repository.github.hfl.dev` | crud | `/repos/{owner}/{repo}/autolinks/{autolink_id}` | `github_repository_autolink_reference` | live |
 | RepositoryCollaborator | `repository.github.hfl.dev` | upsert | `/repos/{owner}/{repo}/collaborators/{username}` | `github_repository_collaborator`, `github_repository_collaborators` | fake |
 | RepositoryCustomProperty | `repository.github.hfl.dev` | upsert | `/repos/{owner}/{repo}/properties/values` | `github_repository_custom_property` | fake |
-| RepositoryDependabotSecurityUpdate | `repository.github.hfl.dev` | upsert | `/repos/{owner}/{repo}/automated-security-fixes` | `github_repository_dependabot_security_updates` | fake |
 | RepositoryDeployKey | `repository.github.hfl.dev` | crud | `/repos/{owner}/{repo}/keys/{key_id}` | `github_repository_deploy_key` | live |
 | RepositoryDeploymentBranchPolicy | `repository.github.hfl.dev` | crud | `/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}` | `github_repository_deployment_branch_policy`, `github_repository_environment_deployment_policy` | live |
 | RepositoryEnvironment | `repository.github.hfl.dev` | upsert | `/repos/{owner}/{repo}/environments/{environment_name}` | `github_repository_environment` | live |
@@ -81,6 +80,7 @@ Terraform gap types: 83 of 88 covered by these kinds; 5 not built (vendor.yaml h
 | IssueLabelSet | `issue.github.hfl.dev` | set | `/repos/{owner}/{repo}/labels` | `github_issue_labels` | fake |
 | OrganizationSettings | `organization.github.hfl.dev` | settings | `/orgs/{id}` | `github_organization_settings` | live |
 | Repository | `repository.github.hfl.dev` | crud | `/repos/{owner}/{id}` | `github_repository` | live |
+| RepositoryDependabotSecurityUpdate | `repository.github.hfl.dev` | settings | `/repos/{owner}/{repo}/automated-security-fixes` | `github_repository_dependabot_security_updates` | fake |
 | Team | `team.github.hfl.dev` | crud | `/orgs/{org}/teams/{id}` | `github_team` | live |
 | TeamMembers | `team.github.hfl.dev` | set | `/orgs/{org}/teams/{team_slug}/members` | `github_team_members` | live |
 
