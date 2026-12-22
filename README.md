@@ -221,8 +221,8 @@ branch as it is.
 
 ### GraphQL kinds
 
-`BranchProtection`, `EnterpriseIpAllowListEntry` and `TeamSettings` have no
-REST API: they post to `https://api.github.com/graphql` (on GitHub
+`BranchProtection`, `EnterpriseIpAllowListEntry`, `RepositoryDiscussionSetting`
+and `TeamSettings` post to `https://api.github.com/graphql` (on GitHub
 Enterprise Server, `https://<host>/api/graphql`, beside the Connection's
 `/api/v3`), with the same `token`. They name what they act on by node ID,
 as GitHub's GraphQL does: `BranchProtection`'s `repositoryId` and the actor
@@ -233,6 +233,12 @@ IDs up first. `BranchProtection`'s actor lists are read back as allowance
 connections of the actors, so they are sent when the spec changes and not
 compared. `TeamSettings` is a settings kind: deleting the object leaves the
 team's review settings as they are (Terraform turns delegation off).
+
+`RepositoryDiscussionSetting` manages the Discussions setting of an existing
+repository. Set `spec.repositoryId` to its GraphQL node ID (the REST
+repository response's `node_id`) and `spec.enabled` to `true` or `false`.
+The Connection needs a token that can change the setting. Deleting the
+object leaves the setting as it is.
 
 `RepositoryFile` writes a file with the contents API: its update and delete
 send the blob `sha` a read answers just before (and the delete, the spec's

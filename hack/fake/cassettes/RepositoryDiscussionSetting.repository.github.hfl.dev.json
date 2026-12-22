@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "discussionRepoNode": "rehearsal-discussionRepoNode",
+    "me": "rehearsal-me",
+    "repoID": 280000002,
+    "team": "rehearsal-team",
+    "teamID": 280000004
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/repos/{{cred:org}}/{{run}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000005}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"RepositoryDiscussions\",\"query\":\"query RepositoryDiscussions($id: ID!) { node(id: $id) { ... on Repository { enabled: hasDiscussionsEnabled } } }\",\"variables\":{\"id\":\"rehearsal-discussionRepoNode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"node\":{}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"RepositoryDiscussions\",\"query\":\"query RepositoryDiscussions($id: ID!) { node(id: $id) { ... on Repository { enabled: hasDiscussionsEnabled } } }\",\"variables\":{\"id\":\"rehearsal-discussionRepoNode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"node\":{}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"UpdateRepositoryDiscussions\",\"query\":\"mutation UpdateRepositoryDiscussions($input: UpdateRepositoryInput!) { updateRepository(input: $input) { clientMutationId } }\",\"variables\":{\"input\":{\"hasDiscussionsEnabled\":true,\"repositoryId\":\"rehearsal-discussionRepoNode\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"RepositoryDiscussions\",\"query\":\"query RepositoryDiscussions($id: ID!) { node(id: $id) { ... on Repository { enabled: hasDiscussionsEnabled } } }\",\"variables\":{\"id\":\"rehearsal-discussionRepoNode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"node\":{\"enabled\":true}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"RepositoryDiscussions\",\"query\":\"query RepositoryDiscussions($id: ID!) { node(id: $id) { ... on Repository { enabled: hasDiscussionsEnabled } } }\",\"variables\":{\"id\":\"rehearsal-discussionRepoNode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"node\":{\"enabled\":true}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"RepositoryDiscussions\",\"query\":\"query RepositoryDiscussions($id: ID!) { node(id: $id) { ... on Repository { enabled: hasDiscussionsEnabled } } }\",\"variables\":{\"id\":\"rehearsal-discussionRepoNode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"node\":{\"enabled\":true}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"UpdateRepositoryDiscussions\",\"query\":\"mutation UpdateRepositoryDiscussions($input: UpdateRepositoryInput!) { updateRepository(input: $input) { clientMutationId } }\",\"variables\":{\"input\":{\"hasDiscussionsEnabled\":false,\"repositoryId\":\"rehearsal-discussionRepoNode\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"RepositoryDiscussions\",\"query\":\"query RepositoryDiscussions($id: ID!) { node(id: $id) { ... on Repository { enabled: hasDiscussionsEnabled } } }\",\"variables\":{\"id\":\"rehearsal-discussionRepoNode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"node\":{\"enabled\":false}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"RepositoryDiscussions\",\"query\":\"query RepositoryDiscussions($id: ID!) { node(id: $id) { ... on Repository { enabled: hasDiscussionsEnabled } } }\",\"variables\":{\"id\":\"rehearsal-discussionRepoNode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"node\":{\"enabled\":false}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "body": "{\"operationName\":\"UpdateRepositoryDiscussions\",\"query\":\"mutation UpdateRepositoryDiscussions($input: UpdateRepositoryInput!) { updateRepository(input: $input) { clientMutationId } }\",\"variables\":{\"input\":{\"repositoryId\":\"rehearsal-discussionRepoNode\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    }
+  ]
+}

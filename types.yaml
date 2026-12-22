@@ -3216,6 +3216,39 @@ kinds:
     node_id: O_example
     url: https://api.github.com/orgs/example-org
   readiness: fake
+- kind: RepositoryDiscussionSetting
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorydiscussionsettings
+  shape: settings
+  read:
+    method: POST
+    path: /graphql
+    graphql:
+      operation: RepositoryDiscussions
+      query: "query RepositoryDiscussions($id: ID!) { node(id: $id) { ... on Repository { enabled: hasDiscussionsEnabled } } }"
+      variables:
+        id: "{repositoryId}"
+      result: node
+  update:
+    method: POST
+    path: /graphql
+    graphql:
+      operation: UpdateRepositoryDiscussions
+      query: "mutation UpdateRepositoryDiscussions($input: UpdateRepositoryInput!) { updateRepository(input: $input) { clientMutationId } }"
+      variables:
+        input:
+          repositoryId: "{repositoryId}"
+          hasDiscussionsEnabled: "{enabled}"
+  params:
+  - name: repositoryId
+    field: repositoryId
+  terraform:
+  - github_repository
+  sample:
+    repositoryId: R_example
+    enabled: true
+  readiness: fake
 - kind: TeamSettings
   group: team.github.hfl.dev
   version: v1alpha1

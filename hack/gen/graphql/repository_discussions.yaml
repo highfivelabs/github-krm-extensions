@@ -1,0 +1,32 @@
+# GitHub GraphQL Repository.hasDiscussionsEnabled and UpdateRepositoryInput:
+# https://docs.github.com/en/graphql/reference/repos#updaterepositoryinput
+terraform: [github_repository]
+kind: RepositoryDiscussionSetting
+shape: settings
+params:
+  repositoryId:
+fields:
+  enabled:
+    type: boolean
+required: [enabled]
+sample: {repositoryId: R_example, enabled: true}
+read:
+  query: |
+    query RepositoryDiscussions($id: ID!) {
+      node(id: $id) {
+        ... on Repository {
+          enabled: hasDiscussionsEnabled
+        }
+      }
+    }
+  variables: {id: "{repositoryId}"}
+  result: node
+update:
+  query: |
+    mutation UpdateRepositoryDiscussions($input: UpdateRepositoryInput!) {
+      updateRepository(input: $input) {
+        clientMutationId
+      }
+    }
+  variables:
+    input: {repositoryId: "{repositoryId}", hasDiscussionsEnabled: "{enabled}"}
