@@ -2,47 +2,102 @@
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
   "vars": {
-    "mainSHA": "rehearsal-mainSHA",
     "me": "rehearsal-me",
-    "nextSHA": "rehearsal-nextSHA",
     "repoID": 280000002,
-    "repoNode": "rehearsal-repoNode",
-    "roleID": "rehearsal-roleID",
     "team": "rehearsal-team",
-    "teamID": 280000004,
-    "teamNode": "rehearsal-teamNode"
+    "teamID": 280000004
   },
   "interactions": [
     {
+      "method": "PUT",
+      "path": "/repos/{{cred:org}}/{{run}}/contents/docs/index.md",
+      "body": "{\"content\":\"IyBQYWdlcwo=\",\"message\":\"Seed Pages source\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"content\":\"IyBQYWdlcwo=\",\"id\":280000005,\"message\":\"Seed Pages source\"}\n"
+    },
+    {
       "method": "GET",
-      "path": "/repos/example-owner/example-repo/pages",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
     },
     {
       "method": "POST",
-      "path": "/repos/example-owner/example-repo/pages",
-      "body": "{}",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
+      "body": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"cname\":\"example.com\",\"custom_404\":false,\"html_url\":\"https://example.com\",\"https_certificate\":{\"description\":\"Certificate is approved\",\"domains\":[],\"state\":\"approved\"},\"https_enforced\":true,\"pending_domain_unverified_at\":\"2000-01-01T00:00:00Z\",\"protected_domain_state\":\"pending\",\"public\":true,\"status\":\"built\",\"url\":\"https://api.github.com/repos/github/hello-world/pages\"}\n"
+      "response": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/repos/example-owner/example-repo/pages",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"cname\":\"example.com\",\"custom_404\":false,\"html_url\":\"https://example.com\",\"https_certificate\":{\"description\":\"Certificate is approved\",\"domains\":[],\"state\":\"approved\"},\"https_enforced\":true,\"pending_domain_unverified_at\":\"2000-01-01T00:00:00Z\",\"protected_domain_state\":\"pending\",\"public\":true,\"status\":\"built\",\"url\":\"https://api.github.com/repos/github/hello-world/pages\"}\n"
+      "response": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
+      "body": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/docs\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/docs\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/docs\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
+      "body": "{\"source\":{\"branch\":\"main\",\"path\":\"/\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"source\":{\"branch\":\"main\",\"path\":\"/\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"source\":{\"branch\":\"main\",\"path\":\"/\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
+      "body": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/docs\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/docs\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"build_type\":\"legacy\",\"source\":{\"branch\":\"main\",\"path\":\"/docs\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/repos/example-owner/example-repo/pages",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/repos/example-owner/example-repo/pages",
+      "path": "/repos/{{cred:org}}/{{run}}/pages",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

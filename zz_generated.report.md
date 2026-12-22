@@ -59,7 +59,6 @@ Terraform gap types: 83 of 88 covered by these kinds; 5 not built (vendor.yaml h
 | RepositoryEnvironment | `repository.github.hfl.dev` | upsert | `/repos/{owner}/{repo}/environments/{environment_name}` | `github_repository_environment` | live |
 | RepositoryFile | `repository.github.hfl.dev` | upsert | `/repos/{owner}/{repo}/contents/{+path}` | `github_repository_file` | fake |
 | RepositoryMilestone | `repository.github.hfl.dev` | crud | `/repos/{owner}/{repo}/milestones/{milestone_number}` | `github_repository_milestone` | live |
-| RepositoryPagesSite | `repository.github.hfl.dev` | upsert | `/repos/{owner}/{repo}/pages` | `github_repository_pages` | fake |
 | RepositoryPullRequest | `repository.github.hfl.dev` | crud | `/repos/{owner}/{repo}/pulls/{pull_number}` | `github_repository_pull_request` | fake |
 | RepositoryRuleset | `repository.github.hfl.dev` | crud | `/repos/{owner}/{repo}/rulesets/{ruleset_id}` | `github_repository_ruleset` | live |
 | RepositoryTopics | `repository.github.hfl.dev` | settings | `/repos/{owner}/{repo}/topics` | `github_repository_topics` | live |
@@ -81,6 +80,7 @@ Terraform gap types: 83 of 88 covered by these kinds; 5 not built (vendor.yaml h
 | IssueLabelSet | `issue.github.hfl.dev` | set | `/repos/{owner}/{repo}/labels` | `github_issue_labels` | fake |
 | OrganizationSettings | `organization.github.hfl.dev` | settings | `/orgs/{id}` | `github_organization_settings` | live |
 | Repository | `repository.github.hfl.dev` | crud | `/repos/{owner}/{id}` | `github_repository` | live |
+| RepositoryPagesSite | `repository.github.hfl.dev` | upsert | `/repos/{owner}/{repo}/pages` | `github_repository_pages` | fake |
 | Team | `team.github.hfl.dev` | crud | `/orgs/{org}/teams/{id}` | `github_team` | live |
 | TeamMembers | `team.github.hfl.dev` | set | `/orgs/{org}/teams/{team_slug}/members` | `github_team_members` | live |
 

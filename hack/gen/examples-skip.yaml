@@ -43,5 +43,5 @@ upjet:
     pull, triage, push, maintain, admin or a custom role's name. The fake
     takes it.
   RepositoryPagesSite: >-
-    it sends no source or build_type, and the example's repository is made
-    empty with no branch to publish; GitHub refuses it. The fake takes it.
+    the example's repository is empty. A branch-based site needs an
+    existing source branch.

@@ -152,6 +152,15 @@ GitHub cannot delete an issue or a pull request: deleting an `Issue` or a
 `RepositoryPullRequest` object closes it (`PATCH` with `state: closed`), as
 Terraform's destroy does, and the closed one stays in the repository.
 
+`RepositoryPagesSite` uses `spec.source` for branch-based publishing. Set its
+`branch` to an existing branch and `path` to `/` or `/docs`. For a site
+published by a GitHub Actions workflow, set `spec.build_type: workflow` and
+omit `source`. A new site needs a source or build type. The controller
+applies a configured `cname` and `https_enforced` through the update API
+once the site exists. GitHub requires DNS to point to the site before it
+can issue a certificate for a custom domain. Deleting the object disables
+Pages.
+
 ### GitHub Enterprise Cloud kinds
 
 `EnterpriseActionsPermissions`, `EnterpriseActionsRunnerGroup`,
