@@ -1,0 +1,108 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "discussionRepoNode": "rehearsal-discussionRepoNode",
+    "mainSHA": "rehearsal-mainSHA",
+    "me": "rehearsal-me",
+    "nextSHA": "rehearsal-nextSHA",
+    "orgProjects": "{{cred:org}}Projects",
+    "repoID": 280000002,
+    "repoNode": "rehearsal-repoNode",
+    "roleID": "rehearsal-roleID",
+    "team": "rehearsal-team",
+    "teamID": 280000004,
+    "teamNode": "rehearsal-teamNode"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "body": "{\"approval_policy\":\"first_time_contributors_new_to_github\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"first_time_contributors_new_to_github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"first_time_contributors_new_to_github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"first_time_contributors_new_to_github\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "body": "{\"approval_policy\":\"changed-approval_policy\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"changed-approval_policy\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"changed-approval_policy\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "body": "{\"approval_policy\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "body": "{\"approval_policy\":\"changed-approval_policy\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"changed-approval_policy\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"changed-approval_policy\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/actions/permissions/fork-pr-contributor-approval",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"approval_policy\":\"changed-approval_policy\"}\n"
+    }
+  ]
+}

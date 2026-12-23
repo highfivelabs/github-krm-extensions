@@ -21,16 +21,32 @@ rules:
   - actionsenvironmentsecrets
   - actionsenvironmentvariables
   - actionshostedrunners
+  - actionsorganizationallowedactionses
+  - actionsorganizationartifactretentions
+  - actionsorganizationcacheretentions
+  - actionsorganizationcachestorages
+  - actionsorganizationenabledrepositorieses
+  - actionsorganizationforkpullrequestapprovals
   - actionsorganizationoidcsubjectclaimcustomizationtemplates
   - actionsorganizationpermissionses
+  - actionsorganizationprivateforkworkflowses
   - actionsorganizationsecretrepositories
   - actionsorganizationsecrets
+  - actionsorganizationselfhostedrunnerrepositorieses
+  - actionsorganizationselfhostedrunnerses
   - actionsorganizationvariablerepositories
   - actionsorganizationvariables
   - actionsorganizationworkflowpermissionses
   - actionsrepositoryaccesslevels
+  - actionsrepositoryallowedactionses
+  - actionsrepositoryartifactretentions
+  - actionsrepositorycacheretentions
+  - actionsrepositorycachestorages
+  - actionsrepositoryforkpullrequestapprovals
   - actionsrepositoryoidcsubjectclaimcustomizationtemplates
   - actionsrepositorypermissionses
+  - actionsrepositoryprivateforkworkflowses
+  - actionsrunnergrouprepositorieses
   - actionsrunnergroups
   - actionssecrets
   - actionsvariables
@@ -40,16 +56,32 @@ rules:
   - actionsenvironmentsecrets/status
   - actionsenvironmentvariables/status
   - actionshostedrunners/status
+  - actionsorganizationallowedactionses/status
+  - actionsorganizationartifactretentions/status
+  - actionsorganizationcacheretentions/status
+  - actionsorganizationcachestorages/status
+  - actionsorganizationenabledrepositorieses/status
+  - actionsorganizationforkpullrequestapprovals/status
   - actionsorganizationoidcsubjectclaimcustomizationtemplates/status
   - actionsorganizationpermissionses/status
+  - actionsorganizationprivateforkworkflowses/status
   - actionsorganizationsecretrepositories/status
   - actionsorganizationsecrets/status
+  - actionsorganizationselfhostedrunnerrepositorieses/status
+  - actionsorganizationselfhostedrunnerses/status
   - actionsorganizationvariablerepositories/status
   - actionsorganizationvariables/status
   - actionsorganizationworkflowpermissionses/status
   - actionsrepositoryaccesslevels/status
+  - actionsrepositoryallowedactionses/status
+  - actionsrepositoryartifactretentions/status
+  - actionsrepositorycacheretentions/status
+  - actionsrepositorycachestorages/status
+  - actionsrepositoryforkpullrequestapprovals/status
   - actionsrepositoryoidcsubjectclaimcustomizationtemplates/status
   - actionsrepositorypermissionses/status
+  - actionsrepositoryprivateforkworkflowses/status
+  - actionsrunnergrouprepositorieses/status
   - actionsrunnergroups/status
   - actionssecrets/status
   - actionsvariables/status
@@ -59,16 +91,32 @@ rules:
   - actionsenvironmentsecrets/finalizers
   - actionsenvironmentvariables/finalizers
   - actionshostedrunners/finalizers
+  - actionsorganizationallowedactionses/finalizers
+  - actionsorganizationartifactretentions/finalizers
+  - actionsorganizationcacheretentions/finalizers
+  - actionsorganizationcachestorages/finalizers
+  - actionsorganizationenabledrepositorieses/finalizers
+  - actionsorganizationforkpullrequestapprovals/finalizers
   - actionsorganizationoidcsubjectclaimcustomizationtemplates/finalizers
   - actionsorganizationpermissionses/finalizers
+  - actionsorganizationprivateforkworkflowses/finalizers
   - actionsorganizationsecretrepositories/finalizers
   - actionsorganizationsecrets/finalizers
+  - actionsorganizationselfhostedrunnerrepositorieses/finalizers
+  - actionsorganizationselfhostedrunnerses/finalizers
   - actionsorganizationvariablerepositories/finalizers
   - actionsorganizationvariables/finalizers
   - actionsorganizationworkflowpermissionses/finalizers
   - actionsrepositoryaccesslevels/finalizers
+  - actionsrepositoryallowedactionses/finalizers
+  - actionsrepositoryartifactretentions/finalizers
+  - actionsrepositorycacheretentions/finalizers
+  - actionsrepositorycachestorages/finalizers
+  - actionsrepositoryforkpullrequestapprovals/finalizers
   - actionsrepositoryoidcsubjectclaimcustomizationtemplates/finalizers
   - actionsrepositorypermissionses/finalizers
+  - actionsrepositoryprivateforkworkflowses/finalizers
+  - actionsrunnergrouprepositorieses/finalizers
   - actionsrunnergroups/finalizers
   - actionssecrets/finalizers
   - actionsvariables/finalizers
@@ -162,8 +210,17 @@ rules:
   verbs: [update]
 - apiGroups: [enterprise.github.hfl.dev]
   resources:
+  - enterpriseactionsallowedactionses
+  - enterpriseactionsartifactretentions
+  - enterpriseactionscacheretentions
+  - enterpriseactionscachestorages
+  - enterpriseactionsenabledorganizationses
+  - enterpriseactionsforkpullrequestapprovals
   - enterpriseactionspermissionses
+  - enterpriseactionsprivateforkworkflowses
+  - enterpriseactionsrunnergrouporganizationses
   - enterpriseactionsrunnergroups
+  - enterpriseactionsselfhostedrunnerses
   - enterpriseactionsworkflowpermissionses
   - enterpriseipallowlistentries
   - enterpriseorganizations
@@ -171,8 +228,17 @@ rules:
   verbs: [get, list, watch, update, patch]
 - apiGroups: [enterprise.github.hfl.dev]
   resources:
+  - enterpriseactionsallowedactionses/status
+  - enterpriseactionsartifactretentions/status
+  - enterpriseactionscacheretentions/status
+  - enterpriseactionscachestorages/status
+  - enterpriseactionsenabledorganizationses/status
+  - enterpriseactionsforkpullrequestapprovals/status
   - enterpriseactionspermissionses/status
+  - enterpriseactionsprivateforkworkflowses/status
+  - enterpriseactionsrunnergrouporganizationses/status
   - enterpriseactionsrunnergroups/status
+  - enterpriseactionsselfhostedrunnerses/status
   - enterpriseactionsworkflowpermissionses/status
   - enterpriseipallowlistentries/status
   - enterpriseorganizations/status
@@ -180,8 +246,17 @@ rules:
   verbs: [get, update, patch]
 - apiGroups: [enterprise.github.hfl.dev]
   resources:
+  - enterpriseactionsallowedactionses/finalizers
+  - enterpriseactionsartifactretentions/finalizers
+  - enterpriseactionscacheretentions/finalizers
+  - enterpriseactionscachestorages/finalizers
+  - enterpriseactionsenabledorganizationses/finalizers
+  - enterpriseactionsforkpullrequestapprovals/finalizers
   - enterpriseactionspermissionses/finalizers
+  - enterpriseactionsprivateforkworkflowses/finalizers
+  - enterpriseactionsrunnergrouporganizationses/finalizers
   - enterpriseactionsrunnergroups/finalizers
+  - enterpriseactionsselfhostedrunnerses/finalizers
   - enterpriseactionsworkflowpermissionses/finalizers
   - enterpriseipallowlistentries/finalizers
   - enterpriseorganizations/finalizers

@@ -1,0 +1,314 @@
+# GitHub Enterprise Cloud's enterprise Actions policy operations, which
+# api.github.com serves but its OpenAPI description leaves out: paths,
+# operation IDs, field names, types and enums from GitHub's GHEC description
+# (descriptions/ghec/ghec.json in github/rest-api-description, at the commit
+# vendor.yaml pins for specs/github.json). A list's elements are cut to their ID.
+openapi: 3.0.3
+info:
+  title: GitHub Enterprise Cloud Actions policy operations missing from api.github.com.json
+  version: 1.1.4
+paths:
+  /enterprises/{enterprise}/actions/permissions/selected-actions:
+    parameters:
+    - name: enterprise
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      operationId: enterprise-admin/get-allowed-actions-enterprise
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  github_owned_allowed:
+                    type: boolean
+                  verified_allowed:
+                    type: boolean
+                  patterns_allowed:
+                    type: array
+                    items:
+                      type: string
+    put:
+      operationId: enterprise-admin/set-allowed-actions-enterprise
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                github_owned_allowed:
+                  type: boolean
+                verified_allowed:
+                  type: boolean
+                patterns_allowed:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '204': {}
+  /enterprises/{enterprise}/actions/permissions/organizations:
+    parameters:
+    - name: enterprise
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      operationId: enterprise-admin/list-selected-organizations-enabled-github-actions-enterprise
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_count:
+                    type: number
+                  organizations:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                required:
+                - total_count
+                - organizations
+    put:
+      operationId: enterprise-admin/set-selected-organizations-enabled-github-actions-enterprise
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                selected_organization_ids:
+                  type: array
+                  items:
+                    type: integer
+              required:
+              - selected_organization_ids
+      responses:
+        '204': {}
+  /enterprises/{enterprise}/actions/permissions/self-hosted-runners:
+    parameters:
+    - name: enterprise
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      operationId: enterprise-admin/get-self-hosted-runners-permissions
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  disable_self_hosted_runners_for_all_orgs:
+                    type: boolean
+                required:
+                - disable_self_hosted_runners_for_all_orgs
+    put:
+      operationId: enterprise-admin/set-self-hosted-runners-permissions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                disable_self_hosted_runners_for_all_orgs:
+                  type: boolean
+              required:
+              - disable_self_hosted_runners_for_all_orgs
+      responses:
+        '204': {}
+  /enterprises/{enterprise}/actions/permissions/artifact-and-log-retention:
+    parameters:
+    - name: enterprise
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      operationId: enterprise-admin/get-artifact-and-log-retention-settings
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  days:
+                    type: integer
+                  maximum_allowed_days:
+                    type: integer
+                required:
+                - days
+                - maximum_allowed_days
+    put:
+      operationId: enterprise-admin/set-artifact-and-log-retention-settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                days:
+                  type: integer
+              required:
+              - days
+      responses:
+        '204': {}
+  /enterprises/{enterprise}/actions/permissions/fork-pr-contributor-approval:
+    parameters:
+    - name: enterprise
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      operationId: enterprise-admin/get-fork-pr-contributor-approval-permissions
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  approval_policy:
+                    type: string
+                    enum:
+                    - first_time_contributors_new_to_github
+                    - first_time_contributors
+                    - all_external_contributors
+                required:
+                - approval_policy
+    put:
+      operationId: enterprise-admin/set-fork-pr-contributor-approval-permissions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                approval_policy:
+                  type: string
+                  enum:
+                  - first_time_contributors_new_to_github
+                  - first_time_contributors
+                  - all_external_contributors
+              required:
+              - approval_policy
+      responses:
+        '204': {}
+  /enterprises/{enterprise}/actions/permissions/fork-pr-workflows-private-repos:
+    parameters:
+    - name: enterprise
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      operationId: enterprise-admin/get-private-repo-fork-pr-workflows-settings
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  run_workflows_from_fork_pull_requests:
+                    type: boolean
+                  send_write_tokens_to_workflows:
+                    type: boolean
+                  send_secrets_and_variables:
+                    type: boolean
+                  require_approval_for_fork_pr_workflows:
+                    type: boolean
+                required:
+                - run_workflows_from_fork_pull_requests
+                - send_write_tokens_to_workflows
+                - send_secrets_and_variables
+                - require_approval_for_fork_pr_workflows
+    put:
+      operationId: enterprise-admin/set-private-repo-fork-pr-workflows-settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                run_workflows_from_fork_pull_requests:
+                  type: boolean
+                send_write_tokens_to_workflows:
+                  type: boolean
+                send_secrets_and_variables:
+                  type: boolean
+                require_approval_for_fork_pr_workflows:
+                  type: boolean
+              required:
+              - run_workflows_from_fork_pull_requests
+      responses:
+        '204': {}
+  /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations:
+    parameters:
+    - name: enterprise
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: runner_group_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      operationId: enterprise-admin/list-org-access-to-self-hosted-runner-group-in-enterprise
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_count:
+                    type: number
+                  organizations:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                required:
+                - total_count
+                - organizations
+    put:
+      operationId: enterprise-admin/set-org-access-to-self-hosted-runner-group-in-enterprise
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                selected_organization_ids:
+                  type: array
+                  items:
+                    type: integer
+              required:
+              - selected_organization_ids
+      responses:
+        '204': {}
