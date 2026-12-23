@@ -355,6 +355,12 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  AgentsOrganizationSecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
+    spec.visibility: Which of the organization's repositories can use it; with selected, only those in selected_repository_ids.
+    spec.selected_repository_ids: 'The repositories that can use it. Only with visibility: selected.'
+  AgentsRepositorySecret:
+    spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
   OrganizationPrivateRegistry:
     spec.encrypted_value: The registry's password or token, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
   ActionsOrganizationPrivateForkWorkflows:
