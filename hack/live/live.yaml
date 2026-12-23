@@ -522,3 +522,9 @@ kinds:
   skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
 - kind: EnterpriseActionsCacheStorage
   skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseCodeSecurityConfiguration
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseCopilotCodeReviewPolicy
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseCodeSecurityDefault
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"

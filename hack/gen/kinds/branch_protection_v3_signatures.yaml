@@ -1,0 +1,21 @@
+# Whether a protected branch takes only signed commits: read, turned on and
+# turned off by calls of its own, not by the branch protection update. The
+# read answers 200 either way, so the object exists while the rule is on.
+# https://docs.github.com/en/rest/branches/branch-protection
+terraform: [github_branch_protection_v3]
+kind: BranchProtectionV3Signatures
+group: branch
+shape: upsert
+params:
+  owner:
+  repo:
+  branch:
+fields: {}
+serverFields: {enabled: true}
+sample: {owner: example-owner, repo: example-repo, branch: main}
+read:
+  method: GET
+  path: /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures
+  absent: {enabled: false}
+update: {method: POST, path: "/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures"}
+delete: {method: DELETE, path: "/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures"}

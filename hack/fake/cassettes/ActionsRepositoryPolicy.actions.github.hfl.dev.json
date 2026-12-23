@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "discussionRepoNode": "rehearsal-discussionRepoNode",
+    "mainSHA": "rehearsal-mainSHA",
+    "me": "rehearsal-me",
+    "nextSHA": "rehearsal-nextSHA",
+    "orgProjects": "{{cred:org}}Projects",
+    "repoID": 280000002,
+    "repoNode": "rehearsal-repoNode",
+    "roleID": "rehearsal-roleID",
+    "team": "rehearsal-team",
+    "teamID": 280000004,
+    "teamNode": "rehearsal-teamNode"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/repos/example-owner/example-repo/actions/policies",
+      "body": "{\"enforcement\":\"disabled\",\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_links\":{},\"created_at\":\"2000-01-01T00:00:00Z\",\"enforcement\":\"disabled\",\"id\":270000026,\"name\":\"example-name\",\"node_id\":\"example-node-id\",\"source\":\"example-source\",\"source_type\":\"Repository\",\"target\":\"actions\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{},\"created_at\":\"2000-01-01T00:00:00Z\",\"enforcement\":\"disabled\",\"id\":270000026,\"name\":\"example-name\",\"node_id\":\"example-node-id\",\"source\":\"example-source\",\"source_type\":\"Repository\",\"target\":\"actions\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{},\"created_at\":\"2000-01-01T00:00:00Z\",\"enforcement\":\"disabled\",\"id\":270000026,\"name\":\"example-name\",\"node_id\":\"example-node-id\",\"source\":\"example-source\",\"source_type\":\"Repository\",\"target\":\"actions\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "body": "{\"enforcement\":\"changed-enforcement\",\"name\":\"example-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{},\"created_at\":\"2000-01-01T00:00:00Z\",\"enforcement\":\"changed-enforcement\",\"id\":270000026,\"name\":\"example-name\",\"node_id\":\"example-node-id\",\"source\":\"example-source\",\"source_type\":\"Repository\",\"target\":\"actions\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{},\"created_at\":\"2000-01-01T00:00:00Z\",\"enforcement\":\"changed-enforcement\",\"id\":270000026,\"name\":\"example-name\",\"node_id\":\"example-node-id\",\"source\":\"example-source\",\"source_type\":\"Repository\",\"target\":\"actions\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "body": "{\"enforcement\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{},\"created_at\":\"2000-01-01T00:00:00Z\",\"enforcement\":\"hfl-live-drift\",\"id\":270000026,\"name\":\"example-name\",\"node_id\":\"example-node-id\",\"source\":\"example-source\",\"source_type\":\"Repository\",\"target\":\"actions\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{},\"created_at\":\"2000-01-01T00:00:00Z\",\"enforcement\":\"hfl-live-drift\",\"id\":270000026,\"name\":\"example-name\",\"node_id\":\"example-node-id\",\"source\":\"example-source\",\"source_type\":\"Repository\",\"target\":\"actions\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "body": "{\"enforcement\":\"changed-enforcement\",\"name\":\"example-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{},\"created_at\":\"2000-01-01T00:00:00Z\",\"enforcement\":\"changed-enforcement\",\"id\":270000026,\"name\":\"example-name\",\"node_id\":\"example-node-id\",\"source\":\"example-source\",\"source_type\":\"Repository\",\"target\":\"actions\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_links\":{},\"created_at\":\"2000-01-01T00:00:00Z\",\"enforcement\":\"changed-enforcement\",\"id\":270000026,\"name\":\"example-name\",\"node_id\":\"example-node-id\",\"source\":\"example-source\",\"source_type\":\"Repository\",\"target\":\"actions\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/actions/policies/270000026",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

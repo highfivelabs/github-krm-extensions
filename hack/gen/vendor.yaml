@@ -136,18 +136,84 @@ overrides:
     /enterprises/{enterprise}/actions/permissions/self-hosted-runners: EnterpriseActionsSelfHostedRunners
     /enterprises/{enterprise}/actions/cache/retention-limit: EnterpriseActionsCacheRetention
     /enterprises/{enterprise}/actions/cache/storage-limit: EnterpriseActionsCacheStorage
+    "/orgs/{org}/actions/policies/{policy_id}": ActionsOrganizationPolicy
+    "/repos/{owner}/{repo}/actions/policies/{policy_id}": ActionsRepositoryPolicy
+    "/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}": RepositoryEnvironmentProtectionRule
+    "/repos/{owner}/{repo}/immutable-releases": RepositoryImmutableReleases
+    "/repos/{owner}/{repo}/private-vulnerability-reporting": RepositoryPrivateVulnerabilityReporting
+    "/repos/{owner}/{repo}/code-scanning/default-setup": RepositoryCodeScanningDefaultSetup
+    "/repos/{owner}/{repo}/code-scanning/ai-scan": RepositoryCodeScanningAiScan
+    "/repos/{owner}/{repo}/code-quality/setup": RepositoryCodeQualitySetup
+    "/repos/{owner}/{repo}/dependabot/runner-settings": RepositoryDependabotRunnerSettings
+    "/repos/{owner}/{repo}/interaction-limits/pulls/creation-cap": RepositoryPullRequestCreationCap
+    "/repos/{owner}/{repo}/copilot/code-review/settings": RepositoryCopilotCodeReviewSettings
+    "/orgs/{org}/settings/immutable-releases": OrganizationImmutableReleases
+    "/orgs/{org}/code-security/configurations/{configuration_id}": OrganizationCodeSecurityConfiguration
+    "/orgs/{org}/code-scanning/ai-scan": OrganizationCodeScanningAiScan
+    "/orgs/{org}/private-registries/{secret_name}": OrganizationPrivateRegistry
+    "/orgs/{org}/settings/network-configurations/{network_configuration_id}": OrganizationNetworkConfiguration
+    "/organizations/{org}/settings/billing/budgets/{budget_id}": OrganizationBudget
+    "/orgs/{org}/interaction-limits/pulls/creation-cap": OrganizationPullRequestCreationCap
+    "/orgs/{org}/copilot/policies/code-review": OrganizationCopilotCodeReviewPolicy
+    "/orgs/{org}/copilot/code-review/runner": OrganizationCopilotCodeReviewRunner
+    "/orgs/{org}/copilot/code-review/settings": OrganizationCopilotCodeReviewSettings
+    "/orgs/{org}/copilot/coding-agent/permissions": OrganizationCopilotCodingAgentPermissions
+    "/orgs/{org}/copilot/coding-agent/permissions/repositories": OrganizationCopilotCodingAgentRepositories
+    "/orgs/{org}/agents/secrets/{secret_name}": AgentsOrganizationSecret
+    "/orgs/{org}/agents/variables/{name}": AgentsOrganizationVariable
+    "/repos/{owner}/{repo}/agents/secrets/{secret_name}": AgentsRepositorySecret
+    "/repos/{owner}/{repo}/agents/variables/{name}": AgentsRepositoryVariable
+    "/enterprises/{enterprise}/code-security/configurations/{configuration_id}": EnterpriseCodeSecurityConfiguration
+    "/enterprises/{enterprise}/copilot/policies/code-review": EnterpriseCopilotCodeReviewPolicy
+    "/user/ssh_signing_keys/{ssh_signing_key_id}": UserSshSigningKey
+    "/orgs/{org}/code-security/configurations/{configuration_id}/defaults": OrganizationCodeSecurityDefault
+    "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults": EnterpriseCodeSecurityDefault
   # A sample value for fields the API lists as optional.
   apiSamples:
+    /orgs/{org}/code-security/configurations/{configuration_id}/defaults: {default_for_new_repos: all}
+    /enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults: {default_for_new_repos: all}
+    /orgs/{org}/code-security/configurations/{configuration_id}: {description: Baseline, secret_scanning: enabled}
+    /enterprises/{enterprise}/code-security/configurations/{configuration_id}: {description: Baseline, secret_scanning: enabled}
+    /repos/{owner}/{repo}/code-scanning/default-setup: {state: configured, query_suite: extended}
+    /repos/{owner}/{repo}/code-quality/setup: {state: configured}
+    /repos/{owner}/{repo}/code-scanning/ai-scan: {pr_scan: enabled}
+    /orgs/{org}/code-scanning/ai-scan: {pr_scan: enabled}
+    /repos/{owner}/{repo}/copilot/code-review/settings: {severity_filter: low}
+    /orgs/{org}/settings/network-configurations/{network_configuration_id}: {compute_service: actions, network_settings_ids: [23456789ABDCEF1]}
+    /organizations/{org}/settings/billing/budgets/{budget_id}: {budget_scope: organization, budget_type: ProductPricing, budget_product_sku: actions, budget_amount: 100, prevent_further_usage: true, budget_alerting: {will_alert: false, alert_recipients: []}}
+    /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}: {integration_id: 5}
+    /orgs/{org}/private-registries/{secret_name}: {url: "https://maven.example.com/releases/"}
+    /orgs/{org}/actions/permissions/selected-actions: {github_owned_allowed: true, patterns_allowed: ["octo-org/*", "octo-org/deploy@v1"]}
+    /repos/{owner}/{repo}/actions/permissions/selected-actions: {github_owned_allowed: true, patterns_allowed: ["octo-org/*", "octo-org/deploy@v1"]}
+    /enterprises/{enterprise}/actions/permissions/selected-actions: {github_owned_allowed: true, patterns_allowed: ["octo-org/*", "octo-org/deploy@v1"]}
     /organizations/{org}/actions/cache/retention-limit: {max_cache_retention_days: 7}
     /organizations/{org}/actions/cache/storage-limit: {max_cache_size_gb: 10}
     /repos/{owner}/{repo}/actions/cache/retention-limit: {max_cache_retention_days: 7}
     /repos/{owner}/{repo}/actions/cache/storage-limit: {max_cache_size_gb: 10}
     /enterprises/{enterprise}/actions/cache/retention-limit: {max_cache_retention_days: 7}
     /enterprises/{enterprise}/actions/cache/storage-limit: {max_cache_size_gb: 10}
+  # The new item's ID, where the create does not answer it as "id".
+  idFrom:
+    /organizations/{org}/settings/billing/budgets/{budget_id}: budget/id
+    /orgs/{org}/private-registries/{secret_name}: name
+  # Turned on by an empty PUT and off by DELETE; the read answers 200 either
+  # way, so the object exists while the setting is on.
+  absent:
+    /repos/{owner}/{repo}/immutable-releases: {enabled: false}
+    /repos/{owner}/{repo}/private-vulnerability-reporting: {enabled: false}
   # Written by PUT and removed by DELETE, never read singly: read by finding
   # the element in the list Terraform reads (go-github's
   # ListTeamsAssignedToOrgRole, ListUsersAssignedToOrgRole, ListUserRepos).
   readFrom:
+    # Written at a configuration, read from the list of defaults.
+    /orgs/{org}/code-security/configurations/{configuration_id}/defaults:
+      path: /orgs/{org}/code-security/configurations/defaults
+      field: configuration.id
+      param: configuration_id
+    /enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults:
+      path: /enterprises/{enterprise}/code-security/configurations/defaults
+      field: configuration.id
+      param: configuration_id
     /orgs/{org}/organization-roles/teams/{team_slug}/{role_id}:
       path: /orgs/{org}/organization-roles/{role_id}/teams
       field: slug
@@ -193,11 +259,20 @@ overrides:
   # request's head (nor its draft state or source issue) nor an issue's
   # parent.
   createOnly:
+    # What a budget covers cannot be changed, only its amount and alerts.
+    /organizations/{org}/settings/billing/budgets/{budget_id}: [budget_scope, budget_entity_name, budget_type, budget_product_sku, user]
     /repos/{owner}/{repo}/pulls/{pull_number}: [head, head_repo, issue, draft]
     /repos/{owner}/{repo}/issues/{issue_number}: [parent_issue_id]
   readable:
     /repos/{owner}/{repo}/environments/{environment_name}: [can_admins_bypass]
   writeOnly:
+    # The review effort is written as a name and read back as an object of
+    # the one configured and the one in effect.
+    /orgs/{org}/copilot/code-review/settings: [default_review_effort]
+    /repos/{owner}/{repo}/copilot/code-review/settings: [review_effort]
+    # Languages read back under more names than they are written with
+    # (javascript and typescript beside javascript-typescript).
+    /repos/{owner}/{repo}/code-scanning/default-setup: [languages]
     # A hook's secret reads back masked ("********"); basic auth is never
     # read back.
     /orgs/{org}/hooks/{hook_id}: [config.secret, config.username, config.password]
@@ -226,6 +301,8 @@ overrides:
     /repos/{owner}/{repo}/environments/{environment_name}:
       can_admins_bypass: {type: boolean}
   compare:
+    # Languages to scan, in no order.
+    /repos/{owner}/{repo}/code-quality/setup: {languages: unordered}
     # A set of patterns, in no order.
     /orgs/{org}/actions/permissions/selected-actions: {patterns_allowed: unordered}
     /repos/{owner}/{repo}/actions/permissions/selected-actions: {patterns_allowed: unordered}
@@ -278,6 +355,8 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  OrganizationPrivateRegistry:
+    spec.encrypted_value: The registry's password or token, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
   ActionsOrganizationPrivateForkWorkflows:
     spec.send_write_tokens_to_workflows: 'Whether a workflow run from a fork gets a token that can write. Turning it on is a security risk: anyone who can open a pull request from a fork can then change the repository.'
     spec.send_secrets_and_variables: 'Whether a workflow run from a fork gets secrets and variables. Turning it on is a security risk: anyone who can open a pull request from a fork can then read them.'

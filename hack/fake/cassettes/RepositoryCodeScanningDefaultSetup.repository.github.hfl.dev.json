@@ -1,0 +1,108 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "discussionRepoNode": "rehearsal-discussionRepoNode",
+    "mainSHA": "rehearsal-mainSHA",
+    "me": "rehearsal-me",
+    "nextSHA": "rehearsal-nextSHA",
+    "orgProjects": "{{cred:org}}Projects",
+    "repoID": 280000002,
+    "repoNode": "rehearsal-repoNode",
+    "roleID": "rehearsal-roleID",
+    "team": "rehearsal-team",
+    "teamID": 280000004,
+    "teamNode": "rehearsal-teamNode"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schedule\":\"weekly\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schedule\":\"weekly\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "body": "{\"query_suite\":\"extended\",\"state\":\"configured\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"extended\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"extended\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"extended\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "body": "{\"query_suite\":\"changed-query_suite\",\"state\":\"configured\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"changed-query_suite\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"changed-query_suite\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "body": "{\"query_suite\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"hfl-live-drift\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"hfl-live-drift\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "body": "{\"query_suite\":\"changed-query_suite\",\"state\":\"configured\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"changed-query_suite\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"changed-query_suite\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/code-scanning/default-setup",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"query_suite\":\"changed-query_suite\",\"schedule\":\"weekly\",\"state\":\"configured\",\"updated_at\":\"2023-12-06T14:20:20.000Z\"}\n"
+    }
+  ]
+}

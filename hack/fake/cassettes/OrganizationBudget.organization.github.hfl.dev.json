@@ -1,0 +1,46 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "discussionRepoNode": "rehearsal-discussionRepoNode",
+    "mainSHA": "rehearsal-mainSHA",
+    "me": "rehearsal-me",
+    "nextSHA": "rehearsal-nextSHA",
+    "orgProjects": "{{cred:org}}Projects",
+    "repoID": 280000002,
+    "repoNode": "rehearsal-repoNode",
+    "roleID": "rehearsal-roleID",
+    "team": "rehearsal-team",
+    "teamID": 280000004,
+    "teamNode": "rehearsal-teamNode"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/organizations/example-org/settings/billing/budgets",
+      "body": "{\"budget_alerting\":{\"alert_recipients\":[],\"will_alert\":false},\"budget_amount\":100,\"budget_product_sku\":\"actions\",\"budget_scope\":\"organization\",\"budget_type\":\"ProductPricing\",\"prevent_further_usage\":true}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"budget\":{\"id\":270000027},\"budget_alerting\":{\"alert_recipients\":[],\"will_alert\":false},\"budget_amount\":100,\"budget_product_sku\":\"actions\",\"budget_scope\":\"organization\",\"budget_type\":\"ProductPricing\",\"consumed_amount\":12.5,\"id\":\"example-id\",\"prevent_further_usage\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-org/settings/billing/budgets/270000027",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"budget\":{\"id\":270000027},\"budget_alerting\":{\"alert_recipients\":[],\"will_alert\":false},\"budget_amount\":100,\"budget_product_sku\":\"actions\",\"budget_scope\":\"organization\",\"budget_type\":\"ProductPricing\",\"consumed_amount\":12.5,\"id\":\"example-id\",\"prevent_further_usage\":true}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organizations/example-org/settings/billing/budgets/270000027",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-org/settings/billing/budgets/270000027",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

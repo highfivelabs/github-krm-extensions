@@ -231,6 +231,10 @@ kinds:
   - github_actions_organization_permissions
   sample:
     org: example-org
+    github_owned_allowed: true
+    patterns_allowed:
+    - octo-org/*
+    - octo-org/deploy@v1
   readiness: fake
 - kind: ActionsOrganizationSecret
   group: actions.github.hfl.dev
@@ -488,6 +492,10 @@ kinds:
   sample:
     owner: example-owner
     repo: example-repo
+    github_owned_allowed: true
+    patterns_allowed:
+    - octo-org/*
+    - octo-org/deploy@v1
   readiness: fake
 - kind: ActionsRunnerGroup
   group: actions.github.hfl.dev
@@ -1153,6 +1161,10 @@ kinds:
   - github_enterprise_actions_permissions
   sample:
     enterprise: example-enterprise
+    github_owned_allowed: true
+    patterns_allowed:
+    - octo-org/*
+    - octo-org/deploy@v1
   readiness: fake
 - kind: EnterpriseActionsEnabledOrganizations
   group: enterprise.github.hfl.dev
@@ -3180,6 +3192,44 @@ kinds:
     org: example-org
     approval_policy: first_time_contributors_new_to_github
   readiness: fake
+- kind: ActionsOrganizationPolicy
+  group: actions.github.hfl.dev
+  version: v1alpha1
+  plural: actionsorganizationpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /orgs/{org}/actions/policies
+  read:
+    method: GET
+    path: /orgs/{org}/actions/policies/{policy_id}
+  update:
+    method: PUT
+    path: /orgs/{org}/actions/policies/{policy_id}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/actions/policies/{policy_id}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  id:
+    param: policy_id
+    from: id
+  terraform: []
+  sample:
+    org: example-org
+    name: example-name
+    enforcement: disabled
+  serverFields:
+    _links: {}
+    created_at: '2000-01-01T00:00:00Z'
+    node_id: example-node-id
+    source: example-source
+    source_type: Repository
+    target: actions
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
 - kind: ActionsOrganizationPrivateForkWorkflows
   group: actions.github.hfl.dev
   version: v1alpha1
@@ -3341,6 +3391,47 @@ kinds:
     repo: example-repo
     approval_policy: first_time_contributors_new_to_github
   readiness: fake
+- kind: ActionsRepositoryPolicy
+  group: actions.github.hfl.dev
+  version: v1alpha1
+  plural: actionsrepositorypolicies
+  shape: crud
+  create:
+    method: POST
+    path: /repos/{owner}/{repo}/actions/policies
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/actions/policies/{policy_id}
+  update:
+    method: PUT
+    path: /repos/{owner}/{repo}/actions/policies/{policy_id}
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/actions/policies/{policy_id}
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  id:
+    param: policy_id
+    from: id
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    name: example-name
+    enforcement: disabled
+  serverFields:
+    _links: {}
+    created_at: '2000-01-01T00:00:00Z'
+    node_id: example-node-id
+    source: example-source
+    source_type: Repository
+    target: actions
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
 - kind: ActionsRepositoryPrivateForkWorkflows
   group: actions.github.hfl.dev
   version: v1alpha1
@@ -3363,6 +3454,153 @@ kinds:
     owner: example-owner
     repo: example-repo
     run_workflows_from_fork_pull_requests: true
+  readiness: fake
+- kind: AgentsOrganizationSecret
+  group: agents.github.hfl.dev
+  version: v1alpha1
+  plural: agentsorganizationsecrets
+  shape: upsert
+  read:
+    method: GET
+    path: /orgs/{org}/agents/secrets/{secret_name}
+  update:
+    method: PUT
+    path: /orgs/{org}/agents/secrets/{secret_name}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/agents/secrets/{secret_name}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  - name: secret_name
+    field: secretName
+  writeOnly:
+  - encrypted_value
+  - key_id
+  - selected_repository_ids
+  terraform: []
+  sample:
+    org: example-org
+    secretName: example-secret-name
+    encrypted_value: example-encrypted-value
+    key_id: example-key-id
+    visibility: all
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    name: SECRET_TOKEN
+    selected_repositories_url: https://api.github.com/organizations/org/secrets/my_secret/repositories
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: AgentsOrganizationVariable
+  group: agents.github.hfl.dev
+  version: v1alpha1
+  plural: agentsorganizationvariables
+  shape: crud
+  create:
+    method: POST
+    path: /orgs/{org}/agents/variables
+  read:
+    method: GET
+    path: /orgs/{org}/agents/variables/{name}
+  update:
+    method: PATCH
+    path: /orgs/{org}/agents/variables/{name}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/agents/variables/{name}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  id:
+    param: name
+    from: name
+  writeOnly:
+  - selected_repository_ids
+  terraform: []
+  sample:
+    org: example-org
+    name: example-name
+    value: example-value
+    visibility: all
+  serverFields:
+    created_at: '2019-01-24T22:45:36.000Z'
+    selected_repositories_url: https://api.github.com/organizations/org/variables/USERNAME/repositories
+    updated_at: '2019-01-24T22:45:36.000Z'
+  readiness: fake
+- kind: AgentsRepositorySecret
+  group: agents.github.hfl.dev
+  version: v1alpha1
+  plural: agentsrepositorysecrets
+  shape: upsert
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/agents/secrets/{secret_name}
+  update:
+    method: PUT
+    path: /repos/{owner}/{repo}/agents/secrets/{secret_name}
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/agents/secrets/{secret_name}
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  - name: secret_name
+    field: secretName
+  writeOnly:
+  - encrypted_value
+  - key_id
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    secretName: example-secret-name
+    encrypted_value: example-encrypted-value
+    key_id: example-key-id
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    name: SECRET_TOKEN
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: AgentsRepositoryVariable
+  group: agents.github.hfl.dev
+  version: v1alpha1
+  plural: agentsrepositoryvariables
+  shape: crud
+  create:
+    method: POST
+    path: /repos/{owner}/{repo}/agents/variables
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/agents/variables/{name}
+  update:
+    method: PATCH
+    path: /repos/{owner}/{repo}/agents/variables/{name}
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/agents/variables/{name}
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  id:
+    param: name
+    from: name
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    name: example-name
+    value: example-value
+  serverFields:
+    created_at: '2019-01-24T22:45:36.000Z'
+    updated_at: '2019-01-24T22:45:36.000Z'
   readiness: fake
 - kind: EnterpriseActionsArtifactRetention
   group: enterprise.github.hfl.dev
@@ -3485,6 +3723,745 @@ kinds:
   sample:
     enterprise: example-enterprise
     disable_self_hosted_runners_for_all_orgs: true
+  readiness: fake
+- kind: EnterpriseCodeSecurityConfiguration
+  group: enterprise.github.hfl.dev
+  version: v1alpha1
+  plural: enterprisecodesecurityconfigurations
+  shape: crud
+  create:
+    method: POST
+    path: /enterprises/{enterprise}/code-security/configurations
+  read:
+    method: GET
+    path: /enterprises/{enterprise}/code-security/configurations/{configuration_id}
+  update:
+    method: PATCH
+    path: /enterprises/{enterprise}/code-security/configurations/{configuration_id}
+  delete:
+    method: DELETE
+    path: /enterprises/{enterprise}/code-security/configurations/{configuration_id}
+  caseInsensitive: *id001
+  params:
+  - name: enterprise
+    field: enterprise
+  id:
+    param: configuration_id
+    from: id
+  writeOnly:
+  - code_security
+  - secret_protection
+  terraform: []
+  sample:
+    enterprise: example-enterprise
+    name: example-name
+    description: Baseline
+    secret_scanning: enabled
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    dependabot_delegated_alert_dismissal: enabled
+    html_url: https://example.com/
+    secret_scanning_delegated_bypass: enabled
+    secret_scanning_delegated_bypass_options: {}
+    target_type: global
+    updated_at: '2000-01-01T00:00:00Z'
+    url: https://example.com/
+  readiness: fake
+- kind: EnterpriseCodeSecurityDefault
+  group: enterprise.github.hfl.dev
+  version: v1alpha1
+  plural: enterprisecodesecuritydefaults
+  shape: settings
+  read:
+    method: GET
+    path: /enterprises/{enterprise}/code-security/configurations/defaults
+    find:
+      field: configuration.id
+      param: configuration_id
+  update:
+    method: PUT
+    path: /enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults
+  caseInsensitive: *id001
+  params:
+  - name: enterprise
+    field: enterprise
+  - name: configuration_id
+    field: configurationID
+  terraform: []
+  sample:
+    enterprise: example-enterprise
+    configurationID: example-configuration-id
+    default_for_new_repos: all
+  serverFields:
+    configuration: {}
+  readiness: fake
+- kind: EnterpriseCopilotCodeReviewPolicy
+  group: enterprise.github.hfl.dev
+  version: v1alpha1
+  plural: enterprisecopilotcodereviewpolicies
+  shape: settings
+  read:
+    method: GET
+    path: /enterprises/{enterprise}/copilot/policies/code-review
+  update:
+    method: PUT
+    path: /enterprises/{enterprise}/copilot/policies/code-review
+  caseInsensitive: *id001
+  params:
+  - name: enterprise
+    field: enterprise
+  terraform: []
+  sample:
+    enterprise: example-enterprise
+    policy_state: enabled_for_all_organizations
+  readiness: fake
+- kind: OrganizationBudget
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationbudgets
+  shape: crud
+  create:
+    method: POST
+    path: /organizations/{org}/settings/billing/budgets
+  read:
+    method: GET
+    path: /organizations/{org}/settings/billing/budgets/{budget_id}
+  update:
+    method: PATCH
+    path: /organizations/{org}/settings/billing/budgets/{budget_id}
+  delete:
+    method: DELETE
+    path: /organizations/{org}/settings/billing/budgets/{budget_id}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  id:
+    param: budget_id
+    from: budget/id
+  writeOnly:
+  - expires_at
+  createOnly:
+  - budget_entity_name
+  - budget_product_sku
+  - budget_scope
+  - budget_type
+  - user
+  terraform: []
+  sample:
+    org: example-org
+    budget_scope: organization
+    budget_type: ProductPricing
+    budget_product_sku: actions
+    budget_amount: 100
+    prevent_further_usage: true
+    budget_alerting:
+      will_alert: false
+      alert_recipients: []
+  serverFields:
+    consumed_amount: 12.5
+    id: example-id
+  readiness: fake
+- kind: OrganizationCodeScanningAiScan
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcodescanningaiscans
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/code-scanning/ai-scan
+  update:
+    method: PATCH
+    path: /orgs/{org}/code-scanning/ai-scan
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  terraform: []
+  sample:
+    org: example-org
+    pr_scan: enabled
+  readiness: fake
+- kind: OrganizationCodeSecurityConfiguration
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcodesecurityconfigurations
+  shape: crud
+  create:
+    method: POST
+    path: /orgs/{org}/code-security/configurations
+  read:
+    method: GET
+    path: /orgs/{org}/code-security/configurations/{configuration_id}
+  update:
+    method: PATCH
+    path: /orgs/{org}/code-security/configurations/{configuration_id}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/code-security/configurations/{configuration_id}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  id:
+    param: configuration_id
+    from: id
+  writeOnly:
+  - code_security
+  - secret_protection
+  terraform: []
+  sample:
+    org: example-org
+    name: example-name
+    description: Baseline
+    secret_scanning: enabled
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    html_url: https://example.com/
+    target_type: global
+    updated_at: '2000-01-01T00:00:00Z'
+    url: https://example.com/
+  readiness: fake
+- kind: OrganizationCodeSecurityDefault
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcodesecuritydefaults
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/code-security/configurations/defaults
+    find:
+      field: configuration.id
+      param: configuration_id
+  update:
+    method: PUT
+    path: /orgs/{org}/code-security/configurations/{configuration_id}/defaults
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  - name: configuration_id
+    field: configurationID
+  terraform: []
+  sample:
+    org: example-org
+    configurationID: example-configuration-id
+    default_for_new_repos: all
+  serverFields:
+    configuration: {}
+  readiness: fake
+- kind: OrganizationCopilotCodeReviewPolicy
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcopilotcodereviewpolicies
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/copilot/policies/code-review
+  update:
+    method: PUT
+    path: /orgs/{org}/copilot/policies/code-review
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  writeOnly:
+  - state
+  terraform: []
+  sample:
+    org: example-org
+    state: enabled
+  serverFields:
+    configured_state: enabled
+    editable: true
+    effective_state: enabled
+    managed_by: enterprise
+  readiness: fake
+- kind: OrganizationCopilotCodeReviewRunner
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcopilotcodereviewrunners
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/copilot/code-review/runner
+  update:
+    method: PUT
+    path: /orgs/{org}/copilot/code-review/runner
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  terraform: []
+  sample:
+    org: example-org
+    runner_type: standard
+  serverFields:
+    configured_by: code_review
+  readiness: fake
+- kind: OrganizationCopilotCodeReviewSettings
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcopilotcodereviewsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/copilot/code-review/settings
+  update:
+    method: PATCH
+    path: /orgs/{org}/copilot/code-review/settings
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  writeOnly:
+  - default_review_effort
+  terraform: []
+  sample:
+    org: example-org
+  serverFields:
+    available_review_efforts: []
+  readiness: fake
+- kind: OrganizationCopilotCodingAgentPermissions
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcopilotcodingagentpermissionses
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/copilot/coding-agent/permissions
+  update:
+    method: PUT
+    path: /orgs/{org}/copilot/coding-agent/permissions
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  terraform: []
+  sample:
+    org: example-org
+    enabled_repositories: all
+  serverFields:
+    selected_repositories_url: example-selected-repositories-url
+  readiness: fake
+- kind: OrganizationCopilotCodingAgentRepositories
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcopilotcodingagentrepositorieses
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/copilot/coding-agent/permissions/repositories
+  update:
+    method: PUT
+    path: /orgs/{org}/copilot/coding-agent/permissions/repositories
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  writeOnly:
+  - selected_repository_ids
+  terraform: []
+  sample:
+    org: example-org
+    selected_repository_ids: []
+  serverFields:
+    repositories: []
+    total_count: 1
+  readiness: fake
+- kind: OrganizationImmutableReleases
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationimmutablereleaseses
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/settings/immutable-releases
+  update:
+    method: PUT
+    path: /orgs/{org}/settings/immutable-releases
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  writeOnly:
+  - selected_repository_ids
+  terraform: []
+  sample:
+    org: example-org
+    enforced_repositories: all
+  serverFields:
+    selected_repositories_url: example-selected-repositories-url
+  readiness: fake
+- kind: OrganizationNetworkConfiguration
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationnetworkconfigurations
+  shape: crud
+  create:
+    method: POST
+    path: /orgs/{org}/settings/network-configurations
+  read:
+    method: GET
+    path: /orgs/{org}/settings/network-configurations/{network_configuration_id}
+  update:
+    method: PATCH
+    path: /orgs/{org}/settings/network-configurations/{network_configuration_id}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/settings/network-configurations/{network_configuration_id}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  id:
+    param: network_configuration_id
+    from: id
+  terraform: []
+  sample:
+    org: example-org
+    name: example-name
+    network_settings_ids:
+    - 23456789ABDCEF1
+    compute_service: actions
+  serverFields:
+    created_on: '2024-04-26T11:31:07Z'
+  readiness: fake
+- kind: OrganizationPrivateRegistry
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationprivateregistries
+  shape: crud
+  create:
+    method: POST
+    path: /orgs/{org}/private-registries
+  read:
+    method: GET
+    path: /orgs/{org}/private-registries/{secret_name}
+  update:
+    method: PATCH
+    path: /orgs/{org}/private-registries/{secret_name}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/private-registries/{secret_name}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  id:
+    param: secret_name
+    from: name
+  writeOnly:
+  - encrypted_value
+  - key_id
+  - selected_repository_ids
+  terraform: []
+  sample:
+    org: example-org
+    registry_type: maven_repository
+    url: https://maven.example.com/releases/
+    visibility: all
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: OrganizationPullRequestCreationCap
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationpullrequestcreationcaps
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/interaction-limits/pulls/creation-cap
+  update:
+    method: PATCH
+    path: /orgs/{org}/interaction-limits/pulls/creation-cap
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  terraform: []
+  sample:
+    org: example-org
+    enabled: true
+  readiness: fake
+- kind: RepositoryCodeQualitySetup
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorycodequalitysetups
+  shape: settings
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/code-quality/setup
+  update:
+    method: PATCH
+    path: /repos/{owner}/{repo}/code-quality/setup
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  compare:
+    languages: unordered
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    state: configured
+  serverFields:
+    schedule: weekly
+    updated_at: '2023-12-06T14:20:20.000Z'
+  readiness: fake
+- kind: RepositoryCodeScanningAiScan
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorycodescanningaiscans
+  shape: settings
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/code-scanning/ai-scan
+  update:
+    method: PATCH
+    path: /repos/{owner}/{repo}/code-scanning/ai-scan
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    pr_scan: enabled
+  readiness: fake
+- kind: RepositoryCodeScanningDefaultSetup
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorycodescanningdefaultsetups
+  shape: settings
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/code-scanning/default-setup
+  update:
+    method: PATCH
+    path: /repos/{owner}/{repo}/code-scanning/default-setup
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  writeOnly:
+  - languages
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    state: configured
+    query_suite: extended
+  serverFields:
+    schedule: weekly
+    updated_at: '2023-12-06T14:20:20.000Z'
+  readiness: fake
+- kind: RepositoryCopilotCodeReviewSettings
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorycopilotcodereviewsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/copilot/code-review/settings
+  update:
+    method: PATCH
+    path: /repos/{owner}/{repo}/copilot/code-review/settings
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  writeOnly:
+  - review_effort
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    severity_filter: low
+  serverFields:
+    available_review_efforts: []
+  readiness: fake
+- kind: RepositoryDependabotRunnerSettings
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorydependabotrunnersettingses
+  shape: settings
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/dependabot/runner-settings
+  update:
+    method: PUT
+    path: /repos/{owner}/{repo}/dependabot/runner-settings
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    runner_type: standard
+  readiness: fake
+- kind: RepositoryEnvironmentProtectionRule
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositoryenvironmentprotectionrules
+  shape: crud
+  create:
+    method: POST
+    path: /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  - name: environment_name
+    field: environmentName
+  id:
+    param: protection_rule_id
+    from: id
+  writeOnly:
+  - integration_id
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    environmentName: example-environment-name
+    integration_id: 5
+  serverFields:
+    app:
+      id: 3515
+      slug: my-custom-app
+      integration_url: https://api.github.com/apps/custom-app-slug
+      node_id: MDQ6R2F0ZTM1MTU=
+    enabled: true
+    node_id: MDQ6R2F0ZTM1MTU=
+  readiness: fake
+- kind: RepositoryImmutableReleases
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositoryimmutablereleaseses
+  shape: upsert
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/immutable-releases
+    absent:
+      enabled: false
+  update:
+    method: PUT
+    path: /repos/{owner}/{repo}/immutable-releases
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/immutable-releases
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+  serverFields:
+    enabled: true
+    enforced_by_owner: false
+  readiness: fake
+- kind: RepositoryPrivateVulnerabilityReporting
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositoryprivatevulnerabilityreportings
+  shape: upsert
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/private-vulnerability-reporting
+    absent:
+      enabled: false
+  update:
+    method: PUT
+    path: /repos/{owner}/{repo}/private-vulnerability-reporting
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/private-vulnerability-reporting
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+  serverFields:
+    enabled: true
+  readiness: fake
+- kind: RepositoryPullRequestCreationCap
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorypullrequestcreationcaps
+  shape: settings
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap
+  update:
+    method: PATCH
+    path: /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    enabled: true
+  readiness: fake
+- kind: UserSshSigningKey
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: usersshsigningkeys
+  shape: crud
+  create:
+    method: POST
+    path: /user/ssh_signing_keys
+  read:
+    method: GET
+    path: /user/ssh_signing_keys/{ssh_signing_key_id}
+  delete:
+    method: DELETE
+    path: /user/ssh_signing_keys/{ssh_signing_key_id}
+  caseInsensitive: *id001
+  id:
+    param: ssh_signing_key_id
+    from: id
+  terraform: []
+  sample:
+    key: example-key
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
   readiness: fake
 - kind: BranchProtection
   group: branch.github.hfl.dev
@@ -3855,6 +4832,38 @@ kinds:
   serverFields:
     node_id: REF_example
     url: https://api.github.com/repos/example-owner/example-repo/git/refs/heads/feature/example
+  readiness: fake
+- kind: BranchProtectionV3Signatures
+  group: branch.github.hfl.dev
+  version: v1alpha1
+  plural: branchprotectionv3signatureses
+  shape: upsert
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures
+    absent:
+      enabled: false
+  update:
+    method: POST
+    path: /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  - name: branch
+    field: branch
+  terraform:
+  - github_branch_protection_v3
+  sample:
+    owner: example-owner
+    repo: example-repo
+    branch: main
+  serverFields:
+    enabled: true
   readiness: fake
 - kind: EmuGroupMapping
   group: emu.github.hfl.dev
