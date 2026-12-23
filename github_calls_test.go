@@ -192,3 +192,78 @@ func TestAutomationTypeIsOnlyForTheCreate(t *testing.T) {
 	reconcile()
 	wrote(t, "prompt edited", g, `PATCH /agents/repos/acme/app/automations/a1 {"name":"triage","prompt":"Triage it."}`)
 }
+
+// The read answers the item and its content, not what the item was made from:
+// it is added once, and taken off by its own ID.
+func TestProjectItemIsAddedOnce(t *testing.T) {
+	g := &gitHub{set: map[string]any{"id": 17, "content_type": "Issue"}}
+	spec := map[string]any{"org": "acme", "projectNumber": "7", "type": "Issue", "owner": "acme", "repo": "app", "number": int64(42)}
+	reconcile, remove := g.manage(t, "OrganizationProjectItem", spec)
+	reconcile()
+	wrote(t, "first sync", g, `POST /orgs/acme/projectsV2/7/items {"number":42,"owner":"acme","repo":"app","type":"Issue"}`)
+	reconcile()
+	wrote(t, "second sync", g)
+	remove()
+	wrote(t, "object deleted", g, "DELETE /orgs/acme/projectsV2/7/items/17 ")
+}
+
+// A campaign's alerts and issues are only for the create, and its managers,
+// which read back as users, are written once.
+func TestCampaignUpdateLeavesOutItsAlerts(t *testing.T) {
+	made := map[string]any{"number": 3, "name": "Fix it", "description": "d", "ends_at": "2027-06-01T00:00:00Z", "managers": []any{map[string]any{"login": "octocat"}}}
+	g := &gitHub{set: made}
+	reconcile, _ := g.manage(t, "OrganizationCampaign", map[string]any{
+		"org": "acme", "name": "Fix it", "description": "d", "ends_at": "2027-06-01T00:00:00Z", "managers": []any{"octocat"},
+		"code_scanning_alerts": []any{map[string]any{"repository_id": int64(1), "alert_numbers": []any{int64(1)}}},
+	})
+	reconcile()
+	wrote(t, "first sync", g, `POST /orgs/acme/campaigns {"code_scanning_alerts":[{"alert_numbers":[1],"repository_id":1}],"description":"d","ends_at":"2027-06-01T00:00:00Z","managers":["octocat"],"name":"Fix it"}`)
+	reconcile()
+	wrote(t, "second sync", g)
+	g.now = map[string]any{"number": 3, "name": "edited on GitHub", "description": "d", "ends_at": "2027-06-01T00:00:00Z"}
+	reconcile()
+	wrote(t, "name edited", g, `PATCH /orgs/acme/campaigns/3 {"description":"d","ends_at":"2027-06-01T00:00:00Z","managers":["octocat"],"name":"Fix it"}`)
+}
+
+// What a codespace is made from is only for the create, and deleting the
+// object leaves it and the work in it until the deletion is confirmed.
+func TestCodespaceIsKeptUntilItsDeletionIsConfirmed(t *testing.T) {
+	g := &gitHub{set: map[string]any{"name": "octo-1", "display_name": "dev", "repository": map[string]any{"id": 1}, "machine": map[string]any{"name": "small"}}}
+	reconcile, remove := g.manage(t, "UserCodespace", map[string]any{"repository_id": int64(1), "display_name": "dev", "machine": "small"})
+	reconcile()
+	wrote(t, "first sync", g, `POST /user/codespaces {"display_name":"dev","machine":"small","repository_id":1}`)
+	g.now = map[string]any{"name": "octo-1", "display_name": "edited on GitHub"}
+	reconcile()
+	wrote(t, "display name edited", g, `PATCH /user/codespaces/octo-1 {"display_name":"dev","machine":"small"}`)
+	remove()
+	wrote(t, "object deleted", g)
+}
+
+// GitHub adds what it knows of each file; a gist is not written for that, and
+// whether it is public is only for the create.
+func TestGistFilesAreComparedByContent(t *testing.T) {
+	file := func(content string) map[string]any {
+		return map[string]any{"hello.sh": map[string]any{"filename": "hello.sh", "size": 10, "truncated": false, "content": content}}
+	}
+	g := &gitHub{set: map[string]any{"id": "g1", "public": false, "files": file("echo hello")}}
+	reconcile, _ := g.manage(t, "Gist", map[string]any{"public": false, "files": map[string]any{"hello.sh": map[string]any{"content": "echo hello"}}})
+	reconcile()
+	wrote(t, "first sync", g, `POST /gists {"files":{"hello.sh":{"content":"echo hello"}},"public":false}`)
+	reconcile()
+	wrote(t, "second sync", g)
+	g.now = map[string]any{"id": "g1", "public": false, "files": file("edited on GitHub")}
+	reconcile()
+	wrote(t, "file edited", g, `PATCH /gists/g1 {"files":{"hello.sh":{"content":"echo hello"}}}`)
+}
+
+// A display name is not an identifier: its case is kept. An address GitHub
+// keeps private is not written at every sync.
+func TestUserProfileKeepsTheCaseOfAName(t *testing.T) {
+	g := &gitHub{now: map[string]any{"login": "octo", "name": "jane doe", "email": nil}}
+	reconcile, _ := g.manage(t, "UserProfile", map[string]any{"name": "Jane Doe", "email": "jane@example.com"})
+	reconcile()
+	wrote(t, "name in another case", g, `PATCH /user {"email":"jane@example.com","name":"Jane Doe"}`)
+	g.now = map[string]any{"login": "octo", "name": "Jane Doe", "email": nil}
+	reconcile()
+	wrote(t, "second sync", g)
+}

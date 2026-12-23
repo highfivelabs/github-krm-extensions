@@ -1,0 +1,40 @@
+# A Copilot Space of an organization. Its resources_attributes are left out: each resource
+# is a OrganizationCopilotSpaceResource, and GitHub does not say whether a list
+# sent again with an update replaces the resources or adds to them.
+# Paths and fields: the pinned REST description (github/rest-api-description
+# 2a33d9c), copilot-spaces/{create,get,update,delete}-for-org.
+apiOnly: true
+kind: OrganizationCopilotSpace
+group: organization
+shape: crud
+params:
+  org:
+fields:
+  name:
+    type: string
+  description:
+    type: string
+  general_instructions:
+    type: string
+  base_role:
+    type: string
+    enum: [reader, writer, admin, no_access]
+required: [name]
+id:
+  from: number
+sample:
+  org: example-org
+  name: Team Planning Space
+  general_instructions: Help the team with planning.
+create:
+  method: POST
+  path: /orgs/{org}/copilot-spaces
+read:
+  method: GET
+  path: /orgs/{org}/copilot-spaces/{id}
+update:
+  method: PUT
+  path: /orgs/{org}/copilot-spaces/{id}
+delete:
+  method: DELETE
+  path: /orgs/{org}/copilot-spaces/{id}
