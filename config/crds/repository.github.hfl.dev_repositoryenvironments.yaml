@@ -58,37 +58,29 @@ spec:
                 type: string
                 description: Fills {environment_name} in /repos/{owner}/{repo}/environments/{environment_name}.
               wait_timer:
-                description: The amount of time to delay a job after the job is initially triggered. The time (in minutes) must be an integer between 0 and 43,200 (30 days).
                 type: integer
               prevent_self_review:
-                description: Whether or not a user who created the job is prevented from approving their own job.
                 type: boolean
               reviewers:
-                description: The people or teams that may review jobs that reference the environment. You can list up to six users or teams as reviewers. The reviewers must have at least read access to the repository. Only one of the required reviewers needs to approve the job for it to proceed.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     type:
-                      description: The type of reviewer.
                       type: string
                       enum:
                       - User
                       - Team
                     id:
-                      description: The id of the user or team who can review the deployment
                       type: integer
               deployment_branch_policy:
-                description: The type of deployment branch policy for this environment. To allow all branches to deploy, set to `null`.
                 nullable: true
                 type: object
                 properties:
                   protected_branches:
-                    description: Whether only branches with branch protection rules can deploy to this environment. If `protected_branches` is `true`, `custom_branch_policies` must be `false`; if `protected_branches` is `false`, `custom_branch_policies` must be `true`.
                     type: boolean
                   custom_branch_policies:
-                    description: Whether only branches that match the specified name patterns can deploy to this environment.  If `custom_branch_policies` is `true`, `protected_branches` must be `false`; if `custom_branch_policies` is `false`, `protected_branches` must be `true`.
                     type: boolean
                 required:
                 - custom_branch_policies

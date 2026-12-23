@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {custom_property_name} in /orgs/{org}/properties/schema/{custom_property_name}.
               value_type:
-                description: The type of the value for the property
                 type: string
                 enum:
                 - string
@@ -64,38 +63,27 @@ spec:
                 - true_false
                 - url
               required:
-                description: Whether the property is required.
                 type: boolean
               default_value:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Default value of the property
               description:
-                description: Short description of the property
                 nullable: true
                 type: string
               allowed_values:
-                description: 'An ordered list of the allowed values of the property.
-
-                  The property can have up to 200 allowed values.'
                 nullable: true
                 type: array
                 items:
                   type: string
               values_editable_by:
-                description: Who can edit the values of the property
                 nullable: true
                 type: string
                 enum:
                 - org_actors
                 - org_and_repo_actors
               regex:
-                description: 'A regular expression (RE2 syntax) that values of the property must match.
-
-                  Only supported for properties with a `value_type` of `string`.'
                 nullable: true
                 type: string
               require_explicit_values:
-                description: Whether setting properties values is mandatory
                 type: boolean
               connectionRef:
                 type: object

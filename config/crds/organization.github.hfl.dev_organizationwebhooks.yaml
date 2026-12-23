@@ -52,20 +52,15 @@ spec:
                 type: string
                 description: Fills {org} in /orgs/{org}/hooks/{hook_id}.
               name:
-                description: Must be passed as "web".
                 type: string
               config:
-                description: Key/value pairs to provide settings for this webhook.
                 type: object
                 properties:
                   url:
-                    description: The URL to which the payloads will be delivered.
                     type: string
                   content_type:
-                    description: The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`.
                     type: string
                   secret:
-                    description: If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
                     type: string
                   insecure_ssl:
                     x-kubernetes-preserve-unknown-fields: true
@@ -76,12 +71,10 @@ spec:
                 required:
                 - url
               events:
-                description: Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for. Set to `["*"]` to receive all possible events.
                 type: array
                 items:
                   type: string
               active:
-                description: Determines if notifications are sent when the webhook is triggered. Set to `true` to send notifications.
                 type: boolean
               connectionRef:
                 type: object

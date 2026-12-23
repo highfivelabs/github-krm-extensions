@@ -49,11 +49,9 @@ spec:
             type: object
             properties:
               property_name:
-                description: The name of the property
                 type: string
               value:
                 x-kubernetes-preserve-unknown-fields: true
-                description: The value assigned to the property
               owner:
                 type: string
                 description: Fills {owner} in /repos/{owner}/{repo}/properties/values.
