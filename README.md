@@ -32,7 +32,9 @@ The kinds are generated, not hand-written. `hack/gen/vendor.yaml` pins
 GitHub's OpenAPI spec; [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator finds every resource the API exposes in a create/read/update/delete
 shape, keeps those that stand in for a Terraform resource in the gap list
-(`hack/gen/terraform-gaps.json`), and writes:
+(`hack/gen/terraform-gaps.json`) or are listed in `vendor.yaml`'s
+`overrides.apiKinds` because Terraform has none (`hack/gen/api-kinds.patch`
+adds that to the generator until it ships there, HFL-1640), and writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
@@ -74,9 +76,14 @@ pattern does not turn off verified creators, and a new Copilot runner label
 does not drop the runner group. Kinds written with PATCH send only what the
 manifest names.
 
-Two kinds write a list of repositories that GitHub does not read back:
-`AgentsOrganizationSecret` and `OrganizationImmutableReleases`. With
-`selected`, their manifest must give `selected_repository_ids`.
+Some kinds write a list of repositories that GitHub does not read back, so
+the manager cannot keep it. `AgentsOrganizationSecret` and
+`OrganizationImmutableReleases` refuse `selected` without
+`selected_repository_ids`. `ActionsOrganizationSecret`,
+`DependabotOrganizationSecret`, `CodespacesOrganizationSecret` and
+`CodespacesUserSecret` do not refuse it (the first three lists can also be
+managed by a kind of their own): give `selected_repository_ids` when you
+adopt one that is limited to selected repositories.
 
 Four older kinds do not do this yet, so name every field when you adopt an
 existing one: `ActionsRepositoryPermissions`, `BranchProtectionV3`,
