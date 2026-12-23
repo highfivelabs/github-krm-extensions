@@ -15,144 +15,371 @@ kind: ClusterRole
 metadata:
   name: github-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - actions.github.hfl.dev
-  - branch.github.hfl.dev
-  - codespaces.github.hfl.dev
-  - dependabot.github.hfl.dev
-  - issue.github.hfl.dev
-  - membership.github.hfl.dev
-  - organization.github.hfl.dev
-  - release.github.hfl.dev
-  - repository.github.hfl.dev
-  - team.github.hfl.dev
-  - user.github.hfl.dev
-  - workflow.github.hfl.dev
+# BEGIN generated: kinds (hack/gen/rbac.py, from config/crds)
+- apiGroups: [actions.github.hfl.dev]
   resources:
   - actionsenvironmentsecrets
   - actionsenvironmentvariables
   - actionshostedrunners
+  - actionsorganizationoidcsubjectclaimcustomizationtemplates
   - actionsorganizationpermissionses
   - actionsorganizationsecretrepositories
   - actionsorganizationsecrets
   - actionsorganizationvariablerepositories
   - actionsorganizationvariables
   - actionsorganizationworkflowpermissionses
+  - actionsrepositoryaccesslevels
+  - actionsrepositoryoidcsubjectclaimcustomizationtemplates
   - actionsrepositorypermissionses
   - actionsrunnergroups
   - actionssecrets
   - actionsvariables
-  - branchprotectionv3s
-  - codespacesorganizationsecretrepositorieses
-  - codespacesorganizationsecrets
-  - codespacesusersecrets
-  - dependabotorganizationsecretrepositories
-  - dependabotorganizationsecrets
-  - dependabotsecrets
-  - issuelabels
-  - memberships
-  - organizationblocks
-  - releases
-  - repositorycollaborators
-  - repositorydeploykeys
-  - repositorydeploymentbranchpolicies
-  - repositoryenvironments
-  - repositorymilestones
-  - repositorytopicses
-  - repositoryvulnerabilityalertses
-  - teammemberships
-  - teamrepositories
-  - usergpgkeys
-  - usersshkeys
-  - workflowrepositorypermissionses
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [actions.github.hfl.dev]
   resources:
   - actionsenvironmentsecrets/status
   - actionsenvironmentvariables/status
   - actionshostedrunners/status
+  - actionsorganizationoidcsubjectclaimcustomizationtemplates/status
   - actionsorganizationpermissionses/status
   - actionsorganizationsecretrepositories/status
   - actionsorganizationsecrets/status
   - actionsorganizationvariablerepositories/status
   - actionsorganizationvariables/status
   - actionsorganizationworkflowpermissionses/status
+  - actionsrepositoryaccesslevels/status
+  - actionsrepositoryoidcsubjectclaimcustomizationtemplates/status
   - actionsrepositorypermissionses/status
   - actionsrunnergroups/status
   - actionssecrets/status
   - actionsvariables/status
-  - branchprotectionv3s/status
-  - codespacesorganizationsecretrepositorieses/status
-  - codespacesorganizationsecrets/status
-  - codespacesusersecrets/status
-  - dependabotorganizationsecretrepositories/status
-  - dependabotorganizationsecrets/status
-  - dependabotsecrets/status
-  - issuelabels/status
-  - memberships/status
-  - organizationblocks/status
-  - releases/status
-  - repositorycollaborators/status
-  - repositorydeploykeys/status
-  - repositorydeploymentbranchpolicies/status
-  - repositoryenvironments/status
-  - repositorymilestones/status
-  - repositorytopicses/status
-  - repositoryvulnerabilityalertses/status
-  - teammemberships/status
-  - teamrepositories/status
-  - usergpgkeys/status
-  - usersshkeys/status
-  - workflowrepositorypermissionses/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
+  verbs: [get, update, patch]
+- apiGroups: [actions.github.hfl.dev]
   resources:
   - actionsenvironmentsecrets/finalizers
   - actionsenvironmentvariables/finalizers
   - actionshostedrunners/finalizers
+  - actionsorganizationoidcsubjectclaimcustomizationtemplates/finalizers
   - actionsorganizationpermissionses/finalizers
   - actionsorganizationsecretrepositories/finalizers
   - actionsorganizationsecrets/finalizers
   - actionsorganizationvariablerepositories/finalizers
   - actionsorganizationvariables/finalizers
   - actionsorganizationworkflowpermissionses/finalizers
+  - actionsrepositoryaccesslevels/finalizers
+  - actionsrepositoryoidcsubjectclaimcustomizationtemplates/finalizers
   - actionsrepositorypermissionses/finalizers
   - actionsrunnergroups/finalizers
   - actionssecrets/finalizers
   - actionsvariables/finalizers
+  verbs: [update]
+- apiGroups: [app.github.hfl.dev]
+  resources:
+  - appinstallationrepositories
+  - appinstallationrepositorysets
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [app.github.hfl.dev]
+  resources:
+  - appinstallationrepositories/status
+  - appinstallationrepositorysets/status
+  verbs: [get, update, patch]
+- apiGroups: [app.github.hfl.dev]
+  resources:
+  - appinstallationrepositories/finalizers
+  - appinstallationrepositorysets/finalizers
+  verbs: [update]
+- apiGroups: [branch.github.hfl.dev]
+  resources:
+  - branchdefaults
+  - branches
+  - branchprotections
+  - branchprotectionv3s
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [branch.github.hfl.dev]
+  resources:
+  - branchdefaults/status
+  - branches/status
+  - branchprotections/status
+  - branchprotectionv3s/status
+  verbs: [get, update, patch]
+- apiGroups: [branch.github.hfl.dev]
+  resources:
+  - branchdefaults/finalizers
+  - branches/finalizers
+  - branchprotections/finalizers
   - branchprotectionv3s/finalizers
+  verbs: [update]
+- apiGroups: [codespaces.github.hfl.dev]
+  resources:
+  - codespacesorganizationsecretrepositorieses
+  - codespacesorganizationsecrets
+  - codespacessecrets
+  - codespacesusersecrets
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [codespaces.github.hfl.dev]
+  resources:
+  - codespacesorganizationsecretrepositorieses/status
+  - codespacesorganizationsecrets/status
+  - codespacessecrets/status
+  - codespacesusersecrets/status
+  verbs: [get, update, patch]
+- apiGroups: [codespaces.github.hfl.dev]
+  resources:
   - codespacesorganizationsecretrepositorieses/finalizers
   - codespacesorganizationsecrets/finalizers
+  - codespacessecrets/finalizers
   - codespacesusersecrets/finalizers
+  verbs: [update]
+- apiGroups: [dependabot.github.hfl.dev]
+  resources:
+  - dependabotorganizationsecretrepositories
+  - dependabotorganizationsecrets
+  - dependabotsecrets
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [dependabot.github.hfl.dev]
+  resources:
+  - dependabotorganizationsecretrepositories/status
+  - dependabotorganizationsecrets/status
+  - dependabotsecrets/status
+  verbs: [get, update, patch]
+- apiGroups: [dependabot.github.hfl.dev]
+  resources:
   - dependabotorganizationsecretrepositories/finalizers
   - dependabotorganizationsecrets/finalizers
   - dependabotsecrets/finalizers
+  verbs: [update]
+- apiGroups: [emu.github.hfl.dev]
+  resources:
+  - emugroupmappings
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [emu.github.hfl.dev]
+  resources:
+  - emugroupmappings/status
+  verbs: [get, update, patch]
+- apiGroups: [emu.github.hfl.dev]
+  resources:
+  - emugroupmappings/finalizers
+  verbs: [update]
+- apiGroups: [enterprise.github.hfl.dev]
+  resources:
+  - enterpriseactionspermissionses
+  - enterpriseactionsrunnergroups
+  - enterpriseactionsworkflowpermissionses
+  - enterpriseipallowlistentries
+  - enterpriseorganizations
+  - enterprisesecurityanalysissettingses
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [enterprise.github.hfl.dev]
+  resources:
+  - enterpriseactionspermissionses/status
+  - enterpriseactionsrunnergroups/status
+  - enterpriseactionsworkflowpermissionses/status
+  - enterpriseipallowlistentries/status
+  - enterpriseorganizations/status
+  - enterprisesecurityanalysissettingses/status
+  verbs: [get, update, patch]
+- apiGroups: [enterprise.github.hfl.dev]
+  resources:
+  - enterpriseactionspermissionses/finalizers
+  - enterpriseactionsrunnergroups/finalizers
+  - enterpriseactionsworkflowpermissionses/finalizers
+  - enterpriseipallowlistentries/finalizers
+  - enterpriseorganizations/finalizers
+  - enterprisesecurityanalysissettingses/finalizers
+  verbs: [update]
+- apiGroups: [issue.github.hfl.dev]
+  resources:
+  - issuelabels
+  - issuelabelsets
+  - issues
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [issue.github.hfl.dev]
+  resources:
+  - issuelabels/status
+  - issuelabelsets/status
+  - issues/status
+  verbs: [get, update, patch]
+- apiGroups: [issue.github.hfl.dev]
+  resources:
   - issuelabels/finalizers
+  - issuelabelsets/finalizers
+  - issues/finalizers
+  verbs: [update]
+- apiGroups: [membership.github.hfl.dev]
+  resources:
+  - memberships
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [membership.github.hfl.dev]
+  resources:
+  - memberships/status
+  verbs: [get, update, patch]
+- apiGroups: [membership.github.hfl.dev]
+  resources:
   - memberships/finalizers
+  verbs: [update]
+- apiGroups: [organization.github.hfl.dev]
+  resources:
+  - organizationblocks
+  - organizationcustompropertieses
+  - organizationrepositoryroles
+  - organizationroles
+  - organizationroleteams
+  - organizationroleusers
+  - organizationrulesets
+  - organizationsettingses
+  - organizationwebhooks
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [organization.github.hfl.dev]
+  resources:
+  - organizationblocks/status
+  - organizationcustompropertieses/status
+  - organizationrepositoryroles/status
+  - organizationroles/status
+  - organizationroleteams/status
+  - organizationroleusers/status
+  - organizationrulesets/status
+  - organizationsettingses/status
+  - organizationwebhooks/status
+  verbs: [get, update, patch]
+- apiGroups: [organization.github.hfl.dev]
+  resources:
   - organizationblocks/finalizers
+  - organizationcustompropertieses/finalizers
+  - organizationrepositoryroles/finalizers
+  - organizationroles/finalizers
+  - organizationroleteams/finalizers
+  - organizationroleusers/finalizers
+  - organizationrulesets/finalizers
+  - organizationsettingses/finalizers
+  - organizationwebhooks/finalizers
+  verbs: [update]
+- apiGroups: [release.github.hfl.dev]
+  resources:
+  - releases
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [release.github.hfl.dev]
+  resources:
+  - releases/status
+  verbs: [get, update, patch]
+- apiGroups: [release.github.hfl.dev]
+  resources:
   - releases/finalizers
+  verbs: [update]
+- apiGroups: [repository.github.hfl.dev]
+  resources:
+  - repositories
+  - repositoryautolinkreferences
+  - repositorycollaborators
+  - repositorycustomproperties
+  - repositorydependabotsecurityupdates
+  - repositorydeploykeys
+  - repositorydeploymentbranchpolicies
+  - repositorydiscussionsettings
+  - repositoryenvironments
+  - repositoryfiles
+  - repositorymilestones
+  - repositorypagessites
+  - repositorypullrequests
+  - repositoryrulesets
+  - repositorytopicses
+  - repositoryvulnerabilityalertses
+  - repositorywebhooks
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [repository.github.hfl.dev]
+  resources:
+  - repositories/status
+  - repositoryautolinkreferences/status
+  - repositorycollaborators/status
+  - repositorycustomproperties/status
+  - repositorydependabotsecurityupdates/status
+  - repositorydeploykeys/status
+  - repositorydeploymentbranchpolicies/status
+  - repositorydiscussionsettings/status
+  - repositoryenvironments/status
+  - repositoryfiles/status
+  - repositorymilestones/status
+  - repositorypagessites/status
+  - repositorypullrequests/status
+  - repositoryrulesets/status
+  - repositorytopicses/status
+  - repositoryvulnerabilityalertses/status
+  - repositorywebhooks/status
+  verbs: [get, update, patch]
+- apiGroups: [repository.github.hfl.dev]
+  resources:
+  - repositories/finalizers
+  - repositoryautolinkreferences/finalizers
   - repositorycollaborators/finalizers
+  - repositorycustomproperties/finalizers
+  - repositorydependabotsecurityupdates/finalizers
   - repositorydeploykeys/finalizers
   - repositorydeploymentbranchpolicies/finalizers
+  - repositorydiscussionsettings/finalizers
   - repositoryenvironments/finalizers
+  - repositoryfiles/finalizers
   - repositorymilestones/finalizers
+  - repositorypagessites/finalizers
+  - repositorypullrequests/finalizers
+  - repositoryrulesets/finalizers
   - repositorytopicses/finalizers
   - repositoryvulnerabilityalertses/finalizers
+  - repositorywebhooks/finalizers
+  verbs: [update]
+- apiGroups: [team.github.hfl.dev]
+  resources:
+  - teammemberses
+  - teammemberships
+  - teamrepositories
+  - teams
+  - teamsettingses
+  - teamsyncgroupmappings
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [team.github.hfl.dev]
+  resources:
+  - teammemberses/status
+  - teammemberships/status
+  - teamrepositories/status
+  - teams/status
+  - teamsettingses/status
+  - teamsyncgroupmappings/status
+  verbs: [get, update, patch]
+- apiGroups: [team.github.hfl.dev]
+  resources:
+  - teammemberses/finalizers
   - teammemberships/finalizers
   - teamrepositories/finalizers
+  - teams/finalizers
+  - teamsettingses/finalizers
+  - teamsyncgroupmappings/finalizers
+  verbs: [update]
+- apiGroups: [user.github.hfl.dev]
+  resources:
+  - usergpgkeys
+  - usersshkeys
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [user.github.hfl.dev]
+  resources:
+  - usergpgkeys/status
+  - usersshkeys/status
+  verbs: [get, update, patch]
+- apiGroups: [user.github.hfl.dev]
+  resources:
   - usergpgkeys/finalizers
   - usersshkeys/finalizers
+  verbs: [update]
+- apiGroups: [workflow.github.hfl.dev]
+  resources:
+  - workflowrepositorypermissionses
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [workflow.github.hfl.dev]
+  resources:
+  - workflowrepositorypermissionses/status
+  verbs: [get, update, patch]
+- apiGroups: [workflow.github.hfl.dev]
+  resources:
   - workflowrepositorypermissionses/finalizers
-  verbs:
-  - update
+  verbs: [update]
+# END generated: kinds
 - apiGroups:
   - core.github.hfl.dev
   resources:
