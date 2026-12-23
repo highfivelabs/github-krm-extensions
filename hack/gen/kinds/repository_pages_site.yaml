@@ -1,0 +1,40 @@
+# GitHub's pinned repos/create-pages-site and repos/update-information-about-pages-site
+# use required-only anyOf variants. This spec keeps the branch source and
+# build type present in both bodies and keeps CNAME and HTTPS on the update.
+# https://docs.github.com/en/rest/pages/pages#create-a-github-pages-site
+terraform: [github_repository_pages]
+kind: RepositoryPagesSite
+shape: upsert
+params:
+  owner:
+  repo:
+fields:
+  build_type:
+    type: string
+    enum: [legacy, workflow]
+  cname: {type: string}
+  https_enforced: {type: boolean}
+  source:
+    type: object
+    required: [branch, path]
+    properties:
+      branch: {type: string}
+      path: {type: string, enum: [/, /docs]}
+sample:
+  owner: example-owner
+  repo: example-repo
+  build_type: legacy
+  source: {branch: main, path: /}
+create:
+  method: POST
+  path: /repos/{owner}/{repo}/pages
+  request: {build_type: "{build_type}", source: "{source}"}
+read:
+  method: GET
+  path: /repos/{owner}/{repo}/pages
+update:
+  method: PUT
+  path: /repos/{owner}/{repo}/pages
+delete:
+  method: DELETE
+  path: /repos/{owner}/{repo}/pages
