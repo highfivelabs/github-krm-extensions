@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "discussionRepoNode": "rehearsal-discussionRepoNode",
+    "mainSHA": "rehearsal-mainSHA",
+    "me": "rehearsal-me",
+    "nextSHA": "rehearsal-nextSHA",
+    "orgProjects": "{{cred:org}}Projects",
+    "repoID": 280000002,
+    "repoNode": "rehearsal-repoNode",
+    "roleID": "rehearsal-roleID",
+    "team": "rehearsal-team",
+    "teamID": 280000004,
+    "teamNode": "rehearsal-teamNode"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/orgs/example-org/settings/network-configurations",
+      "body": "{\"compute_service\":\"actions\",\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"compute_service\":\"actions\",\"created_on\":\"2024-04-26T11:31:07Z\",\"id\":270000029,\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compute_service\":\"actions\",\"created_on\":\"2024-04-26T11:31:07Z\",\"id\":270000029,\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compute_service\":\"actions\",\"created_on\":\"2024-04-26T11:31:07Z\",\"id\":270000029,\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "body": "{\"compute_service\":\"changed-compute_service\",\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compute_service\":\"changed-compute_service\",\"created_on\":\"2024-04-26T11:31:07Z\",\"id\":270000029,\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compute_service\":\"changed-compute_service\",\"created_on\":\"2024-04-26T11:31:07Z\",\"id\":270000029,\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "body": "{\"compute_service\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compute_service\":\"hfl-live-drift\",\"created_on\":\"2024-04-26T11:31:07Z\",\"id\":270000029,\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compute_service\":\"hfl-live-drift\",\"created_on\":\"2024-04-26T11:31:07Z\",\"id\":270000029,\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "body": "{\"compute_service\":\"changed-compute_service\",\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compute_service\":\"changed-compute_service\",\"created_on\":\"2024-04-26T11:31:07Z\",\"id\":270000029,\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compute_service\":\"changed-compute_service\",\"created_on\":\"2024-04-26T11:31:07Z\",\"id\":270000029,\"name\":\"example-name\",\"network_settings_ids\":[\"23456789ABDCEF1\"]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/orgs/example-org/settings/network-configurations/270000029",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

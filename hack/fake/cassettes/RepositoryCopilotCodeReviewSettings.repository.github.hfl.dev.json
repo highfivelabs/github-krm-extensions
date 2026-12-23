@@ -1,0 +1,108 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "discussionRepoNode": "rehearsal-discussionRepoNode",
+    "mainSHA": "rehearsal-mainSHA",
+    "me": "rehearsal-me",
+    "nextSHA": "rehearsal-nextSHA",
+    "orgProjects": "{{cred:org}}Projects",
+    "repoID": 280000002,
+    "repoNode": "rehearsal-repoNode",
+    "roleID": "rehearsal-roleID",
+    "team": "rehearsal-team",
+    "teamID": 280000004,
+    "teamNode": "rehearsal-teamNode"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[]}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "body": "{\"severity_filter\":\"low\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"low\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"low\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"low\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "body": "{\"severity_filter\":\"changed-severity_filter\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"changed-severity_filter\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"changed-severity_filter\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "body": "{\"severity_filter\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "body": "{\"severity_filter\":\"changed-severity_filter\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"changed-severity_filter\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"changed-severity_filter\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/example-owner/example-repo/copilot/code-review/settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"available_review_efforts\":[],\"severity_filter\":\"changed-severity_filter\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "discussionRepoNode": "rehearsal-discussionRepoNode",
+    "mainSHA": "rehearsal-mainSHA",
+    "me": "rehearsal-me",
+    "nextSHA": "rehearsal-nextSHA",
+    "orgProjects": "{{cred:org}}Projects",
+    "repoID": 280000002,
+    "repoNode": "rehearsal-repoNode",
+    "roleID": "rehearsal-roleID",
+    "team": "rehearsal-team",
+    "teamID": 280000004,
+    "teamNode": "rehearsal-teamNode"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "body": "{\"runner_type\":\"standard\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"standard\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"standard\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"standard\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "body": "{\"runner_type\":\"changed-runner_type\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"changed-runner_type\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"changed-runner_type\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "body": "{\"runner_type\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "body": "{\"runner_type\":\"changed-runner_type\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"changed-runner_type\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"changed-runner_type\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/example-owner/example-repo/dependabot/runner-settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"runner_type\":\"changed-runner_type\"}\n"
+    }
+  ]
+}

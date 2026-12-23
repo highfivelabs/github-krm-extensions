@@ -29,6 +29,7 @@ rules:
   - actionsorganizationforkpullrequestapprovals
   - actionsorganizationoidcsubjectclaimcustomizationtemplates
   - actionsorganizationpermissionses
+  - actionsorganizationpolicies
   - actionsorganizationprivateforkworkflowses
   - actionsorganizationsecretrepositories
   - actionsorganizationsecrets
@@ -45,6 +46,7 @@ rules:
   - actionsrepositoryforkpullrequestapprovals
   - actionsrepositoryoidcsubjectclaimcustomizationtemplates
   - actionsrepositorypermissionses
+  - actionsrepositorypolicies
   - actionsrepositoryprivateforkworkflowses
   - actionsrunnergrouprepositorieses
   - actionsrunnergroups
@@ -64,6 +66,7 @@ rules:
   - actionsorganizationforkpullrequestapprovals/status
   - actionsorganizationoidcsubjectclaimcustomizationtemplates/status
   - actionsorganizationpermissionses/status
+  - actionsorganizationpolicies/status
   - actionsorganizationprivateforkworkflowses/status
   - actionsorganizationsecretrepositories/status
   - actionsorganizationsecrets/status
@@ -80,6 +83,7 @@ rules:
   - actionsrepositoryforkpullrequestapprovals/status
   - actionsrepositoryoidcsubjectclaimcustomizationtemplates/status
   - actionsrepositorypermissionses/status
+  - actionsrepositorypolicies/status
   - actionsrepositoryprivateforkworkflowses/status
   - actionsrunnergrouprepositorieses/status
   - actionsrunnergroups/status
@@ -99,6 +103,7 @@ rules:
   - actionsorganizationforkpullrequestapprovals/finalizers
   - actionsorganizationoidcsubjectclaimcustomizationtemplates/finalizers
   - actionsorganizationpermissionses/finalizers
+  - actionsorganizationpolicies/finalizers
   - actionsorganizationprivateforkworkflowses/finalizers
   - actionsorganizationsecretrepositories/finalizers
   - actionsorganizationsecrets/finalizers
@@ -115,11 +120,33 @@ rules:
   - actionsrepositoryforkpullrequestapprovals/finalizers
   - actionsrepositoryoidcsubjectclaimcustomizationtemplates/finalizers
   - actionsrepositorypermissionses/finalizers
+  - actionsrepositorypolicies/finalizers
   - actionsrepositoryprivateforkworkflowses/finalizers
   - actionsrunnergrouprepositorieses/finalizers
   - actionsrunnergroups/finalizers
   - actionssecrets/finalizers
   - actionsvariables/finalizers
+  verbs: [update]
+- apiGroups: [agents.github.hfl.dev]
+  resources:
+  - agentsorganizationsecrets
+  - agentsorganizationvariables
+  - agentsrepositorysecrets
+  - agentsrepositoryvariables
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [agents.github.hfl.dev]
+  resources:
+  - agentsorganizationsecrets/status
+  - agentsorganizationvariables/status
+  - agentsrepositorysecrets/status
+  - agentsrepositoryvariables/status
+  verbs: [get, update, patch]
+- apiGroups: [agents.github.hfl.dev]
+  resources:
+  - agentsorganizationsecrets/finalizers
+  - agentsorganizationvariables/finalizers
+  - agentsrepositorysecrets/finalizers
+  - agentsrepositoryvariables/finalizers
   verbs: [update]
 - apiGroups: [app.github.hfl.dev]
   resources:
@@ -142,6 +169,7 @@ rules:
   - branches
   - branchprotections
   - branchprotectionv3s
+  - branchprotectionv3signatureses
   verbs: [get, list, watch, update, patch]
 - apiGroups: [branch.github.hfl.dev]
   resources:
@@ -149,6 +177,7 @@ rules:
   - branches/status
   - branchprotections/status
   - branchprotectionv3s/status
+  - branchprotectionv3signatureses/status
   verbs: [get, update, patch]
 - apiGroups: [branch.github.hfl.dev]
   resources:
@@ -156,6 +185,7 @@ rules:
   - branches/finalizers
   - branchprotections/finalizers
   - branchprotectionv3s/finalizers
+  - branchprotectionv3signatureses/finalizers
   verbs: [update]
 - apiGroups: [codespaces.github.hfl.dev]
   resources:
@@ -222,6 +252,9 @@ rules:
   - enterpriseactionsrunnergroups
   - enterpriseactionsselfhostedrunnerses
   - enterpriseactionsworkflowpermissionses
+  - enterprisecodesecurityconfigurations
+  - enterprisecodesecuritydefaults
+  - enterprisecopilotcodereviewpolicies
   - enterpriseipallowlistentries
   - enterpriseorganizations
   - enterprisesecurityanalysissettingses
@@ -240,6 +273,9 @@ rules:
   - enterpriseactionsrunnergroups/status
   - enterpriseactionsselfhostedrunnerses/status
   - enterpriseactionsworkflowpermissionses/status
+  - enterprisecodesecurityconfigurations/status
+  - enterprisecodesecuritydefaults/status
+  - enterprisecopilotcodereviewpolicies/status
   - enterpriseipallowlistentries/status
   - enterpriseorganizations/status
   - enterprisesecurityanalysissettingses/status
@@ -258,6 +294,9 @@ rules:
   - enterpriseactionsrunnergroups/finalizers
   - enterpriseactionsselfhostedrunnerses/finalizers
   - enterpriseactionsworkflowpermissionses/finalizers
+  - enterprisecodesecurityconfigurations/finalizers
+  - enterprisecodesecuritydefaults/finalizers
+  - enterprisecopilotcodereviewpolicies/finalizers
   - enterpriseipallowlistentries/finalizers
   - enterpriseorganizations/finalizers
   - enterprisesecurityanalysissettingses/finalizers
@@ -295,7 +334,20 @@ rules:
 - apiGroups: [organization.github.hfl.dev]
   resources:
   - organizationblocks
+  - organizationbudgets
+  - organizationcodescanningaiscans
+  - organizationcodesecurityconfigurations
+  - organizationcodesecuritydefaults
+  - organizationcopilotcodereviewpolicies
+  - organizationcopilotcodereviewrunners
+  - organizationcopilotcodereviewsettingses
+  - organizationcopilotcodingagentpermissionses
+  - organizationcopilotcodingagentrepositorieses
   - organizationcustompropertieses
+  - organizationimmutablereleaseses
+  - organizationnetworkconfigurations
+  - organizationprivateregistries
+  - organizationpullrequestcreationcaps
   - organizationrepositoryroles
   - organizationroles
   - organizationroleteams
@@ -307,7 +359,20 @@ rules:
 - apiGroups: [organization.github.hfl.dev]
   resources:
   - organizationblocks/status
+  - organizationbudgets/status
+  - organizationcodescanningaiscans/status
+  - organizationcodesecurityconfigurations/status
+  - organizationcodesecuritydefaults/status
+  - organizationcopilotcodereviewpolicies/status
+  - organizationcopilotcodereviewrunners/status
+  - organizationcopilotcodereviewsettingses/status
+  - organizationcopilotcodingagentpermissionses/status
+  - organizationcopilotcodingagentrepositorieses/status
   - organizationcustompropertieses/status
+  - organizationimmutablereleaseses/status
+  - organizationnetworkconfigurations/status
+  - organizationprivateregistries/status
+  - organizationpullrequestcreationcaps/status
   - organizationrepositoryroles/status
   - organizationroles/status
   - organizationroleteams/status
@@ -319,7 +384,20 @@ rules:
 - apiGroups: [organization.github.hfl.dev]
   resources:
   - organizationblocks/finalizers
+  - organizationbudgets/finalizers
+  - organizationcodescanningaiscans/finalizers
+  - organizationcodesecurityconfigurations/finalizers
+  - organizationcodesecuritydefaults/finalizers
+  - organizationcopilotcodereviewpolicies/finalizers
+  - organizationcopilotcodereviewrunners/finalizers
+  - organizationcopilotcodereviewsettingses/finalizers
+  - organizationcopilotcodingagentpermissionses/finalizers
+  - organizationcopilotcodingagentrepositorieses/finalizers
   - organizationcustompropertieses/finalizers
+  - organizationimmutablereleaseses/finalizers
+  - organizationnetworkconfigurations/finalizers
+  - organizationprivateregistries/finalizers
+  - organizationpullrequestcreationcaps/finalizers
   - organizationrepositoryroles/finalizers
   - organizationroles/finalizers
   - organizationroleteams/finalizers
@@ -344,16 +422,25 @@ rules:
   resources:
   - repositories
   - repositoryautolinkreferences
+  - repositorycodequalitysetups
+  - repositorycodescanningaiscans
+  - repositorycodescanningdefaultsetups
   - repositorycollaborators
+  - repositorycopilotcodereviewsettingses
   - repositorycustomproperties
+  - repositorydependabotrunnersettingses
   - repositorydependabotsecurityupdates
   - repositorydeploykeys
   - repositorydeploymentbranchpolicies
   - repositorydiscussionsettings
+  - repositoryenvironmentprotectionrules
   - repositoryenvironments
   - repositoryfiles
+  - repositoryimmutablereleaseses
   - repositorymilestones
   - repositorypagessites
+  - repositoryprivatevulnerabilityreportings
+  - repositorypullrequestcreationcaps
   - repositorypullrequests
   - repositoryrulesets
   - repositorytopicses
@@ -364,16 +451,25 @@ rules:
   resources:
   - repositories/status
   - repositoryautolinkreferences/status
+  - repositorycodequalitysetups/status
+  - repositorycodescanningaiscans/status
+  - repositorycodescanningdefaultsetups/status
   - repositorycollaborators/status
+  - repositorycopilotcodereviewsettingses/status
   - repositorycustomproperties/status
+  - repositorydependabotrunnersettingses/status
   - repositorydependabotsecurityupdates/status
   - repositorydeploykeys/status
   - repositorydeploymentbranchpolicies/status
   - repositorydiscussionsettings/status
+  - repositoryenvironmentprotectionrules/status
   - repositoryenvironments/status
   - repositoryfiles/status
+  - repositoryimmutablereleaseses/status
   - repositorymilestones/status
   - repositorypagessites/status
+  - repositoryprivatevulnerabilityreportings/status
+  - repositorypullrequestcreationcaps/status
   - repositorypullrequests/status
   - repositoryrulesets/status
   - repositorytopicses/status
@@ -384,16 +480,25 @@ rules:
   resources:
   - repositories/finalizers
   - repositoryautolinkreferences/finalizers
+  - repositorycodequalitysetups/finalizers
+  - repositorycodescanningaiscans/finalizers
+  - repositorycodescanningdefaultsetups/finalizers
   - repositorycollaborators/finalizers
+  - repositorycopilotcodereviewsettingses/finalizers
   - repositorycustomproperties/finalizers
+  - repositorydependabotrunnersettingses/finalizers
   - repositorydependabotsecurityupdates/finalizers
   - repositorydeploykeys/finalizers
   - repositorydeploymentbranchpolicies/finalizers
   - repositorydiscussionsettings/finalizers
+  - repositoryenvironmentprotectionrules/finalizers
   - repositoryenvironments/finalizers
   - repositoryfiles/finalizers
+  - repositoryimmutablereleaseses/finalizers
   - repositorymilestones/finalizers
   - repositorypagessites/finalizers
+  - repositoryprivatevulnerabilityreportings/finalizers
+  - repositorypullrequestcreationcaps/finalizers
   - repositorypullrequests/finalizers
   - repositoryrulesets/finalizers
   - repositorytopicses/finalizers
@@ -431,16 +536,19 @@ rules:
   resources:
   - usergpgkeys
   - usersshkeys
+  - usersshsigningkeys
   verbs: [get, list, watch, update, patch]
 - apiGroups: [user.github.hfl.dev]
   resources:
   - usergpgkeys/status
   - usersshkeys/status
+  - usersshsigningkeys/status
   verbs: [get, update, patch]
 - apiGroups: [user.github.hfl.dev]
   resources:
   - usergpgkeys/finalizers
   - usersshkeys/finalizers
+  - usersshsigningkeys/finalizers
   verbs: [update]
 - apiGroups: [workflow.github.hfl.dev]
   resources:

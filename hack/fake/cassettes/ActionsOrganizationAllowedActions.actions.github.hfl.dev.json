@@ -1,18 +1,11 @@
 {
-  "recorded": "2000-01-01T00:02:04Z",
+  "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
   "vars": {
-    "discussionRepoNode": "rehearsal-discussionRepoNode",
-    "mainSHA": "rehearsal-mainSHA",
     "me": "rehearsal-me",
-    "nextSHA": "rehearsal-nextSHA",
-    "orgProjects": "{{cred:org}}Projects",
     "repoID": 280000002,
-    "repoNode": "rehearsal-repoNode",
-    "roleID": "rehearsal-roleID",
     "team": "rehearsal-team",
-    "teamID": 280000004,
-    "teamNode": "rehearsal-teamNode"
+    "teamID": 280000004
   },
   "interactions": [
     {
@@ -30,11 +23,19 @@
       "response": "{}\n"
     },
     {
+      "method": "PUT",
+      "path": "/orgs/example-org/actions/permissions/selected-actions",
+      "body": "{\"github_owned_allowed\":true,\"patterns_allowed\":[\"octo-org/*\",\"octo-org/deploy@v1\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"github_owned_allowed\":true,\"patterns_allowed\":[\"octo-org/deploy@v1\",\"octo-org/*\"]}\n"
+    },
+    {
       "method": "GET",
       "path": "/orgs/example-org/actions/permissions/selected-actions",
       "status": 200,
       "contentType": "application/json",
-      "response": "{}\n"
+      "response": "{\"github_owned_allowed\":true,\"patterns_allowed\":[\"octo-org/deploy@v1\",\"octo-org/*\"]}\n"
     },
     {
       "method": "PUT",
@@ -42,7 +43,7 @@
       "body": "{}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{}\n"
+      "response": "{\"github_owned_allowed\":true,\"patterns_allowed\":[\"octo-org/deploy@v1\",\"octo-org/*\"]}\n"
     }
   ]
 }
