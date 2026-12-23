@@ -255,3 +255,15 @@ func TestGistFilesAreComparedByContent(t *testing.T) {
 	reconcile()
 	wrote(t, "file edited", g, `PATCH /gists/g1 {"files":{"hello.sh":{"content":"echo hello"}}}`)
 }
+
+// A display name is not an identifier: its case is kept. An address GitHub
+// keeps private is not written at every sync.
+func TestUserProfileKeepsTheCaseOfAName(t *testing.T) {
+	g := &gitHub{now: map[string]any{"login": "octo", "name": "jane doe", "email": nil}}
+	reconcile, _ := g.manage(t, "UserProfile", map[string]any{"name": "Jane Doe", "email": "jane@example.com"})
+	reconcile()
+	wrote(t, "name in another case", g, `PATCH /user {"email":"jane@example.com","name":"Jane Doe"}`)
+	g.now = map[string]any{"login": "octo", "name": "Jane Doe", "email": nil}
+	reconcile()
+	wrote(t, "second sync", g)
+}

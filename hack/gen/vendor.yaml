@@ -177,7 +177,6 @@ overrides:
     "/orgs/{org}/interaction-limits": OrganizationInteractionLimit
     "/repos/{owner}/{repo}/interaction-limits": RepositoryInteractionLimit
     "/user/interaction-limits": UserInteractionLimit
-    "/user": UserProfile
     "/user/blocks/{username}": UserBlockedUser
     "/user/following/{username}": UserFollowedUser
     "/user/starred/{owner}/{repo}": UserStarredRepository
@@ -194,7 +193,6 @@ overrides:
     "/agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge": AgentsPullRequestMerge
   # A sample value for fields the API lists as optional.
   apiSamples:
-    /user: {bio: Keeps the build green.}
     /repos/{owner}/{repo}/subscription: {subscribed: true}
     /gists/{gist_id}: {description: Example script, files: {hello.sh: {content: "echo hello"}}, public: false}
     /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}: &spaceNote {resource_type: free_text, metadata: {name: notes.txt, text: Some helpful notes}}
@@ -428,7 +426,7 @@ describe:
   UserCodespace:
     spec.repository_id: The repository's numeric ID. Fixed when the codespace is made.
     spec.machine: The machine type. A change applies the next time the codespace starts.
-    spec.retention_period_minutes: How long GitHub keeps the codespace once it is idle, 43200 (30 days) at most. The manager makes a new one when it is gone.
+    spec.retention_period_minutes: How long GitHub keeps the codespace once it is idle, 30 days (43200) at most. The manager makes a new one when it is gone, and that one runs, and costs money, until it is idle again. Set days, not 0.
   Gist:
     spec.files: 'The files, each under its name: {hello.sh: {content: ...}}. A file taken out of the spec stays in the gist.'
     spec.public: Whether anyone can find the gist. Without it, the gist is secret, which is not private; anyone with its URL can read it. Fixed when it is made.
@@ -436,7 +434,7 @@ describe:
     spec.subscribed: Whether the token's owner watches the repository.
     spec.ignored: Whether GitHub sends its owner no notifications from it at all.
   UserProfile:
-    spec.email: The address shown on the profile; it must be one of the account's verified addresses.
+    spec.email: The address shown on the profile; it must be one of the account's verified addresses. GitHub does not answer it while the account keeps its addresses private, so it is written when the spec changes and not compared.
   AgentsRepositoryAutomation:
     spec.type: 'Whose name it runs under, fixed when it is made: personal (the default) acts as the user whose token made it, shared as the Copilot app.'
     spec.enabled: Whether its triggers start it. On unless set to false.

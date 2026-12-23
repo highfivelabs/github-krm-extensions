@@ -4,7 +4,7 @@ kind: CustomResourceDefinition
 metadata:
   name: userprofiles.user.github.hfl.dev
   annotations:
-    hfl.dev/api-path: /user
+    hfl.dev/api-path: GET /user; PATCH /user
     hfl.dev/readiness: fake
 spec:
   group: user.github.hfl.dev
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "UserProfile: settings resource at /user. Fields keep the API's own names."
+        description: "UserProfile: settings resource at GET /user; PATCH /user. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -51,7 +51,7 @@ spec:
                 type: string
               email:
                 type: string
-                description: The address shown on the profile; it must be one of the account's verified addresses.
+                description: The address shown on the profile; it must be one of the account's verified addresses. GitHub does not answer it while the account keeps its addresses private, so it is written when the spec changes and not compared.
               blog:
                 type: string
               twitter_username:

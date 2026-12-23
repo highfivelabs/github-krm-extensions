@@ -72,7 +72,7 @@ spec:
                 type: integer
               retention_period_minutes:
                 type: integer
-                description: How long GitHub keeps the codespace once it is idle, 43200 (30 days) at most. The manager makes a new one when it is gone.
+                description: How long GitHub keeps the codespace once it is idle, 30 days (43200) at most. The manager makes a new one when it is gone, and that one runs, and costs money, until it is idle again. Set days, not 0.
               display_name:
                 type: string
               connectionRef:

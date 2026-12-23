@@ -1,0 +1,37 @@
+# The profile of the token's owner. Written by hand because its name is a
+# person's, whose case matters; vendor.yaml's caseInsensitive takes every
+# generated kind's name for an identifier.
+# Paths and fields: the pinned REST description (github/rest-api-description
+# 2a33d9c), users/get-authenticated and users/update-authenticated.
+apiOnly: true
+kind: UserProfile
+group: user
+shape: settings
+fields:
+  name:
+    type: string
+  email:
+    type: string
+  blog:
+    type: string
+  twitter_username:
+    type: string
+    nullable: true
+  company:
+    type: string
+  location:
+    type: string
+  hireable:
+    type: boolean
+  bio:
+    type: string
+writeOnly: [email]
+sample:
+  name: Example Bot
+  bio: Keeps the build green.
+read:
+  method: GET
+  path: /user
+update:
+  method: PATCH
+  path: /user

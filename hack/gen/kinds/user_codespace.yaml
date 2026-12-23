@@ -1,7 +1,8 @@
 # A codespace of the token's owner. The create names the repository by its ID;
 # the read answers the repository and the machine as whole objects, so those
 # are written, not compared. GitHub deletes a codespace that has been idle for
-# its retention period.
+# its retention period, and the manager then makes a new one: a period of 0 would
+# make one again and again.
 # Paths and fields: the pinned REST description (github/rest-api-description
 # 2a33d9c), codespaces/{create,get,update,delete}-for-authenticated-user. The
 # create's other form, from a pull request, is left out, and so is location,

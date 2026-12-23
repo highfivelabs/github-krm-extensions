@@ -147,7 +147,6 @@ Terraform gap types: 83 of 88 covered by these kinds; 5 not built (vendor.yaml h
 | UserCopilotSpaceResource | `user.github.hfl.dev` | crud | `/users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}` | — | fake |
 | UserFollowedUser | `user.github.hfl.dev` | upsert | `/user/following/{username}` | — | fake |
 | UserInteractionLimit | `user.github.hfl.dev` | upsert | `/user/interaction-limits` | — | fake |
-| UserProfile | `user.github.hfl.dev` | settings | `/user` | — | fake |
 | UserSshSigningKey | `user.github.hfl.dev` | crud | `/user/ssh_signing_keys/{ssh_signing_key_id}` | — | fake |
 | UserStarredRepository | `user.github.hfl.dev` | upsert | `/user/starred/{owner}/{repo}` | — | fake |
 | BranchProtection | `branch.github.hfl.dev` | crud | `/graphql` GraphQL `BranchProtectionRule` | `github_branch_protection` | fake |
@@ -171,6 +170,7 @@ Terraform gap types: 83 of 88 covered by these kinds; 5 not built (vendor.yaml h
 | TeamMembers | `team.github.hfl.dev` | set | `/orgs/{org}/teams/{team_slug}/members` | `github_team_members` | live |
 | UserCodespace | `user.github.hfl.dev` | crud | `/user/codespaces/{id}` | — | fake |
 | UserCopilotSpace | `user.github.hfl.dev` | crud | `/users/{username}/copilot-spaces/{id}` | — | fake |
+| UserProfile | `user.github.hfl.dev` | settings | `/user` | — | fake |
 | UserProjectItem | `user.github.hfl.dev` | crud | `/users/{username}/projectsV2/{project_number}/items/{id}` | — | fake |
 
 ## Not built (5)

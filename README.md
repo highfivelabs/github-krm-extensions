@@ -360,7 +360,7 @@ be one made for the purpose: `UserProfile`, `UserBlockedUser`,
 `UserFollowedUser`, `UserStarredRepository`, `GistStar`,
 `RepositorySubscription`, `OrganizationPublicMember` (whose `username` must be
 that account), `Gist` and `UserCodespace`. Deleting a `UserProfile` object
-leaves the profile.
+leaves the profile, and an `email` changed on GitHub is not seen.
 
 A `Gist` update changes the files the spec names and leaves the others: to
 remove a file, remove it on GitHub too. A gist that is not public can still be
@@ -370,7 +370,8 @@ A `UserCodespace` costs money while it runs. Deleting the object deletes the
 codespace, with any work not pushed, so it waits for
 `krm.hfl.dev/deletion-policy: delete` (or `abandon`). GitHub deletes a
 codespace that has been idle for its retention period; the manager then makes
-a new, empty one. A machine changed outside Kubernetes is not seen.
+a new, empty one, which runs until it is idle. Set `retention_period_minutes`
+to days: with 0, that repeats without end. A machine changed outside Kubernetes is not seen.
 
 The kinds for artifact and log retention, fork pull requests, self-hosted
 runners and cache limits have no Terraform equivalent. Like every settings
