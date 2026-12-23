@@ -58,15 +58,8 @@ spec:
                 type: string
                 description: Fills {environment_name} in /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}.
               name:
-                description: 'The name pattern that branches or tags must match in order to deploy to the environment.
-
-
-                  Wildcard characters will not match `/`. For example, to match branches that begin with `release/` and contain an additional single slash, use `release/*/*`.
-
-                  For more information about pattern matching syntax, see the [Ruby File.fnmatch documentation](https://ruby-doc.org/core-2.5.1/File.html#method-c-fnmatch)'
                 type: string
               type:
-                description: Whether this rule targets a branch or tag
                 type: string
                 enum:
                 - branch
