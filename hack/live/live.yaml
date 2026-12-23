@@ -264,6 +264,29 @@ kinds:
   change: {requiresLinearHistory: true}
   drift: false
 
+- kind: RepositoryDependabotSecurityUpdate
+  before:
+  - {method: PUT, path: "/repos/{{cred:org}}/{{run}}/vulnerability-alerts"}
+  replaceSample: true
+  spec: {owner: "{{cred:org}}", repo: "{{run}}", enabled: true}
+
+- kind: RepositoryPagesSite
+  before:
+  - method: PUT
+    path: "/repos/{{cred:org}}/{{run}}/contents/docs/index.md"
+    body: {message: Seed Pages source, content: IyBQYWdlcwo=}
+  replaceSample: true
+  spec: {owner: "{{cred:org}}", repo: "{{run}}", build_type: legacy, source: {branch: main, path: /}}
+  change: {source: {branch: main, path: /docs}}
+  drift: {branch: main, path: /}
+
+- kind: RepositoryDiscussionSetting
+  before:
+  - {method: GET, path: "/repos/{{cred:org}}/{{run}}", save: {discussionRepoNode: node_id}}
+  replaceSample: true
+  spec: {repositoryId: "{{var:discussionRepoNode}}", enabled: true}
+  change: {enabled: false}
+
 - kind: RepositoryCollaborator
   skip: "needs a second GitHub account: the test organization's only member is its owner, who has admin on every repository, so adding, changing and removing them as a collaborator change nothing (the read answers 204 before and after the delete)"
 
@@ -459,20 +482,6 @@ kinds:
   skip: "needs a GitHub App installed on the test organization for selected repositories, and the installation's ID; none is installed"
 - kind: AppInstallationRepositorySet
   skip: "needs a GitHub App installed on the test organization for selected repositories, and the installation's ID; none is installed"
-- kind: RepositoryDependabotSecurityUpdate
-  before:
-  - {method: PUT, path: "/repos/{{cred:org}}/{{run}}/vulnerability-alerts"}
-  replaceSample: true
-  spec: {owner: "{{cred:org}}", repo: "{{run}}", enabled: true}
-- kind: RepositoryPagesSite
-  before:
-  - method: PUT
-    path: "/repos/{{cred:org}}/{{run}}/contents/docs/index.md"
-    body: {message: Seed Pages source, content: IyBQYWdlcwo=}
-  replaceSample: true
-  spec: {owner: "{{cred:org}}", repo: "{{run}}", build_type: legacy, source: {branch: main, path: /}}
-  change: {source: {branch: main, path: /docs}}
-  drift: {branch: main, path: /}
 # GitHub Enterprise Cloud: the free organization belongs to no enterprise
 # and has no Enterprise Cloud features; left fake (Open decisions KLIVE3).
 - kind: EnterpriseActionsPermissions

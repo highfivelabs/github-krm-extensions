@@ -60,6 +60,7 @@ resources:
 - repository.github.hfl.dev_repositorydependabotsecurityupdates.yaml
 - repository.github.hfl.dev_repositorydeploykeys.yaml
 - repository.github.hfl.dev_repositorydeploymentbranchpolicies.yaml
+- repository.github.hfl.dev_repositorydiscussionsettings.yaml
 - repository.github.hfl.dev_repositoryenvironments.yaml
 - repository.github.hfl.dev_repositoryfiles.yaml
 - repository.github.hfl.dev_repositorymilestones.yaml
