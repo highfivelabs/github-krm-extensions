@@ -338,7 +338,9 @@ is an `OrganizationCopilotSpaceResource` or a `UserCopilotSpaceResource`.
 
 `OrganizationProjectItem` and `UserProjectItem` put an issue or a pull request
 on a project, and take it off when deleted. They do not set the item's fields,
-such as its status.
+such as its status, and GitHub drops those values with the item: made again, it
+starts empty. To delete the object and keep the item, set the
+`krm.hfl.dev/deletion-policy: abandon` annotation first.
 
 An `OrganizationCampaign` keeps the alerts it was made with. GitHub reads its
 managers back as whole users and teams, so a manager changed outside

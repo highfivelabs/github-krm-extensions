@@ -4016,6 +4016,8 @@ kinds:
     find:
       field: number
       param: artifact_number
+    query:
+      per_page: '100'
   update:
     method: PATCH
     path: /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}

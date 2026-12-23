@@ -264,8 +264,9 @@ overrides:
       list: repositories
       field: id
   # The lists above answer 30 elements a page unless asked for more (100 at
-  # most); the runtime reads one page.
+  # most); the runtime follows GitHub's links to the pages after it.
   readQuery:
+    /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}: {per_page: 100}
     /orgs/{org}/organization-roles/teams/{team_slug}/{role_id}: {per_page: 100}
     /orgs/{org}/organization-roles/users/{username}/{role_id}: {per_page: 100}
     /user/installations/{installation_id}/repositories/{repository_id}: {per_page: 100}
