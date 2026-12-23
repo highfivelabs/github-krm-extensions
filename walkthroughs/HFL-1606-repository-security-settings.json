@@ -1,0 +1,52 @@
+{
+  "summary": "The GitHub controller can enforce the Dependabot security update and environment admin bypass settings when a repository moves from Terraform.",
+  "primer": {
+    "question": "How does the controller preserve repository security settings during adoption?",
+    "use_cases": [
+      {
+        "name": "Adopt a repository and its release environment",
+        "teams": ["Repository administrators"],
+        "resources": ["RepositoryDependabotSecurityUpdate", "RepositoryEnvironment"],
+        "decided": [
+          "The Dependabot object records an explicit desired boolean and reconciles it against GitHub's enabled field.",
+          "The environment object carries the administrator bypass field alongside its other deployment protection settings."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Reconcile the Dependabot setting as a boolean",
+      "rationale": "GitHub returns HTTP 200 for both settings. The response's enabled field determines whether a write is needed. Manifests without enabled continue to request true.",
+      "example": "An administrator sets enabled to false on a migrated repository. The controller disables security update pull requests and keeps vulnerability alerts on.",
+      "eli5": "GitHub can report on or off with the same HTTP status. The controller reads the switch itself before changing it.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: repository.github.hfl.dev/v1alpha1\nkind: RepositoryDependabotSecurityUpdate\nmetadata:\n  name: repo-updates\nspec:\n  owner: example-owner\n  repo: example-repo\n  enabled: false"
+        }
+      ]
+    },
+    {
+      "title": "Reconcile administrator bypass on the environment",
+      "rationale": "GitHub reads and writes this boolean on the environment. The controller compares it when set, and an omitted field leaves the existing manifest behavior intact.",
+      "example": "An administrator sets can_admins_bypass to false on a protected release environment so its configured rules also apply to administrators.",
+      "eli5": "An environment can require approval before a deployment. This setting makes administrators follow the configured checks too.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: repository.github.hfl.dev/v1alpha1\nkind: RepositoryEnvironment\nmetadata:\n  name: release-environment\nspec:\n  owner: example-owner\n  repo: example-repo\n  environmentName: release\n  can_admins_bypass: false"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "Enabling Dependabot security updates requires vulnerability alerts. Disabling its security update pull requests leaves the separate vulnerability alert setting alone.",
+    "Restricted administrator bypass can prevent an emergency deployment from proceeding until the configured rules pass.",
+    "Both settings use the existing GitHub Connection and require access to administer the target repository."
+  ],
+  "questions": []
+}

@@ -101,7 +101,7 @@ repos,/repos/{owner}/{repo}/actions/variables/{name},crud,github_actions_variabl
 repos,/repos/{owner}/{repo}/agents/secrets/{secret_name},upsert,,,
 repos,/repos/{owner}/{repo}/agents/variables/{name},crud,,,
 repos,/repos/{owner}/{repo}/autolinks/{autolink_id},crud,github_repository_autolink_reference,,RepositoryAutolinkReference
-repos,/repos/{owner}/{repo}/automated-security-fixes,upsert,github_repository_dependabot_security_updates,,RepositoryDependabotSecurityUpdate
+repos,/repos/{owner}/{repo}/automated-security-fixes,upsert,,,RepositoryDependabotSecurityUpdate
 repos,/repos/{owner}/{repo}/branches/{branch}/protection,upsert,github_branch_protection_v3,,BranchProtectionV3
 repos,/repos/{owner}/{repo}/code-quality/setup,settings,,,
 repos,/repos/{owner}/{repo}/code-scanning/ai-scan,settings,,,

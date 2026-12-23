@@ -460,7 +460,10 @@ kinds:
 - kind: AppInstallationRepositorySet
   skip: "needs a GitHub App installed on the test organization for selected repositories, and the installation's ID; none is installed"
 - kind: RepositoryDependabotSecurityUpdate
-  skip: "a repository with Dependabot security updates off reads 200 {enabled: false}, not 404 (Terraform reads it so), so the manager would take it as already set and never send the PUT, and the delete is never seen gone; the read needs enabled as its presence field"
+  before:
+  - {method: PUT, path: "/repos/{{cred:org}}/{{run}}/vulnerability-alerts"}
+  replaceSample: true
+  spec: {owner: "{{cred:org}}", repo: "{{run}}", enabled: true}
 - kind: RepositoryPagesSite
   before:
   - method: PUT
