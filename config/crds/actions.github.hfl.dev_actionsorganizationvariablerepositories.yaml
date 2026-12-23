@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {name} in /orgs/{org}/actions/variables/{name}/repositories.
               selected_repository_ids:
-                description: The IDs of the repositories that can access the organization variable.
                 type: array
                 items:
                   type: integer

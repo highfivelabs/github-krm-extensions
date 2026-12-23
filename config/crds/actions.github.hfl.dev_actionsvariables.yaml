@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {repo} in /repos/{owner}/{repo}/actions/variables/{name}.
               name:
-                description: The name of the variable.
                 type: string
               value:
-                description: The value of the variable.
                 type: string
               connectionRef:
                 type: object
