@@ -3,16 +3,6 @@ resource,tier,category,rationale
 /enterprises/{enterprise}/dependabot/repository-access,2,needs-runtime,As /orgs/{org}/dependabot/repository-access.
 /orgs/{org}/copilot/content_exclusion,2,needs-runtime,The whole body is an object keyed by repository; krm-rest-runtime can hold a whole body in one spec field only when it is a list.
 /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number},3,needs-runtime,"GitHub may answer an artifact bare or beside its versions, and its list has no links to later pages; krm-rest-runtime can read neither safely, and an artifact it cannot find would be made again at each sync."
-/user,4,planned,A kind can be made; next batch.
-/user/codespaces/{codespace_name},4,planned,A kind can be made; next batch.
-/user/blocks/{username},4,planned,A kind can be made; next batch.
-/user/following/{username},4,planned,A kind can be made; next batch.
-/user/starred/{owner}/{repo},4,planned,A kind can be made; next batch.
-/orgs/{org}/public_members/{username},4,planned,A kind can be made; next batch.
-/repos/{owner}/{repo}/subscription,4,planned,A kind can be made; next batch.
-/gists/{gist_id},4,planned,A kind can be made; next batch.
-/gists/{gist_id}/comments/{comment_id},4,planned,A kind can be made; next batch.
-/gists/{gist_id}/star,4,planned,A kind can be made; next batch.
 /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo},,covered-by-kind,TeamRepository manages the same grant through /teams/{team_id}/repos/{owner}/{repo}.
 /teams/{team_id}/members/{username},,covered-by-kind,"Deprecated by GitHub for the memberships call, which TeamMembership makes."
 /orgs/{org}/hooks/{hook_id}/config,,covered-by-kind,The config field of OrganizationWebhook.

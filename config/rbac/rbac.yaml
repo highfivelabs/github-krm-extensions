@@ -319,6 +319,24 @@ rules:
   - enterpriseorganizations/finalizers
   - enterprisesecurityanalysissettingses/finalizers
   verbs: [update]
+- apiGroups: [gist.github.hfl.dev]
+  resources:
+  - gistcomments
+  - gists
+  - giststars
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [gist.github.hfl.dev]
+  resources:
+  - gistcomments/status
+  - gists/status
+  - giststars/status
+  verbs: [get, update, patch]
+- apiGroups: [gist.github.hfl.dev]
+  resources:
+  - gistcomments/finalizers
+  - gists/finalizers
+  - giststars/finalizers
+  verbs: [update]
 - apiGroups: [issue.github.hfl.dev]
   resources:
   - issuelabels
@@ -371,6 +389,7 @@ rules:
   - organizationnetworkconfigurations
   - organizationprivateregistries
   - organizationprojectitems
+  - organizationpublicmembers
   - organizationpullrequestcreationcaps
   - organizationrepositoryroles
   - organizationroles
@@ -403,6 +422,7 @@ rules:
   - organizationnetworkconfigurations/status
   - organizationprivateregistries/status
   - organizationprojectitems/status
+  - organizationpublicmembers/status
   - organizationpullrequestcreationcaps/status
   - organizationrepositoryroles/status
   - organizationroles/status
@@ -435,6 +455,7 @@ rules:
   - organizationnetworkconfigurations/finalizers
   - organizationprivateregistries/finalizers
   - organizationprojectitems/finalizers
+  - organizationpublicmembers/finalizers
   - organizationpullrequestcreationcaps/finalizers
   - organizationrepositoryroles/finalizers
   - organizationroles/finalizers
@@ -484,6 +505,7 @@ rules:
   - repositorypullrequestcreationcaps
   - repositorypullrequests
   - repositoryrulesets
+  - repositorysubscriptions
   - repositorytopicses
   - repositoryvulnerabilityalertses
   - repositorywebhooks
@@ -515,6 +537,7 @@ rules:
   - repositorypullrequestcreationcaps/status
   - repositorypullrequests/status
   - repositoryrulesets/status
+  - repositorysubscriptions/status
   - repositorytopicses/status
   - repositoryvulnerabilityalertses/status
   - repositorywebhooks/status
@@ -546,6 +569,7 @@ rules:
   - repositorypullrequestcreationcaps/finalizers
   - repositorypullrequests/finalizers
   - repositoryrulesets/finalizers
+  - repositorysubscriptions/finalizers
   - repositorytopicses/finalizers
   - repositoryvulnerabilityalertses/finalizers
   - repositorywebhooks/finalizers
@@ -582,33 +606,48 @@ rules:
   verbs: [update]
 - apiGroups: [user.github.hfl.dev]
   resources:
+  - userblockedusers
+  - usercodespaces
   - usercopilotspaceresources
   - usercopilotspaces
+  - userfollowedusers
   - usergpgkeys
   - userinteractionlimits
+  - userprofiles
   - userprojectitems
   - usersshkeys
   - usersshsigningkeys
+  - userstarredrepositories
   verbs: [get, list, watch, update, patch]
 - apiGroups: [user.github.hfl.dev]
   resources:
+  - userblockedusers/status
+  - usercodespaces/status
   - usercopilotspaceresources/status
   - usercopilotspaces/status
+  - userfollowedusers/status
   - usergpgkeys/status
   - userinteractionlimits/status
+  - userprofiles/status
   - userprojectitems/status
   - usersshkeys/status
   - usersshsigningkeys/status
+  - userstarredrepositories/status
   verbs: [get, update, patch]
 - apiGroups: [user.github.hfl.dev]
   resources:
+  - userblockedusers/finalizers
+  - usercodespaces/finalizers
   - usercopilotspaceresources/finalizers
   - usercopilotspaces/finalizers
+  - userfollowedusers/finalizers
   - usergpgkeys/finalizers
   - userinteractionlimits/finalizers
+  - userprofiles/finalizers
   - userprojectitems/finalizers
   - usersshkeys/finalizers
   - usersshsigningkeys/finalizers
+  - userstarredrepositories/finalizers
   verbs: [update]
 - apiGroups: [workflow.github.hfl.dev]
   resources:

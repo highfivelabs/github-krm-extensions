@@ -1,0 +1,57 @@
+# A codespace of the token's owner. The create names the repository by its ID;
+# the read answers the repository and the machine as whole objects, so those
+# are written, not compared. GitHub deletes a codespace that has been idle for
+# its retention period, and the manager then makes a new one: a period of 0 would
+# make one again and again.
+# Paths and fields: the pinned REST description (github/rest-api-description
+# 2a33d9c), codespaces/{create,get,update,delete}-for-authenticated-user. The
+# create's other form, from a pull request, is left out, and so is location,
+# which geo replaces.
+apiOnly: true
+kind: UserCodespace
+group: user
+shape: crud
+protect: Deleting the codespace loses the work in it that has not been pushed.
+fields:
+  repository_id:
+    type: integer
+  ref:
+    type: string
+  geo:
+    type: string
+    enum: [EuropeWest, SoutheastAsia, UsEast, UsWest]
+  machine:
+    type: string
+  devcontainer_path:
+    type: string
+  working_directory:
+    type: string
+  multi_repo_permissions_opt_out:
+    type: boolean
+  idle_timeout_minutes:
+    type: integer
+  retention_period_minutes:
+    type: integer
+  display_name:
+    type: string
+required: [repository_id]
+writeOnly: [repository_id, ref, geo, machine, working_directory, multi_repo_permissions_opt_out]
+createOnly: [repository_id, ref, geo, devcontainer_path, working_directory, multi_repo_permissions_opt_out, idle_timeout_minutes, retention_period_minutes]
+id:
+  from: name
+sample:
+  repository_id: 1296269
+  display_name: example-codespace
+  machine: standardLinux32gb
+create:
+  method: POST
+  path: /user/codespaces
+read:
+  method: GET
+  path: /user/codespaces/{id}
+update:
+  method: PATCH
+  path: /user/codespaces/{id}
+delete:
+  method: DELETE
+  path: /user/codespaces/{id}
