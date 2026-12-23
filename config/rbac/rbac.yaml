@@ -321,18 +321,21 @@ rules:
   verbs: [update]
 - apiGroups: [issue.github.hfl.dev]
   resources:
+  - issueartifacts
   - issuelabels
   - issuelabelsets
   - issues
   verbs: [get, list, watch, update, patch]
 - apiGroups: [issue.github.hfl.dev]
   resources:
+  - issueartifacts/status
   - issuelabels/status
   - issuelabelsets/status
   - issues/status
   verbs: [get, update, patch]
 - apiGroups: [issue.github.hfl.dev]
   resources:
+  - issueartifacts/finalizers
   - issuelabels/finalizers
   - issuelabelsets/finalizers
   - issues/finalizers
@@ -353,6 +356,7 @@ rules:
   resources:
   - organizationblocks
   - organizationbudgets
+  - organizationcampaigns
   - organizationcodescanningaiscans
   - organizationcodesecurityconfigurations
   - organizationcodesecuritydefaults
@@ -361,12 +365,15 @@ rules:
   - organizationcopilotcodereviewsettingses
   - organizationcopilotcodingagentpermissionses
   - organizationcopilotcodingagentrepositorieses
+  - organizationcopilotspaceresources
+  - organizationcopilotspaces
   - organizationcustompropertieses
   - organizationimmutablereleaseses
   - organizationimmutablereleasesrepositorieses
   - organizationinteractionlimits
   - organizationnetworkconfigurations
   - organizationprivateregistries
+  - organizationprojectitems
   - organizationpullrequestcreationcaps
   - organizationrepositoryroles
   - organizationroles
@@ -381,6 +388,7 @@ rules:
   resources:
   - organizationblocks/status
   - organizationbudgets/status
+  - organizationcampaigns/status
   - organizationcodescanningaiscans/status
   - organizationcodesecurityconfigurations/status
   - organizationcodesecuritydefaults/status
@@ -389,12 +397,15 @@ rules:
   - organizationcopilotcodereviewsettingses/status
   - organizationcopilotcodingagentpermissionses/status
   - organizationcopilotcodingagentrepositorieses/status
+  - organizationcopilotspaceresources/status
+  - organizationcopilotspaces/status
   - organizationcustompropertieses/status
   - organizationimmutablereleaseses/status
   - organizationimmutablereleasesrepositorieses/status
   - organizationinteractionlimits/status
   - organizationnetworkconfigurations/status
   - organizationprivateregistries/status
+  - organizationprojectitems/status
   - organizationpullrequestcreationcaps/status
   - organizationrepositoryroles/status
   - organizationroles/status
@@ -409,6 +420,7 @@ rules:
   resources:
   - organizationblocks/finalizers
   - organizationbudgets/finalizers
+  - organizationcampaigns/finalizers
   - organizationcodescanningaiscans/finalizers
   - organizationcodesecurityconfigurations/finalizers
   - organizationcodesecuritydefaults/finalizers
@@ -417,12 +429,15 @@ rules:
   - organizationcopilotcodereviewsettingses/finalizers
   - organizationcopilotcodingagentpermissionses/finalizers
   - organizationcopilotcodingagentrepositorieses/finalizers
+  - organizationcopilotspaceresources/finalizers
+  - organizationcopilotspaces/finalizers
   - organizationcustompropertieses/finalizers
   - organizationimmutablereleaseses/finalizers
   - organizationimmutablereleasesrepositorieses/finalizers
   - organizationinteractionlimits/finalizers
   - organizationnetworkconfigurations/finalizers
   - organizationprivateregistries/finalizers
+  - organizationprojectitems/finalizers
   - organizationpullrequestcreationcaps/finalizers
   - organizationrepositoryroles/finalizers
   - organizationroles/finalizers
@@ -570,22 +585,31 @@ rules:
   verbs: [update]
 - apiGroups: [user.github.hfl.dev]
   resources:
+  - usercopilotspaceresources
+  - usercopilotspaces
   - usergpgkeys
   - userinteractionlimits
+  - userprojectitems
   - usersshkeys
   - usersshsigningkeys
   verbs: [get, list, watch, update, patch]
 - apiGroups: [user.github.hfl.dev]
   resources:
+  - usercopilotspaceresources/status
+  - usercopilotspaces/status
   - usergpgkeys/status
   - userinteractionlimits/status
+  - userprojectitems/status
   - usersshkeys/status
   - usersshsigningkeys/status
   verbs: [get, update, patch]
 - apiGroups: [user.github.hfl.dev]
   resources:
+  - usercopilotspaceresources/finalizers
+  - usercopilotspaces/finalizers
   - usergpgkeys/finalizers
   - userinteractionlimits/finalizers
+  - userprojectitems/finalizers
   - usersshkeys/finalizers
   - usersshsigningkeys/finalizers
   verbs: [update]

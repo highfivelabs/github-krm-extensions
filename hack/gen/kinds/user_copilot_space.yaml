@@ -1,0 +1,40 @@
+# A Copilot Space of a user. Its resources_attributes are left out: each resource
+# is a UserCopilotSpaceResource, and GitHub does not say whether a list
+# sent again with an update replaces the resources or adds to them.
+# Paths and fields: the pinned REST description (github/rest-api-description
+# 2a33d9c), copilot-spaces/{create,get,update,delete}-for-user.
+apiOnly: true
+kind: UserCopilotSpace
+group: user
+shape: crud
+params:
+  username:
+fields:
+  name:
+    type: string
+  description:
+    type: string
+  general_instructions:
+    type: string
+  base_role:
+    type: string
+    enum: [reader, no_access]
+required: [name]
+id:
+  from: number
+sample:
+  username: example-user
+  name: Team Planning Space
+  general_instructions: Help the team with planning.
+create:
+  method: POST
+  path: /users/{username}/copilot-spaces
+read:
+  method: GET
+  path: /users/{username}/copilot-spaces/{id}
+update:
+  method: PUT
+  path: /users/{username}/copilot-spaces/{id}
+delete:
+  method: DELETE
+  path: /users/{username}/copilot-spaces/{id}

@@ -2,14 +2,6 @@ resource,tier,category,rationale
 /orgs/{org}/dependabot/repository-access,2,needs-runtime,"Repositories are added and removed by one PATCH; krm-rest-runtime's fake cannot tell the two calls apart yet, so a kind could not be proven."
 /enterprises/{enterprise}/dependabot/repository-access,2,needs-runtime,As /orgs/{org}/dependabot/repository-access.
 /orgs/{org}/copilot/content_exclusion,2,needs-runtime,The whole body is an object keyed by repository; krm-rest-runtime can hold a whole body in one spec field only when it is a list.
-/orgs/{org}/copilot-spaces/{space_number},3,planned,A kind can be made; next batch.
-/orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id},3,planned,A kind can be made; next batch.
-/users/{username}/copilot-spaces/{space_number},3,planned,A kind can be made; next batch.
-/users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id},3,planned,A kind can be made; next batch.
-/orgs/{org}/campaigns/{campaign_number},3,planned,A kind can be made; next batch.
-/orgs/{org}/projectsV2/{project_number}/items/{item_id},3,planned,A kind can be made; next batch.
-/users/{username}/projectsV2/{project_number}/items/{item_id},3,planned,A kind can be made; next batch.
-/repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number},3,planned,A kind can be made; next batch.
 /user,4,planned,A kind can be made; the batch after.
 /user/codespaces/{codespace_name},4,planned,A kind can be made; the batch after.
 /user/blocks/{username},4,planned,A kind can be made; the batch after.

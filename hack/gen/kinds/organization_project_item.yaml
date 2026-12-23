@@ -1,0 +1,45 @@
+# An issue or a pull request on an organization's project. The create names it by
+# owner, repo and number (GitHub takes its numeric id instead, too); the read
+# answers the item's own id and the content whole, so none of them can be
+# compared. The item's field values are left out: only the update takes them,
+# by the IDs of the project's fields and options, and it reads them back in
+# another form.
+# Paths and fields: the pinned REST description (github/rest-api-description
+# 2a33d9c), projects/{add,get,delete}-item-for-org.
+apiOnly: true
+kind: OrganizationProjectItem
+group: organization
+shape: crud
+params:
+  org:
+  projectNumber: {placeholder: project_number}
+fields:
+  type:
+    type: string
+    enum: [Issue, PullRequest]
+  owner:
+    type: string
+  repo:
+    type: string
+  number:
+    type: integer
+required: [type, owner, repo, number]
+writeOnly: [type, owner, repo, number]
+id:
+  from: id
+sample:
+  org: example-org
+  projectNumber: "7"
+  type: Issue
+  owner: example-owner
+  repo: example-repo
+  number: 42
+create:
+  method: POST
+  path: /orgs/{org}/projectsV2/{project_number}/items
+read:
+  method: GET
+  path: /orgs/{org}/projectsV2/{project_number}/items/{id}
+delete:
+  method: DELETE
+  path: /orgs/{org}/projectsV2/{project_number}/items/{id}

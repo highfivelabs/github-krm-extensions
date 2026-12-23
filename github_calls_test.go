@@ -192,3 +192,35 @@ func TestAutomationTypeIsOnlyForTheCreate(t *testing.T) {
 	reconcile()
 	wrote(t, "prompt edited", g, `PATCH /agents/repos/acme/app/automations/a1 {"name":"triage","prompt":"Triage it."}`)
 }
+
+// The read answers the item and its content, not what the item was made from:
+// it is added once, and taken off by its own ID.
+func TestProjectItemIsAddedOnce(t *testing.T) {
+	g := &gitHub{set: map[string]any{"id": 17, "content_type": "Issue"}}
+	spec := map[string]any{"org": "acme", "projectNumber": "7", "type": "Issue", "owner": "acme", "repo": "app", "number": int64(42)}
+	reconcile, remove := g.manage(t, "OrganizationProjectItem", spec)
+	reconcile()
+	wrote(t, "first sync", g, `POST /orgs/acme/projectsV2/7/items {"number":42,"owner":"acme","repo":"app","type":"Issue"}`)
+	reconcile()
+	wrote(t, "second sync", g)
+	remove()
+	wrote(t, "object deleted", g, "DELETE /orgs/acme/projectsV2/7/items/17 ")
+}
+
+// A campaign's alerts and issues are only for the create, and its managers,
+// which read back as users, are written once.
+func TestCampaignUpdateLeavesOutItsAlerts(t *testing.T) {
+	made := map[string]any{"number": 3, "name": "Fix it", "description": "d", "ends_at": "2027-06-01T00:00:00Z", "managers": []any{map[string]any{"login": "octocat"}}}
+	g := &gitHub{set: made}
+	reconcile, _ := g.manage(t, "OrganizationCampaign", map[string]any{
+		"org": "acme", "name": "Fix it", "description": "d", "ends_at": "2027-06-01T00:00:00Z", "managers": []any{"octocat"},
+		"code_scanning_alerts": []any{map[string]any{"repository_id": int64(1), "alert_numbers": []any{int64(1)}}},
+	})
+	reconcile()
+	wrote(t, "first sync", g, `POST /orgs/acme/campaigns {"code_scanning_alerts":[{"alert_numbers":[1],"repository_id":1}],"description":"d","ends_at":"2027-06-01T00:00:00Z","managers":["octocat"],"name":"Fix it"}`)
+	reconcile()
+	wrote(t, "second sync", g)
+	g.now = map[string]any{"number": 3, "name": "edited on GitHub", "description": "d", "ends_at": "2027-06-01T00:00:00Z"}
+	reconcile()
+	wrote(t, "name edited", g, `PATCH /orgs/acme/campaigns/3 {"description":"d","ends_at":"2027-06-01T00:00:00Z","managers":["octocat"],"name":"Fix it"}`)
+}

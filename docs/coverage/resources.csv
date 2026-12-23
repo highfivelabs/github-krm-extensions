@@ -51,14 +51,14 @@ orgs,/orgs/{org}/agents/secrets/{secret_name}/repositories,settings,,,AgentsOrga
 orgs,/orgs/{org}/agents/variables/{name},crud,,,AgentsOrganizationVariable
 orgs,/orgs/{org}/agents/variables/{name}/repositories,settings,,,AgentsOrganizationVariableRepositories
 orgs,/orgs/{org}/blocks/{username},upsert,github_organization_block,,OrganizationBlock
-orgs,/orgs/{org}/campaigns/{campaign_number},crud,,,
+orgs,/orgs/{org}/campaigns/{campaign_number},crud,,,OrganizationCampaign
 orgs,/orgs/{org}/code-scanning/ai-scan,settings,,,OrganizationCodeScanningAiScan
 orgs,/orgs/{org}/code-security/configurations/{configuration_id},crud,,,OrganizationCodeSecurityConfiguration
 orgs,/orgs/{org}/code-security/configurations/{configuration_id}/defaults,settings,,,OrganizationCodeSecurityDefault
 orgs,/orgs/{org}/codespaces/secrets/{secret_name},upsert,github_codespaces_organization_secret,,CodespacesOrganizationSecret
 orgs,/orgs/{org}/codespaces/secrets/{secret_name}/repositories,settings,github_codespaces_organization_secret_repositories,,CodespacesOrganizationSecretRepositories
-orgs,/orgs/{org}/copilot-spaces/{space_number},crud,,,
-orgs,/orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id},crud,,,
+orgs,/orgs/{org}/copilot-spaces/{space_number},crud,,,OrganizationCopilotSpace
+orgs,/orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id},crud,,,OrganizationCopilotSpaceResource
 orgs,/orgs/{org}/copilot/code-review/runner,settings,,,OrganizationCopilotCodeReviewRunner
 orgs,/orgs/{org}/copilot/code-review/settings,settings,,,OrganizationCopilotCodeReviewSettings
 orgs,/orgs/{org}/copilot/coding-agent/permissions,settings,,,OrganizationCopilotCodingAgentPermissions
@@ -78,7 +78,7 @@ orgs,/orgs/{org}/organization-roles/teams/{team_slug}/{role_id},upsert,github_or
 orgs,/orgs/{org}/organization-roles/users/{username}/{role_id},upsert,github_organization_role_user,,OrganizationRoleUser
 orgs,/orgs/{org}/organization-roles/{role_id},crud,github_organization_role,,OrganizationRole
 orgs,/orgs/{org}/private-registries/{secret_name},crud,,,OrganizationPrivateRegistry
-orgs,/orgs/{org}/projectsV2/{project_number}/items/{item_id},crud,,,
+orgs,/orgs/{org}/projectsV2/{project_number}/items/{item_id},crud,,,OrganizationProjectItem
 orgs,/orgs/{org}/properties/schema,settings,,,
 orgs,/orgs/{org}/properties/schema/{custom_property_name},upsert,github_organization_custom_properties,,OrganizationCustomProperties
 orgs,/orgs/{org}/properties/values,settings,,,
@@ -137,7 +137,7 @@ repos,/repos/{owner}/{repo}/interaction-limits,upsert,,,RepositoryInteractionLim
 repos,/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list,upsert,,,RepositoryPullRequestCreationCapBypass
 repos,/repos/{owner}/{repo}/interaction-limits/pulls/creation-cap,settings,,,RepositoryPullRequestCreationCap
 repos,/repos/{owner}/{repo}/issues/{issue_number},crud,github_issue,,Issue
-repos,/repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number},crud,,,
+repos,/repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number},crud,,,IssueArtifact
 repos,/repos/{owner}/{repo}/keys/{key_id},crud,github_repository_deploy_key,,RepositoryDeployKey
 repos,/repos/{owner}/{repo}/labels/{name},crud,github_issue_label,,IssueLabel;IssueLabelSet
 repos,/repos/{owner}/{repo}/milestones/{milestone_number},crud,github_repository_milestone,,RepositoryMilestone
@@ -170,6 +170,6 @@ user,/user/keys/{key_id},crud,github_user_ssh_key,,UserSshKey
 user,/user/memberships/orgs/{org},settings,,,
 user,/user/ssh_signing_keys/{ssh_signing_key_id},crud,,,UserSshSigningKey
 user,/user/starred/{owner}/{repo},upsert,,,
-users,/users/{username}/copilot-spaces/{space_number},crud,,,
-users,/users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id},crud,,,
-users,/users/{username}/projectsV2/{project_number}/items/{item_id},crud,,,
+users,/users/{username}/copilot-spaces/{space_number},crud,,,UserCopilotSpace
+users,/users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id},crud,,,UserCopilotSpaceResource
+users,/users/{username}/projectsV2/{project_number}/items/{item_id},crud,,,UserProjectItem
