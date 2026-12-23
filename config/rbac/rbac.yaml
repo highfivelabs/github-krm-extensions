@@ -321,21 +321,18 @@ rules:
   verbs: [update]
 - apiGroups: [issue.github.hfl.dev]
   resources:
-  - issueartifacts
   - issuelabels
   - issuelabelsets
   - issues
   verbs: [get, list, watch, update, patch]
 - apiGroups: [issue.github.hfl.dev]
   resources:
-  - issueartifacts/status
   - issuelabels/status
   - issuelabelsets/status
   - issues/status
   verbs: [get, update, patch]
 - apiGroups: [issue.github.hfl.dev]
   resources:
-  - issueartifacts/finalizers
   - issuelabels/finalizers
   - issuelabelsets/finalizers
   - issues/finalizers

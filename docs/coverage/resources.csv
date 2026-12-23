@@ -137,7 +137,7 @@ repos,/repos/{owner}/{repo}/interaction-limits,upsert,,,RepositoryInteractionLim
 repos,/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list,upsert,,,RepositoryPullRequestCreationCapBypass
 repos,/repos/{owner}/{repo}/interaction-limits/pulls/creation-cap,settings,,,RepositoryPullRequestCreationCap
 repos,/repos/{owner}/{repo}/issues/{issue_number},crud,github_issue,,Issue
-repos,/repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number},crud,,,IssueArtifact
+repos,/repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number},crud,,,
 repos,/repos/{owner}/{repo}/keys/{key_id},crud,github_repository_deploy_key,,RepositoryDeployKey
 repos,/repos/{owner}/{repo}/labels/{name},crud,github_issue_label,,IssueLabel;IssueLabelSet
 repos,/repos/{owner}/{repo}/milestones/{milestone_number},crud,github_repository_milestone,,RepositoryMilestone

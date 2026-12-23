@@ -80,7 +80,6 @@ resources:
 - enterprise.github.hfl.dev_enterpriseipallowlistentries.yaml
 - enterprise.github.hfl.dev_enterpriseorganizations.yaml
 - enterprise.github.hfl.dev_enterprisesecurityanalysissettingses.yaml
-- issue.github.hfl.dev_issueartifacts.yaml
 - issue.github.hfl.dev_issuelabels.yaml
 - issue.github.hfl.dev_issuelabelsets.yaml
 - issue.github.hfl.dev_issues.yaml

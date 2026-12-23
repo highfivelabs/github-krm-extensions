@@ -65,12 +65,6 @@ func (g *gitHub) manage(t *testing.T, kind string, spec map[string]any) (reconci
 	t.Helper()
 	srv := httptest.NewServer(g)
 	t.Cleanup(srv.Close)
-	return manageAt(t, srv.URL, kind, spec)
-}
-
-// manageAt is manage against a GitHub at url.
-func manageAt(t *testing.T, url, kind string, spec map[string]any) (reconcile, remove func()) {
-	t.Helper()
 	k := kindNamed(t, kind)
 	f, err := descriptor.Parse(Types)
 	if err != nil {
@@ -81,7 +75,7 @@ func manageAt(t *testing.T, url, kind string, spec map[string]any) (reconcile, r
 	obj.SetName("sample")
 	obj.SetNamespace("default")
 	conn := &unstructured.Unstructured{Object: map[string]any{
-		"spec": map[string]any{"baseURL": url, "secretRef": map[string]any{"name": "github"}},
+		"spec": map[string]any{"baseURL": srv.URL, "secretRef": map[string]any{"name": "github"}},
 	}}
 	conn.SetGroupVersionKind(f.ConnectionGVK())
 	conn.SetName("default")
@@ -229,39 +223,4 @@ func TestCampaignUpdateLeavesOutItsAlerts(t *testing.T) {
 	g.now = map[string]any{"number": 3, "name": "edited on GitHub", "description": "d", "ends_at": "2027-06-01T00:00:00Z"}
 	reconcile()
 	wrote(t, "name edited", g, `PATCH /orgs/acme/campaigns/3 {"description":"d","ends_at":"2027-06-01T00:00:00Z","managers":["octocat"],"name":"Fix it"}`)
-}
-
-// An artifact past the first page of its issue's list is found, not made again.
-func TestIssueArtifactOnALaterPage(t *testing.T) {
-	var writes []string
-	var srv *httptest.Server
-	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		artifact := func(n int) map[string]any {
-			return map[string]any{"id": 1000 + n, "number": n, "type": "plan", "name": "Plan", "body": "Do it."}
-		}
-		switch {
-		case r.Method == http.MethodPost:
-			writes = append(writes, r.Method+" "+r.URL.Path)
-			w.WriteHeader(http.StatusCreated)
-			_ = json.NewEncoder(w).Encode(artifact(101))
-		case r.Method != http.MethodGet:
-			writes = append(writes, r.Method+" "+r.URL.Path)
-		case r.URL.Query().Get("page") == "2":
-			_ = json.NewEncoder(w).Encode([]any{artifact(101)})
-		default:
-			w.Header().Set("Link", "<"+srv.URL+r.URL.Path+`?per_page=100&page=2>; rel="next"`)
-			_ = json.NewEncoder(w).Encode([]any{artifact(1)})
-		}
-	}))
-	defer srv.Close()
-	reconcile, _ := manageAt(t, srv.URL, "IssueArtifact", map[string]any{
-		"owner": "acme", "repo": "app", "issueNumber": "7", "type": "plan", "name": "Plan", "body": "Do it.",
-	})
-	for range 3 {
-		reconcile()
-	}
-	if want := []string{"POST /repos/acme/app/issues/7/artifacts"}; !reflect.DeepEqual(writes, want) {
-		t.Fatalf("GitHub got %q, want %q", writes, want)
-	}
 }

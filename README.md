@@ -14,8 +14,8 @@ our own kinds (HFL-777).
 
 By the numbers: `integrations/github` is the #20 Terraform provider by
 downloads (421,560,601), and version 6.13.0 has 88 resources. This
-repository has **155 kinds**: 84 stand in for **83** of the 88 (some
-resources take several kinds, some kinds several resources), and 71 cover
+repository has **154 kinds**: 84 stand in for **83** of the 88 (some
+resources take several kinds, some kinds several resources), and 70 cover
 settings Terraform has no resource for. The other 5 Terraform resources
 will not be built ("Not covered", below). Each kind is listed below with
 its Terraform equivalent.
@@ -186,7 +186,6 @@ and pass `--groups` to the manager.
 | `enterprise.github.hfl.dev/v1alpha1` `EnterpriseOrganization` | `github_enterprise_organization` | crud | GraphQL `CreateEnterpriseOrganization`, then `GET /orgs/{id}` |
 | `enterprise.github.hfl.dev/v1alpha1` `EnterpriseSecurityAnalysisSettings` | `github_enterprise_security_analysis_settings` | settings | `GET /enterprises/{enterprise}/code_security_and_analysis` |
 | `issue.github.hfl.dev/v1alpha1` `Issue` | `github_issue` | crud | `GET /repos/{owner}/{repo}/issues/{issue_number}` |
-| `issue.github.hfl.dev/v1alpha1` `IssueArtifact` | — | crud | `GET /repos/{owner}/{repo}/issues/{issue_number}/artifacts` |
 | `emu.github.hfl.dev/v1alpha1` `EmuGroupMapping` | `github_emu_group_mapping` | upsert | `GET /orgs/{org}/teams/{team_slug}/external-groups`, the element whose `group_id` is `{group_id}` |
 | `issue.github.hfl.dev/v1alpha1` `IssueLabel` | `github_issue_label` | crud | `GET /repos/{owner}/{repo}/labels/{name}` |
 | `issue.github.hfl.dev/v1alpha1` `IssueLabelSet` | `github_issue_labels` | set | `GET /repos/{owner}/{repo}/labels`, every element |

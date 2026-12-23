@@ -182,7 +182,6 @@ overrides:
     "/orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}": OrganizationCopilotSpaceResource
     "/users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}": UserCopilotSpaceResource
     "/orgs/{org}/campaigns/{campaign_number}": OrganizationCampaign
-    "/repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}": IssueArtifact
     "/agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge": AgentsPullRequestMerge
   # A sample value for fields the API lists as optional.
   apiSamples:
@@ -222,7 +221,6 @@ overrides:
   # The new item's ID, where the create does not answer it as "id".
   idFrom:
     /orgs/{org}/campaigns/{campaign_number}: number
-    /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}: number
     /organizations/{org}/settings/billing/budgets/{budget_id}: budget/id
     /orgs/{org}/private-registries/{secret_name}: name
   # Turned on by an empty PUT and off by DELETE; the read answers 200 either
@@ -238,10 +236,6 @@ overrides:
   # the element in the list Terraform reads (go-github's
   # ListTeamsAssignedToOrgRole, ListUsersAssignedToOrgRole, ListUserRepos).
   readFrom:
-    # Read singly it comes with its versions, or without: the spec allows both.
-    /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}:
-      path: /repos/{owner}/{repo}/issues/{issue_number}/artifacts
-      field: number
     # Written at a configuration, read from the list of defaults.
     /orgs/{org}/code-security/configurations/{configuration_id}/defaults:
       path: /orgs/{org}/code-security/configurations/defaults
@@ -266,7 +260,6 @@ overrides:
   # The lists above answer 30 elements a page unless asked for more (100 at
   # most); the runtime follows GitHub's links to the pages after it.
   readQuery:
-    /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}: {per_page: 100}
     /orgs/{org}/organization-roles/teams/{team_slug}/{role_id}: {per_page: 100}
     /orgs/{org}/organization-roles/users/{username}/{role_id}: {per_page: 100}
     /user/installations/{installation_id}/repositories/{repository_id}: {per_page: 100}
@@ -300,7 +293,6 @@ overrides:
     /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}: [resource_type]
     /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}: [resource_type]
     /orgs/{org}/campaigns/{campaign_number}: [code_scanning_alerts, generate_issues]
-    /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}: [type]
     # Whether an automation is personal or shared; its update has no type.
     /agents/repos/{owner}/{repo}/automations/{automation_id}: [type]
     # What a budget covers cannot be changed, only its amount and alerts.
@@ -390,6 +382,7 @@ overrides:
   - github_branch_protection
   excludePaths:
   - /repos/{owner}/{repo}/pages
+  - /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}
   elements:
     github_repository_custom_property:
       item: /repos/{owner}/{repo}/properties/values
