@@ -4002,6 +4002,184 @@ kinds:
     enterprise: example-enterprise
     policy_state: enabled_for_all_organizations
   readiness: fake
+- kind: Gist
+  group: gist.github.hfl.dev
+  version: v1alpha1
+  plural: gists
+  shape: crud
+  create:
+    method: POST
+    path: /gists
+  read:
+    method: GET
+    path: /gists/{gist_id}
+  update:
+    method: PATCH
+    path: /gists/{gist_id}
+  delete:
+    method: DELETE
+    path: /gists/{gist_id}
+  caseInsensitive: *id001
+  id:
+    param: gist_id
+    from: id
+  createOnly:
+  - public
+  terraform: []
+  sample:
+    files:
+      hello.sh:
+        content: echo hello
+    description: Example script
+    public: false
+  serverFields:
+    comments: 1
+    comments_enabled: true
+    comments_url: example-comments-url
+    commits_url: example-commits-url
+    created_at: example-created-at
+    fork_of:
+      id: example-id
+      node_id: example-node-id
+      url: example-url
+      forks_url: example-forks-url
+      commits_url: example-commits-url
+      git_pull_url: example-git-pull-url
+      git_push_url: example-git-push-url
+      html_url: example-html-url
+      comments_url: example-comments-url
+      public: true
+      description: example-description
+      comments: 1
+      user:
+        avatar_url: https://github.com/images/error/octocat_happy.gif
+        events_url: https://api.github.com/users/octocat/events{/privacy}
+        followers_url: https://api.github.com/users/octocat/followers
+        following_url: https://api.github.com/users/octocat/following{/other_user}
+        gists_url: https://api.github.com/users/octocat/gists{/gist_id}
+        gravatar_id: 41d064eb2195891e12d0413f63227ea7
+        html_url: https://github.com/octocat
+        id: 1
+        node_id: MDQ6VXNlcjE=
+        login: octocat
+        organizations_url: https://api.github.com/users/octocat/orgs
+        received_events_url: https://api.github.com/users/octocat/received_events
+        repos_url: https://api.github.com/users/octocat/repos
+        site_admin: true
+        starred_url: https://api.github.com/users/octocat/starred{/owner}{/repo}
+        subscriptions_url: https://api.github.com/users/octocat/subscriptions
+        type: User
+        url: https://api.github.com/users/octocat
+      files: {}
+      created_at: example-created-at
+      updated_at: example-updated-at
+    forks: []
+    forks_url: example-forks-url
+    git_pull_url: example-git-pull-url
+    git_push_url: example-git-push-url
+    history: []
+    html_url: example-html-url
+    node_id: example-node-id
+    owner:
+      avatar_url: https://github.com/images/error/octocat_happy.gif
+      events_url: https://api.github.com/users/octocat/events{/privacy}
+      followers_url: https://api.github.com/users/octocat/followers
+      following_url: https://api.github.com/users/octocat/following{/other_user}
+      gists_url: https://api.github.com/users/octocat/gists{/gist_id}
+      gravatar_id: 41d064eb2195891e12d0413f63227ea7
+      html_url: https://github.com/octocat
+      id: 1
+      node_id: MDQ6VXNlcjE=
+      login: octocat
+      organizations_url: https://api.github.com/users/octocat/orgs
+      received_events_url: https://api.github.com/users/octocat/received_events
+      repos_url: https://api.github.com/users/octocat/repos
+      site_admin: true
+      starred_url: https://api.github.com/users/octocat/starred{/owner}{/repo}
+      subscriptions_url: https://api.github.com/users/octocat/subscriptions
+      type: User
+      url: https://api.github.com/users/octocat
+    truncated: true
+    updated_at: example-updated-at
+    url: example-url
+    user: example-user
+  readiness: fake
+- kind: GistComment
+  group: gist.github.hfl.dev
+  version: v1alpha1
+  plural: gistcomments
+  shape: crud
+  create:
+    method: POST
+    path: /gists/{gist_id}/comments
+  read:
+    method: GET
+    path: /gists/{gist_id}/comments/{comment_id}
+  update:
+    method: PATCH
+    path: /gists/{gist_id}/comments/{comment_id}
+  delete:
+    method: DELETE
+    path: /gists/{gist_id}/comments/{comment_id}
+  caseInsensitive: *id001
+  params:
+  - name: gist_id
+    field: gistID
+  id:
+    param: comment_id
+    from: id
+  terraform: []
+  sample:
+    gistID: example-gist-id
+    body: Body of the attachment
+  serverFields:
+    author_association: OWNER
+    created_at: '2011-04-18T23:23:56Z'
+    node_id: MDExOkdpc3RDb21tZW50MQ==
+    updated_at: '2011-04-18T23:23:56Z'
+    url: https://api.github.com/gists/a6db0bec360bb87e9418/comments/1
+    user:
+      avatar_url: https://github.com/images/error/octocat_happy.gif
+      events_url: https://api.github.com/users/octocat/events{/privacy}
+      followers_url: https://api.github.com/users/octocat/followers
+      following_url: https://api.github.com/users/octocat/following{/other_user}
+      gists_url: https://api.github.com/users/octocat/gists{/gist_id}
+      gravatar_id: 41d064eb2195891e12d0413f63227ea7
+      html_url: https://github.com/octocat
+      id: 1
+      node_id: MDQ6VXNlcjE=
+      login: octocat
+      organizations_url: https://api.github.com/users/octocat/orgs
+      received_events_url: https://api.github.com/users/octocat/received_events
+      repos_url: https://api.github.com/users/octocat/repos
+      site_admin: true
+      starred_url: https://api.github.com/users/octocat/starred{/owner}{/repo}
+      subscriptions_url: https://api.github.com/users/octocat/subscriptions
+      type: User
+      url: https://api.github.com/users/octocat
+  readiness: fake
+- kind: GistStar
+  group: gist.github.hfl.dev
+  version: v1alpha1
+  plural: giststars
+  shape: upsert
+  read:
+    method: GET
+    path: /gists/{gist_id}/star
+  update:
+    method: PUT
+    path: /gists/{gist_id}/star
+  delete:
+    method: DELETE
+    path: /gists/{gist_id}/star
+  caseInsensitive: *id001
+  params:
+  - name: gist_id
+    field: gistID
+  terraform: []
+  sample:
+    gistID: example-gist-id
+  readiness: fake
 - kind: OrganizationBudget
   group: organization.github.hfl.dev
   version: v1alpha1
@@ -4501,6 +4679,31 @@ kinds:
     created_at: '2000-01-01T00:00:00Z'
     updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: OrganizationPublicMember
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationpublicmembers
+  shape: upsert
+  read:
+    method: GET
+    path: /orgs/{org}/public_members/{username}
+  update:
+    method: PUT
+    path: /orgs/{org}/public_members/{username}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/public_members/{username}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  - name: username
+    field: username
+  terraform: []
+  sample:
+    org: example-org
+    username: example-username
+  readiness: fake
 - kind: OrganizationPullRequestCreationCap
   group: organization.github.hfl.dev
   version: v1alpha1
@@ -4838,6 +5041,37 @@ kinds:
     repo: example-repo
     enabled: true
   readiness: fake
+- kind: RepositorySubscription
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorysubscriptions
+  shape: upsert
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/subscription
+  update:
+    method: PUT
+    path: /repos/{owner}/{repo}/subscription
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/subscription
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    subscribed: true
+  serverFields:
+    created_at: '2012-10-06T21:34:12Z'
+    reason: example-reason
+    repository_url: https://api.github.com/repos/octocat/example
+    url: https://api.github.com/repos/octocat/example/subscription
+  readiness: fake
 - kind: TeamCopilotCustomizations
   group: team.github.hfl.dev
   version: v1alpha1
@@ -4865,6 +5099,28 @@ kinds:
     pluginAssignments:
       code-review@acme-marketplace:
         state: defaultEnabled
+  readiness: fake
+- kind: UserBlockedUser
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userblockedusers
+  shape: upsert
+  read:
+    method: GET
+    path: /user/blocks/{username}
+  update:
+    method: PUT
+    path: /user/blocks/{username}
+  delete:
+    method: DELETE
+    path: /user/blocks/{username}
+  caseInsensitive: *id001
+  params:
+  - name: username
+    field: username
+  terraform: []
+  sample:
+    username: example-username
   readiness: fake
 - kind: UserCopilotSpaceResource
   group: user.github.hfl.dev
@@ -4905,6 +5161,28 @@ kinds:
     created_at: '2000-01-01T00:00:00Z'
     updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: UserFollowedUser
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userfollowedusers
+  shape: upsert
+  read:
+    method: GET
+    path: /user/following/{username}
+  update:
+    method: PUT
+    path: /user/following/{username}
+  delete:
+    method: DELETE
+    path: /user/following/{username}
+  caseInsensitive: *id001
+  params:
+  - name: username
+    field: username
+  terraform: []
+  sample:
+    username: example-username
+  readiness: fake
 - kind: UserInteractionLimit
   group: user.github.hfl.dev
   version: v1alpha1
@@ -4927,6 +5205,61 @@ kinds:
   sample:
     limit: collaborators_only
     expiry: six_months
+  readiness: fake
+- kind: UserProfile
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userprofiles
+  shape: settings
+  read:
+    method: GET
+    path: /user
+  update:
+    method: PATCH
+    path: /user
+  caseInsensitive: *id001
+  terraform: []
+  sample:
+    bio: Keeps the build green.
+  serverFields:
+    avatar_url: https://github.com/images/error/octocat_happy.gif
+    business_plus: true
+    collaborators: 8
+    created_at: '2008-01-14T04:33:35Z'
+    disk_usage: 10000
+    events_url: https://api.github.com/users/octocat/events{/privacy}
+    followers: 20
+    followers_url: https://api.github.com/users/octocat/followers
+    following: 0
+    following_url: https://api.github.com/users/octocat/following{/other_user}
+    gists_url: https://api.github.com/users/octocat/gists{/gist_id}
+    gravatar_id: 41d064eb2195891e12d0413f63227ea7
+    html_url: https://github.com/octocat
+    ldap_dn: example-ldap-dn
+    login: octocat
+    node_id: MDQ6VXNlcjE=
+    notification_email: octocat@github.com
+    organizations_url: https://api.github.com/users/octocat/orgs
+    owned_private_repos: 100
+    plan:
+      collaborators: 1
+      name: example-name
+      space: 1
+      private_repos: 1
+    private_gists: 81
+    public_gists: 1
+    public_repos: 2
+    received_events_url: https://api.github.com/users/octocat/received_events
+    repos_url: https://api.github.com/users/octocat/repos
+    site_admin: true
+    starred_url: https://api.github.com/users/octocat/starred{/owner}{/repo}
+    subscriptions_url: https://api.github.com/users/octocat/subscriptions
+    total_private_repos: 100
+    two_factor_authentication: true
+    type: User
+    updated_at: '2008-01-14T04:33:35Z'
+    url: https://api.github.com/users/octocat
+    user_view_type: example-user-view-type
   readiness: fake
 - kind: UserSshSigningKey
   group: user.github.hfl.dev
@@ -4951,6 +5284,31 @@ kinds:
     key: example-key
   serverFields:
     created_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: UserStarredRepository
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userstarredrepositories
+  shape: upsert
+  read:
+    method: GET
+    path: /user/starred/{owner}/{repo}
+  update:
+    method: PUT
+    path: /user/starred/{owner}/{repo}
+  delete:
+    method: DELETE
+    path: /user/starred/{owner}/{repo}
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
   readiness: fake
 - kind: BranchProtection
   group: branch.github.hfl.dev
@@ -5788,6 +6146,49 @@ kinds:
     - login: hubot
       role: member
   readiness: live
+- kind: UserCodespace
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: usercodespaces
+  shape: crud
+  create:
+    method: POST
+    path: /user/codespaces
+  read:
+    method: GET
+    path: /user/codespaces/{id}
+  update:
+    method: PATCH
+    path: /user/codespaces/{id}
+  delete:
+    method: DELETE
+    path: /user/codespaces/{id}
+  id:
+    param: id
+    from: name
+  protect: Deleting the codespace loses the work in it that has not been pushed.
+  writeOnly:
+  - geo
+  - machine
+  - multi_repo_permissions_opt_out
+  - ref
+  - repository_id
+  - working_directory
+  createOnly:
+  - devcontainer_path
+  - geo
+  - idle_timeout_minutes
+  - multi_repo_permissions_opt_out
+  - ref
+  - repository_id
+  - retention_period_minutes
+  - working_directory
+  terraform: []
+  sample:
+    repository_id: 1296269
+    display_name: example-codespace
+    machine: standardLinux32gb
+  readiness: fake
 - kind: UserCopilotSpace
   group: user.github.hfl.dev
   version: v1alpha1

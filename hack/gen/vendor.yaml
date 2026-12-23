@@ -177,6 +177,15 @@ overrides:
     "/orgs/{org}/interaction-limits": OrganizationInteractionLimit
     "/repos/{owner}/{repo}/interaction-limits": RepositoryInteractionLimit
     "/user/interaction-limits": UserInteractionLimit
+    "/user": UserProfile
+    "/user/blocks/{username}": UserBlockedUser
+    "/user/following/{username}": UserFollowedUser
+    "/user/starred/{owner}/{repo}": UserStarredRepository
+    "/orgs/{org}/public_members/{username}": OrganizationPublicMember
+    "/repos/{owner}/{repo}/subscription": RepositorySubscription
+    "/gists/{gist_id}": Gist
+    "/gists/{gist_id}/comments/{comment_id}": GistComment
+    "/gists/{gist_id}/star": GistStar
     "/user/codespaces/secrets/{secret_name}/repositories": CodespacesUserSecretRepositories
     "/agents/repos/{owner}/{repo}/automations/{automation_id}": AgentsRepositoryAutomation
     "/orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}": OrganizationCopilotSpaceResource
@@ -185,6 +194,9 @@ overrides:
     "/agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge": AgentsPullRequestMerge
   # A sample value for fields the API lists as optional.
   apiSamples:
+    /user: {bio: Keeps the build green.}
+    /repos/{owner}/{repo}/subscription: {subscribed: true}
+    /gists/{gist_id}: {description: Example script, files: {hello.sh: {content: "echo hello"}}, public: false}
     /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}: &spaceNote {resource_type: free_text, metadata: {name: notes.txt, text: Some helpful notes}}
     /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}: *spaceNote
     /orgs/{org}/campaigns/{campaign_number}: {ends_at: "2027-06-01T00:00:00Z", managers: [octocat], code_scanning_alerts: [{repository_id: 1296269, alert_numbers: [1, 2]}]}
@@ -290,6 +302,7 @@ overrides:
   # request's head (nor its draft state or source issue) nor an issue's
   # parent.
   createOnly:
+    /gists/{gist_id}: [public]
     /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}: [resource_type]
     /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}: [resource_type]
     /orgs/{org}/campaigns/{campaign_number}: [code_scanning_alerts, generate_issues]
@@ -342,6 +355,9 @@ overrides:
   # The branch a file is read on and written to: always named, since the
   # read asks for it (ref).
   extraFields:
+    # The spec allows a string ("true") too, and reads it back as a boolean.
+    /gists/{gist_id}:
+      public: {type: boolean}
     # The one field of each, and GitHub does not say what leaving it out does.
     /orgs/{org}/code-security/configurations/{configuration_id}/defaults: &codeSecurityDefault
       default_for_new_repos: {type: string, enum: [all, none, private_and_internal, public], required: true}
@@ -407,6 +423,20 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  OrganizationPublicMember:
+    spec.username: The account the token belongs to. GitHub lets nobody else make a membership public.
+  UserCodespace:
+    spec.repository_id: The repository's numeric ID. Fixed when the codespace is made.
+    spec.machine: The machine type. A change applies the next time the codespace starts.
+    spec.retention_period_minutes: How long GitHub keeps the codespace once it is idle, 43200 (30 days) at most. The manager makes a new one when it is gone.
+  Gist:
+    spec.files: 'The files, each under its name: {hello.sh: {content: ...}}. A file taken out of the spec stays in the gist.'
+    spec.public: Whether anyone can find the gist. Without it, the gist is secret, which is not private; anyone with its URL can read it. Fixed when it is made.
+  RepositorySubscription:
+    spec.subscribed: Whether the token's owner watches the repository.
+    spec.ignored: Whether GitHub sends its owner no notifications from it at all.
+  UserProfile:
+    spec.email: The address shown on the profile; it must be one of the account's verified addresses.
   AgentsRepositoryAutomation:
     spec.type: 'Whose name it runs under, fixed when it is made: personal (the default) acts as the user whose token made it, shared as the Copilot app.'
     spec.enabled: Whether its triggers start it. On unless set to false.

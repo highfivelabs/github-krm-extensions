@@ -2,11 +2,11 @@ service,resources_total,resources_official,resources_ours_beyond,pct_covered
 agents,2,0,2,100.0
 app,1,0,0,0.0
 enterprises,17,0,16,94.1
-gists,3,0,0,0.0
+gists,3,0,3,100.0
 notifications,2,0,0,0.0
 organizations,3,0,3,100.0
-orgs,66,0,59,89.4
-repos,61,0,50,82.0
+orgs,66,0,60,90.9
+repos,61,0,51,83.6
 teams,3,0,2,66.7
-user,13,0,7,53.8
+user,13,0,12,92.3
 users,3,0,3,100.0

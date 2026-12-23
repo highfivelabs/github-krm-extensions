@@ -80,6 +80,9 @@ resources:
 - enterprise.github.hfl.dev_enterpriseipallowlistentries.yaml
 - enterprise.github.hfl.dev_enterpriseorganizations.yaml
 - enterprise.github.hfl.dev_enterprisesecurityanalysissettingses.yaml
+- gist.github.hfl.dev_gistcomments.yaml
+- gist.github.hfl.dev_gists.yaml
+- gist.github.hfl.dev_giststars.yaml
 - issue.github.hfl.dev_issuelabels.yaml
 - issue.github.hfl.dev_issuelabelsets.yaml
 - issue.github.hfl.dev_issues.yaml
@@ -104,6 +107,7 @@ resources:
 - organization.github.hfl.dev_organizationnetworkconfigurations.yaml
 - organization.github.hfl.dev_organizationprivateregistries.yaml
 - organization.github.hfl.dev_organizationprojectitems.yaml
+- organization.github.hfl.dev_organizationpublicmembers.yaml
 - organization.github.hfl.dev_organizationpullrequestcreationcaps.yaml
 - organization.github.hfl.dev_organizationrepositoryroles.yaml
 - organization.github.hfl.dev_organizationroles.yaml
@@ -139,6 +143,7 @@ resources:
 - repository.github.hfl.dev_repositorypullrequestcreationcaps.yaml
 - repository.github.hfl.dev_repositorypullrequests.yaml
 - repository.github.hfl.dev_repositoryrulesets.yaml
+- repository.github.hfl.dev_repositorysubscriptions.yaml
 - repository.github.hfl.dev_repositorytopicses.yaml
 - repository.github.hfl.dev_repositoryvulnerabilityalertses.yaml
 - repository.github.hfl.dev_repositorywebhooks.yaml
@@ -149,11 +154,16 @@ resources:
 - team.github.hfl.dev_teams.yaml
 - team.github.hfl.dev_teamsettingses.yaml
 - team.github.hfl.dev_teamsyncgroupmappings.yaml
+- user.github.hfl.dev_userblockedusers.yaml
+- user.github.hfl.dev_usercodespaces.yaml
 - user.github.hfl.dev_usercopilotspaceresources.yaml
 - user.github.hfl.dev_usercopilotspaces.yaml
+- user.github.hfl.dev_userfollowedusers.yaml
 - user.github.hfl.dev_usergpgkeys.yaml
 - user.github.hfl.dev_userinteractionlimits.yaml
+- user.github.hfl.dev_userprofiles.yaml
 - user.github.hfl.dev_userprojectitems.yaml
 - user.github.hfl.dev_usersshkeys.yaml
 - user.github.hfl.dev_usersshsigningkeys.yaml
+- user.github.hfl.dev_userstarredrepositories.yaml
 - workflow.github.hfl.dev_workflowrepositorypermissionses.yaml

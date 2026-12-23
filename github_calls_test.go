@@ -224,3 +224,34 @@ func TestCampaignUpdateLeavesOutItsAlerts(t *testing.T) {
 	reconcile()
 	wrote(t, "name edited", g, `PATCH /orgs/acme/campaigns/3 {"description":"d","ends_at":"2027-06-01T00:00:00Z","managers":["octocat"],"name":"Fix it"}`)
 }
+
+// What a codespace is made from is only for the create, and deleting the
+// object leaves it and the work in it until the deletion is confirmed.
+func TestCodespaceIsKeptUntilItsDeletionIsConfirmed(t *testing.T) {
+	g := &gitHub{set: map[string]any{"name": "octo-1", "display_name": "dev", "repository": map[string]any{"id": 1}, "machine": map[string]any{"name": "small"}}}
+	reconcile, remove := g.manage(t, "UserCodespace", map[string]any{"repository_id": int64(1), "display_name": "dev", "machine": "small"})
+	reconcile()
+	wrote(t, "first sync", g, `POST /user/codespaces {"display_name":"dev","machine":"small","repository_id":1}`)
+	g.now = map[string]any{"name": "octo-1", "display_name": "edited on GitHub"}
+	reconcile()
+	wrote(t, "display name edited", g, `PATCH /user/codespaces/octo-1 {"display_name":"dev","machine":"small"}`)
+	remove()
+	wrote(t, "object deleted", g)
+}
+
+// GitHub adds what it knows of each file; a gist is not written for that, and
+// whether it is public is only for the create.
+func TestGistFilesAreComparedByContent(t *testing.T) {
+	file := func(content string) map[string]any {
+		return map[string]any{"hello.sh": map[string]any{"filename": "hello.sh", "size": 10, "truncated": false, "content": content}}
+	}
+	g := &gitHub{set: map[string]any{"id": "g1", "public": false, "files": file("echo hello")}}
+	reconcile, _ := g.manage(t, "Gist", map[string]any{"public": false, "files": map[string]any{"hello.sh": map[string]any{"content": "echo hello"}}})
+	reconcile()
+	wrote(t, "first sync", g, `POST /gists {"files":{"hello.sh":{"content":"echo hello"}},"public":false}`)
+	reconcile()
+	wrote(t, "second sync", g)
+	g.now = map[string]any{"id": "g1", "public": false, "files": file("edited on GitHub")}
+	reconcile()
+	wrote(t, "file edited", g, `PATCH /gists/g1 {"files":{"hello.sh":{"content":"echo hello"}}}`)
+}
