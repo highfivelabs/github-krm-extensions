@@ -1,0 +1,23 @@
+resource,tier,category,rationale
+/orgs/{org}/dependabot/repository-access,2,needs-runtime,"Repositories are added and removed by one PATCH; krm-rest-runtime's fake cannot tell the two calls apart yet, so a kind could not be proven."
+/enterprises/{enterprise}/dependabot/repository-access,2,needs-runtime,As /orgs/{org}/dependabot/repository-access.
+/orgs/{org}/copilot/content_exclusion,2,needs-runtime,The whole body is an object keyed by repository; krm-rest-runtime can hold a whole body in one spec field only when it is a list.
+/repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number},3,needs-runtime,"GitHub may answer an artifact bare or beside its versions, and its list has no links to later pages; krm-rest-runtime can read neither safely, and an artifact it cannot find would be made again at each sync."
+/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo},,covered-by-kind,TeamRepository manages the same grant through /teams/{team_id}/repos/{owner}/{repo}.
+/teams/{team_id}/members/{username},,covered-by-kind,"Deprecated by GitHub for the memberships call, which TeamMembership makes."
+/orgs/{org}/hooks/{hook_id}/config,,covered-by-kind,The config field of OrganizationWebhook.
+/repos/{owner}/{repo}/hooks/{hook_id}/config,,covered-by-kind,The config field of RepositoryWebhook.
+/orgs/{org}/properties/schema,,covered-by-kind,Writes several properties at once; OrganizationCustomProperties manages each one at its own path.
+/orgs/{org}/properties/values,,covered-by-kind,Writes one set of values to several repositories at once; RepositoryCustomProperty manages each value on its repository.
+/app/hook/config,,needs-app-credential,"GitHub answers it only to a token the app signs with its private key, valid for ten minutes; a Connection holds a token that lasts."
+/repos/{owner}/{repo}/import,,retired,GitHub says the API stopped being available on 2024-04-12.
+/notifications,,action,The write marks notifications as read.
+/repos/{owner}/{repo}/notifications,,action,The write marks notifications as read.
+/repos/{owner}/{repo}/pulls/{pull_number}/merge,,action,The write merges the pull request; it cannot be undone or kept in a state.
+/user/memberships/orgs/{org},,action,"The only write accepts an invitation, which is then gone; Membership manages who belongs to an organization."
+/repos/{owner}/{repo}/code-scanning/alerts/{alert_number},,runtime-data,GitHub raises and numbers alerts; the write triages one.
+/repos/{owner}/{repo}/dependabot/alerts/{alert_number},,runtime-data,GitHub raises and numbers alerts; the write triages one.
+/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number},,runtime-data,GitHub raises and numbers alerts; the write triages one.
+/repos/{owner}/{repo}/deployments/{deployment_id},,runtime-data,"The record of one deployment, made by whatever deploys; it cannot be changed, and making one starts a deployment."
+/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id},,runtime-data,One person's review of one version of a change; once submitted it cannot be deleted.
+/notifications/threads/{thread_id}/subscription,,runtime-data,"A thread exists only once GitHub has notified the user, so nothing can name it beforehand."

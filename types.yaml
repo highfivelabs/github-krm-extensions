@@ -3455,6 +3455,35 @@ kinds:
     repo: example-repo
     run_workflows_from_fork_pull_requests: true
   readiness: fake
+- kind: ActionsRunnerGroupRunners
+  group: actions.github.hfl.dev
+  version: v1alpha1
+  plural: actionsrunnergrouprunnerses
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/actions/runner-groups/{runner_group_id}/runners
+  update:
+    method: PUT
+    path: /orgs/{org}/actions/runner-groups/{runner_group_id}/runners
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  - name: runner_group_id
+    field: runnerGroupID
+  writeOnly:
+  - runners
+  terraform: []
+  sample:
+    org: example-org
+    runnerGroupID: example-runner-group-id
+    runners:
+    - 9
+    - 2
+  serverFields:
+    total_count: 1
+  readiness: fake
 - kind: AgentsOrganizationSecret
   group: agents.github.hfl.dev
   version: v1alpha1
@@ -3492,6 +3521,34 @@ kinds:
     selected_repositories_url: https://api.github.com/organizations/org/secrets/my_secret/repositories
     updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: AgentsOrganizationSecretRepositories
+  group: agents.github.hfl.dev
+  version: v1alpha1
+  plural: agentsorganizationsecretrepositorieses
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/agents/secrets/{secret_name}/repositories
+  update:
+    method: PUT
+    path: /orgs/{org}/agents/secrets/{secret_name}/repositories
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  - name: secret_name
+    field: secretName
+  writeOnly:
+  - selected_repository_ids
+  terraform: []
+  sample:
+    org: example-org
+    secretName: example-secret-name
+    selected_repository_ids: []
+  serverFields:
+    repositories: []
+    total_count: 1
+  readiness: fake
 - kind: AgentsOrganizationVariable
   group: agents.github.hfl.dev
   version: v1alpha1
@@ -3528,6 +3585,111 @@ kinds:
     created_at: '2019-01-24T22:45:36.000Z'
     selected_repositories_url: https://api.github.com/organizations/org/variables/USERNAME/repositories
     updated_at: '2019-01-24T22:45:36.000Z'
+  readiness: fake
+- kind: AgentsOrganizationVariableRepositories
+  group: agents.github.hfl.dev
+  version: v1alpha1
+  plural: agentsorganizationvariablerepositorieses
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/agents/variables/{name}/repositories
+  update:
+    method: PUT
+    path: /orgs/{org}/agents/variables/{name}/repositories
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  - name: name
+    field: name
+  writeOnly:
+  - selected_repository_ids
+  terraform: []
+  sample:
+    org: example-org
+    name: example-name
+    selected_repository_ids: []
+  serverFields:
+    repositories: []
+    total_count: 1
+  readiness: fake
+- kind: AgentsPullRequestMerge
+  group: agents.github.hfl.dev
+  version: v1alpha1
+  plural: agentspullrequestmerges
+  shape: upsert
+  read:
+    method: GET
+    path: /agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge
+  update:
+    method: PUT
+    path: /agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge
+  delete:
+    method: DELETE
+    path: /agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  - name: pull_number
+    field: pullNumber
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    pullNumber: example-pull-number
+    allowed_actions:
+    - fix_ci
+  serverFields:
+    created_at: '2026-09-09T12:00:00Z'
+    updated_at: '2026-09-09T12:00:00Z'
+    user:
+      id: 9876
+  readiness: fake
+- kind: AgentsRepositoryAutomation
+  group: agents.github.hfl.dev
+  version: v1alpha1
+  plural: agentsrepositoryautomations
+  shape: crud
+  create:
+    method: POST
+    path: /agents/repos/{owner}/{repo}/automations
+  read:
+    method: GET
+    path: /agents/repos/{owner}/{repo}/automations/{automation_id}
+  update:
+    method: PATCH
+    path: /agents/repos/{owner}/{repo}/automations/{automation_id}
+  delete:
+    method: DELETE
+    path: /agents/repos/{owner}/{repo}/automations/{automation_id}
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  id:
+    param: automation_id
+    from: id
+  createOnly:
+  - type
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    name: example-name
+    prompt: example-prompt
+    triggers:
+      issue_opened:
+        query: is:open
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    created_by: {}
+    updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
 - kind: AgentsRepositorySecret
   group: agents.github.hfl.dev
@@ -3601,6 +3763,31 @@ kinds:
   serverFields:
     created_at: '2019-01-24T22:45:36.000Z'
     updated_at: '2019-01-24T22:45:36.000Z'
+  readiness: fake
+- kind: CodespacesUserSecretRepositories
+  group: codespaces.github.hfl.dev
+  version: v1alpha1
+  plural: codespacesusersecretrepositorieses
+  shape: settings
+  read:
+    method: GET
+    path: /user/codespaces/secrets/{secret_name}/repositories
+  update:
+    method: PUT
+    path: /user/codespaces/secrets/{secret_name}/repositories
+  caseInsensitive: *id001
+  params:
+  - name: secret_name
+    field: secretName
+  writeOnly:
+  - selected_repository_ids
+  terraform: []
+  sample:
+    secretName: example-secret-name
+    selected_repository_ids: []
+  serverFields:
+    repositories: []
+    total_count: 1
   readiness: fake
 - kind: EnterpriseActionsArtifactRetention
   group: enterprise.github.hfl.dev
@@ -3815,6 +4002,184 @@ kinds:
     enterprise: example-enterprise
     policy_state: enabled_for_all_organizations
   readiness: fake
+- kind: Gist
+  group: gist.github.hfl.dev
+  version: v1alpha1
+  plural: gists
+  shape: crud
+  create:
+    method: POST
+    path: /gists
+  read:
+    method: GET
+    path: /gists/{gist_id}
+  update:
+    method: PATCH
+    path: /gists/{gist_id}
+  delete:
+    method: DELETE
+    path: /gists/{gist_id}
+  caseInsensitive: *id001
+  id:
+    param: gist_id
+    from: id
+  createOnly:
+  - public
+  terraform: []
+  sample:
+    files:
+      hello.sh:
+        content: echo hello
+    description: Example script
+    public: false
+  serverFields:
+    comments: 1
+    comments_enabled: true
+    comments_url: example-comments-url
+    commits_url: example-commits-url
+    created_at: example-created-at
+    fork_of:
+      id: example-id
+      node_id: example-node-id
+      url: example-url
+      forks_url: example-forks-url
+      commits_url: example-commits-url
+      git_pull_url: example-git-pull-url
+      git_push_url: example-git-push-url
+      html_url: example-html-url
+      comments_url: example-comments-url
+      public: true
+      description: example-description
+      comments: 1
+      user:
+        avatar_url: https://github.com/images/error/octocat_happy.gif
+        events_url: https://api.github.com/users/octocat/events{/privacy}
+        followers_url: https://api.github.com/users/octocat/followers
+        following_url: https://api.github.com/users/octocat/following{/other_user}
+        gists_url: https://api.github.com/users/octocat/gists{/gist_id}
+        gravatar_id: 41d064eb2195891e12d0413f63227ea7
+        html_url: https://github.com/octocat
+        id: 1
+        node_id: MDQ6VXNlcjE=
+        login: octocat
+        organizations_url: https://api.github.com/users/octocat/orgs
+        received_events_url: https://api.github.com/users/octocat/received_events
+        repos_url: https://api.github.com/users/octocat/repos
+        site_admin: true
+        starred_url: https://api.github.com/users/octocat/starred{/owner}{/repo}
+        subscriptions_url: https://api.github.com/users/octocat/subscriptions
+        type: User
+        url: https://api.github.com/users/octocat
+      files: {}
+      created_at: example-created-at
+      updated_at: example-updated-at
+    forks: []
+    forks_url: example-forks-url
+    git_pull_url: example-git-pull-url
+    git_push_url: example-git-push-url
+    history: []
+    html_url: example-html-url
+    node_id: example-node-id
+    owner:
+      avatar_url: https://github.com/images/error/octocat_happy.gif
+      events_url: https://api.github.com/users/octocat/events{/privacy}
+      followers_url: https://api.github.com/users/octocat/followers
+      following_url: https://api.github.com/users/octocat/following{/other_user}
+      gists_url: https://api.github.com/users/octocat/gists{/gist_id}
+      gravatar_id: 41d064eb2195891e12d0413f63227ea7
+      html_url: https://github.com/octocat
+      id: 1
+      node_id: MDQ6VXNlcjE=
+      login: octocat
+      organizations_url: https://api.github.com/users/octocat/orgs
+      received_events_url: https://api.github.com/users/octocat/received_events
+      repos_url: https://api.github.com/users/octocat/repos
+      site_admin: true
+      starred_url: https://api.github.com/users/octocat/starred{/owner}{/repo}
+      subscriptions_url: https://api.github.com/users/octocat/subscriptions
+      type: User
+      url: https://api.github.com/users/octocat
+    truncated: true
+    updated_at: example-updated-at
+    url: example-url
+    user: example-user
+  readiness: fake
+- kind: GistComment
+  group: gist.github.hfl.dev
+  version: v1alpha1
+  plural: gistcomments
+  shape: crud
+  create:
+    method: POST
+    path: /gists/{gist_id}/comments
+  read:
+    method: GET
+    path: /gists/{gist_id}/comments/{comment_id}
+  update:
+    method: PATCH
+    path: /gists/{gist_id}/comments/{comment_id}
+  delete:
+    method: DELETE
+    path: /gists/{gist_id}/comments/{comment_id}
+  caseInsensitive: *id001
+  params:
+  - name: gist_id
+    field: gistID
+  id:
+    param: comment_id
+    from: id
+  terraform: []
+  sample:
+    gistID: example-gist-id
+    body: Body of the attachment
+  serverFields:
+    author_association: OWNER
+    created_at: '2011-04-18T23:23:56Z'
+    node_id: MDExOkdpc3RDb21tZW50MQ==
+    updated_at: '2011-04-18T23:23:56Z'
+    url: https://api.github.com/gists/a6db0bec360bb87e9418/comments/1
+    user:
+      avatar_url: https://github.com/images/error/octocat_happy.gif
+      events_url: https://api.github.com/users/octocat/events{/privacy}
+      followers_url: https://api.github.com/users/octocat/followers
+      following_url: https://api.github.com/users/octocat/following{/other_user}
+      gists_url: https://api.github.com/users/octocat/gists{/gist_id}
+      gravatar_id: 41d064eb2195891e12d0413f63227ea7
+      html_url: https://github.com/octocat
+      id: 1
+      node_id: MDQ6VXNlcjE=
+      login: octocat
+      organizations_url: https://api.github.com/users/octocat/orgs
+      received_events_url: https://api.github.com/users/octocat/received_events
+      repos_url: https://api.github.com/users/octocat/repos
+      site_admin: true
+      starred_url: https://api.github.com/users/octocat/starred{/owner}{/repo}
+      subscriptions_url: https://api.github.com/users/octocat/subscriptions
+      type: User
+      url: https://api.github.com/users/octocat
+  readiness: fake
+- kind: GistStar
+  group: gist.github.hfl.dev
+  version: v1alpha1
+  plural: giststars
+  shape: upsert
+  read:
+    method: GET
+    path: /gists/{gist_id}/star
+  update:
+    method: PUT
+    path: /gists/{gist_id}/star
+  delete:
+    method: DELETE
+    path: /gists/{gist_id}/star
+  caseInsensitive: *id001
+  params:
+  - name: gist_id
+    field: gistID
+  terraform: []
+  sample:
+    gistID: example-gist-id
+  readiness: fake
 - kind: OrganizationBudget
   group: organization.github.hfl.dev
   version: v1alpha1
@@ -3861,6 +4226,62 @@ kinds:
   serverFields:
     consumed_amount: 12.5
     id: example-id
+  readiness: fake
+- kind: OrganizationCampaign
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcampaigns
+  shape: crud
+  create:
+    method: POST
+    path: /orgs/{org}/campaigns
+  read:
+    method: GET
+    path: /orgs/{org}/campaigns/{campaign_number}
+  update:
+    method: PATCH
+    path: /orgs/{org}/campaigns/{campaign_number}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/campaigns/{campaign_number}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  id:
+    param: campaign_number
+    from: number
+  writeOnly:
+  - code_scanning_alerts
+  - generate_issues
+  - managers
+  - team_managers
+  createOnly:
+  - code_scanning_alerts
+  - generate_issues
+  terraform: []
+  sample:
+    org: example-org
+    name: example-name
+    description: example-description
+    ends_at: '2027-06-01T00:00:00Z'
+    managers:
+    - octocat
+    code_scanning_alerts:
+    - repository_id: 1296269
+      alert_numbers:
+      - 1
+      - 2
+  serverFields:
+    alert_stats:
+      open_count: 1
+      closed_count: 1
+      in_progress_count: 1
+    closed_at: '2000-01-01T00:00:00Z'
+    created_at: '2000-01-01T00:00:00Z'
+    published_at: '2000-01-01T00:00:00Z'
+    state: open
+    updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
 - kind: OrganizationCodeScanningAiScan
   group: organization.github.hfl.dev
@@ -4069,6 +4490,47 @@ kinds:
     repositories: []
     total_count: 1
   readiness: fake
+- kind: OrganizationCopilotSpaceResource
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcopilotspaceresources
+  shape: crud
+  create:
+    method: POST
+    path: /orgs/{org}/copilot-spaces/{space_number}/resources
+  read:
+    method: GET
+    path: /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
+  update:
+    method: PUT
+    path: /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  - name: space_number
+    field: spaceNumber
+  id:
+    param: space_resource_id
+    from: id
+  createOnly:
+  - resource_type
+  terraform: []
+  sample:
+    org: example-org
+    spaceNumber: example-space-number
+    resource_type: free_text
+    metadata: &id002
+      name: notes.txt
+      text: Some helpful notes
+  serverFields:
+    copilot_chat_attachment_id: 1
+    created_at: '2000-01-01T00:00:00Z'
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
 - kind: OrganizationImmutableReleases
   group: organization.github.hfl.dev
   version: v1alpha1
@@ -4092,6 +4554,58 @@ kinds:
     enforced_repositories: all
   serverFields:
     selected_repositories_url: example-selected-repositories-url
+  readiness: fake
+- kind: OrganizationImmutableReleasesRepositories
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationimmutablereleasesrepositorieses
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/settings/immutable-releases/repositories
+  update:
+    method: PUT
+    path: /orgs/{org}/settings/immutable-releases/repositories
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  writeOnly:
+  - selected_repository_ids
+  terraform: []
+  sample:
+    org: example-org
+    selected_repository_ids: []
+  serverFields:
+    repositories: []
+    total_count: 1
+  readiness: fake
+- kind: OrganizationInteractionLimit
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationinteractionlimits
+  shape: upsert
+  read:
+    method: GET
+    path: /orgs/{org}/interaction-limits
+    absent:
+      limit: null
+  update:
+    method: PUT
+    path: /orgs/{org}/interaction-limits
+  delete:
+    method: DELETE
+    path: /orgs/{org}/interaction-limits
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  compareReturnedOnly: true
+  terraform: []
+  sample:
+    org: example-org
+    limit: collaborators_only
+    expiry: six_months
   readiness: fake
 - kind: OrganizationNetworkConfiguration
   group: organization.github.hfl.dev
@@ -4165,6 +4679,31 @@ kinds:
     created_at: '2000-01-01T00:00:00Z'
     updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: OrganizationPublicMember
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationpublicmembers
+  shape: upsert
+  read:
+    method: GET
+    path: /orgs/{org}/public_members/{username}
+  update:
+    method: PUT
+    path: /orgs/{org}/public_members/{username}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/public_members/{username}
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  - name: username
+    field: username
+  terraform: []
+  sample:
+    org: example-org
+    username: example-username
+  readiness: fake
 - kind: OrganizationPullRequestCreationCap
   group: organization.github.hfl.dev
   version: v1alpha1
@@ -4184,6 +4723,37 @@ kinds:
   sample:
     org: example-org
     enabled: true
+  readiness: fake
+- kind: OrganizationSecretScanningPatternConfiguration
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationsecretscanningpatternconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /orgs/{org}/secret-scanning/pattern-configurations
+  update:
+    method: PATCH
+    path: /orgs/{org}/secret-scanning/pattern-configurations
+    carry:
+    - pattern_config_version
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  writeOnly:
+  - custom_pattern_settings
+  - pattern_config_version
+  - provider_pattern_settings
+  terraform: []
+  sample:
+    org: example-org
+    provider_pattern_settings:
+    - token_type: GITHUB_PERSONAL_ACCESS_TOKEN
+      push_protection_setting: enabled
+  serverFields:
+    custom_pattern_overrides: []
+    provider_pattern_overrides: []
   readiness: fake
 - kind: RepositoryCodeQualitySetup
   group: repository.github.hfl.dev
@@ -4387,6 +4957,38 @@ kinds:
     enabled: true
     enforced_by_owner: false
   readiness: fake
+- kind: RepositoryInteractionLimit
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositoryinteractionlimits
+  shape: upsert
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/interaction-limits
+    absent:
+      limit: null
+  update:
+    method: PUT
+    path: /repos/{owner}/{repo}/interaction-limits
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/interaction-limits
+    ok:
+    - 409
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  compareReturnedOnly: true
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    limit: collaborators_only
+    expiry: six_months
+  readiness: fake
 - kind: RepositoryPrivateVulnerabilityReporting
   group: repository.github.hfl.dev
   version: v1alpha1
@@ -4439,6 +5041,171 @@ kinds:
     repo: example-repo
     enabled: true
   readiness: fake
+- kind: RepositorySubscription
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorysubscriptions
+  shape: upsert
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/subscription
+  update:
+    method: PUT
+    path: /repos/{owner}/{repo}/subscription
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/subscription
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    subscribed: true
+  serverFields:
+    created_at: '2012-10-06T21:34:12Z'
+    reason: example-reason
+    repository_url: https://api.github.com/repos/octocat/example
+    url: https://api.github.com/repos/octocat/example/subscription
+  readiness: fake
+- kind: TeamCopilotCustomizations
+  group: team.github.hfl.dev
+  version: v1alpha1
+  plural: teamcopilotcustomizationses
+  shape: upsert
+  read:
+    method: GET
+    path: /orgs/{org}/teams/{team_slug}/copilot/customizations
+  update:
+    method: PUT
+    path: /orgs/{org}/teams/{team_slug}/copilot/customizations
+  delete:
+    method: DELETE
+    path: /orgs/{org}/teams/{team_slug}/copilot/customizations
+  caseInsensitive: *id001
+  params:
+  - name: org
+    field: org
+  - name: team_slug
+    field: teamSlug
+  terraform: []
+  sample:
+    org: example-org
+    teamSlug: example-team-slug
+    pluginAssignments:
+      code-review@acme-marketplace:
+        state: defaultEnabled
+  readiness: fake
+- kind: UserBlockedUser
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userblockedusers
+  shape: upsert
+  read:
+    method: GET
+    path: /user/blocks/{username}
+  update:
+    method: PUT
+    path: /user/blocks/{username}
+  delete:
+    method: DELETE
+    path: /user/blocks/{username}
+  caseInsensitive: *id001
+  params:
+  - name: username
+    field: username
+  terraform: []
+  sample:
+    username: example-username
+  readiness: fake
+- kind: UserCopilotSpaceResource
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: usercopilotspaceresources
+  shape: crud
+  create:
+    method: POST
+    path: /users/{username}/copilot-spaces/{space_number}/resources
+  read:
+    method: GET
+    path: /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}
+  update:
+    method: PUT
+    path: /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}
+  delete:
+    method: DELETE
+    path: /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}
+  caseInsensitive: *id001
+  params:
+  - name: username
+    field: username
+  - name: space_number
+    field: spaceNumber
+  id:
+    param: space_resource_id
+    from: id
+  createOnly:
+  - resource_type
+  terraform: []
+  sample:
+    username: example-username
+    spaceNumber: example-space-number
+    resource_type: free_text
+    metadata: *id002
+  serverFields:
+    copilot_chat_attachment_id: 1
+    created_at: '2000-01-01T00:00:00Z'
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: UserFollowedUser
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userfollowedusers
+  shape: upsert
+  read:
+    method: GET
+    path: /user/following/{username}
+  update:
+    method: PUT
+    path: /user/following/{username}
+  delete:
+    method: DELETE
+    path: /user/following/{username}
+  caseInsensitive: *id001
+  params:
+  - name: username
+    field: username
+  terraform: []
+  sample:
+    username: example-username
+  readiness: fake
+- kind: UserInteractionLimit
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userinteractionlimits
+  shape: upsert
+  read:
+    method: GET
+    path: /user/interaction-limits
+    absent:
+      limit: null
+  update:
+    method: PUT
+    path: /user/interaction-limits
+  delete:
+    method: DELETE
+    path: /user/interaction-limits
+  caseInsensitive: *id001
+  compareReturnedOnly: true
+  terraform: []
+  sample:
+    limit: collaborators_only
+    expiry: six_months
+  readiness: fake
 - kind: UserSshSigningKey
   group: user.github.hfl.dev
   version: v1alpha1
@@ -4462,6 +5229,31 @@ kinds:
     key: example-key
   serverFields:
     created_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: UserStarredRepository
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userstarredrepositories
+  shape: upsert
+  read:
+    method: GET
+    path: /user/starred/{owner}/{repo}
+  update:
+    method: PUT
+    path: /user/starred/{owner}/{repo}
+  delete:
+    method: DELETE
+    path: /user/starred/{owner}/{repo}
+  caseInsensitive: *id001
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
   readiness: fake
 - kind: BranchProtection
   group: branch.github.hfl.dev
@@ -4941,6 +5733,71 @@ kinds:
     - name: documentation
       color: 0075ca
   readiness: fake
+- kind: OrganizationCopilotSpace
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationcopilotspaces
+  shape: crud
+  create:
+    method: POST
+    path: /orgs/{org}/copilot-spaces
+  read:
+    method: GET
+    path: /orgs/{org}/copilot-spaces/{id}
+  update:
+    method: PUT
+    path: /orgs/{org}/copilot-spaces/{id}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/copilot-spaces/{id}
+  params:
+  - name: org
+    field: org
+  id:
+    param: id
+    from: number
+  terraform: []
+  sample:
+    org: example-org
+    name: Team Planning Space
+    general_instructions: Help the team with planning.
+  readiness: fake
+- kind: OrganizationProjectItem
+  group: organization.github.hfl.dev
+  version: v1alpha1
+  plural: organizationprojectitems
+  shape: crud
+  create:
+    method: POST
+    path: /orgs/{org}/projectsV2/{project_number}/items
+  read:
+    method: GET
+    path: /orgs/{org}/projectsV2/{project_number}/items/{id}
+  delete:
+    method: DELETE
+    path: /orgs/{org}/projectsV2/{project_number}/items/{id}
+  params:
+  - name: org
+    field: org
+  - name: project_number
+    field: projectNumber
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - number
+  - owner
+  - repo
+  - type
+  terraform: []
+  sample:
+    org: example-org
+    projectNumber: '7'
+    type: Issue
+    owner: example-owner
+    repo: example-repo
+    number: 42
+  readiness: fake
 - kind: OrganizationSettings
   group: organization.github.hfl.dev
   version: v1alpha1
@@ -5075,6 +5932,37 @@ kinds:
       branch: main
       path: /
   readiness: fake
+- kind: RepositoryPullRequestCreationCapBypass
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorypullrequestcreationcapbypasses
+  shape: assoc
+  create:
+    method: PUT
+    path: /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list
+    request:
+      users:
+      - "{login}"
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list
+  delete:
+    method: DELETE
+    path: /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list
+    request:
+      users:
+      - "{login}"
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  terraform: []
+  sample:
+    owner: example-owner
+    repo: example-repo
+    login: octocat
+  readiness: fake
 - kind: Team
   group: team.github.hfl.dev
   version: v1alpha1
@@ -5203,3 +6091,129 @@ kinds:
     - login: hubot
       role: member
   readiness: live
+- kind: UserCodespace
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: usercodespaces
+  shape: crud
+  create:
+    method: POST
+    path: /user/codespaces
+  read:
+    method: GET
+    path: /user/codespaces/{id}
+  update:
+    method: PATCH
+    path: /user/codespaces/{id}
+  delete:
+    method: DELETE
+    path: /user/codespaces/{id}
+  id:
+    param: id
+    from: name
+  protect: Deleting the codespace loses the work in it that has not been pushed.
+  writeOnly:
+  - geo
+  - machine
+  - multi_repo_permissions_opt_out
+  - ref
+  - repository_id
+  - working_directory
+  createOnly:
+  - devcontainer_path
+  - geo
+  - idle_timeout_minutes
+  - multi_repo_permissions_opt_out
+  - ref
+  - repository_id
+  - retention_period_minutes
+  - working_directory
+  terraform: []
+  sample:
+    repository_id: 1296269
+    display_name: example-codespace
+    machine: standardLinux32gb
+  readiness: fake
+- kind: UserCopilotSpace
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: usercopilotspaces
+  shape: crud
+  create:
+    method: POST
+    path: /users/{username}/copilot-spaces
+  read:
+    method: GET
+    path: /users/{username}/copilot-spaces/{id}
+  update:
+    method: PUT
+    path: /users/{username}/copilot-spaces/{id}
+  delete:
+    method: DELETE
+    path: /users/{username}/copilot-spaces/{id}
+  params:
+  - name: username
+    field: username
+  id:
+    param: id
+    from: number
+  terraform: []
+  sample:
+    username: example-user
+    name: Team Planning Space
+    general_instructions: Help the team with planning.
+  readiness: fake
+- kind: UserProfile
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userprofiles
+  shape: settings
+  read:
+    method: GET
+    path: /user
+  update:
+    method: PATCH
+    path: /user
+  writeOnly:
+  - email
+  terraform: []
+  sample:
+    name: Example Bot
+    bio: Keeps the build green.
+  readiness: fake
+- kind: UserProjectItem
+  group: user.github.hfl.dev
+  version: v1alpha1
+  plural: userprojectitems
+  shape: crud
+  create:
+    method: POST
+    path: /users/{username}/projectsV2/{project_number}/items
+  read:
+    method: GET
+    path: /users/{username}/projectsV2/{project_number}/items/{id}
+  delete:
+    method: DELETE
+    path: /users/{username}/projectsV2/{project_number}/items/{id}
+  params:
+  - name: username
+    field: username
+  - name: project_number
+    field: projectNumber
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - number
+  - owner
+  - repo
+  - type
+  terraform: []
+  sample:
+    username: example-user
+    projectNumber: '7'
+    type: Issue
+    owner: example-owner
+    repo: example-repo
+    number: 42
+  readiness: fake

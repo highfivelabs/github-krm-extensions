@@ -49,6 +49,7 @@ rules:
   - actionsrepositorypolicies
   - actionsrepositoryprivateforkworkflowses
   - actionsrunnergrouprepositorieses
+  - actionsrunnergrouprunnerses
   - actionsrunnergroups
   - actionssecrets
   - actionsvariables
@@ -86,6 +87,7 @@ rules:
   - actionsrepositorypolicies/status
   - actionsrepositoryprivateforkworkflowses/status
   - actionsrunnergrouprepositorieses/status
+  - actionsrunnergrouprunnerses/status
   - actionsrunnergroups/status
   - actionssecrets/status
   - actionsvariables/status
@@ -123,28 +125,41 @@ rules:
   - actionsrepositorypolicies/finalizers
   - actionsrepositoryprivateforkworkflowses/finalizers
   - actionsrunnergrouprepositorieses/finalizers
+  - actionsrunnergrouprunnerses/finalizers
   - actionsrunnergroups/finalizers
   - actionssecrets/finalizers
   - actionsvariables/finalizers
   verbs: [update]
 - apiGroups: [agents.github.hfl.dev]
   resources:
+  - agentsorganizationsecretrepositorieses
   - agentsorganizationsecrets
+  - agentsorganizationvariablerepositorieses
   - agentsorganizationvariables
+  - agentspullrequestmerges
+  - agentsrepositoryautomations
   - agentsrepositorysecrets
   - agentsrepositoryvariables
   verbs: [get, list, watch, update, patch]
 - apiGroups: [agents.github.hfl.dev]
   resources:
+  - agentsorganizationsecretrepositorieses/status
   - agentsorganizationsecrets/status
+  - agentsorganizationvariablerepositorieses/status
   - agentsorganizationvariables/status
+  - agentspullrequestmerges/status
+  - agentsrepositoryautomations/status
   - agentsrepositorysecrets/status
   - agentsrepositoryvariables/status
   verbs: [get, update, patch]
 - apiGroups: [agents.github.hfl.dev]
   resources:
+  - agentsorganizationsecretrepositorieses/finalizers
   - agentsorganizationsecrets/finalizers
+  - agentsorganizationvariablerepositorieses/finalizers
   - agentsorganizationvariables/finalizers
+  - agentspullrequestmerges/finalizers
+  - agentsrepositoryautomations/finalizers
   - agentsrepositorysecrets/finalizers
   - agentsrepositoryvariables/finalizers
   verbs: [update]
@@ -192,6 +207,7 @@ rules:
   - codespacesorganizationsecretrepositorieses
   - codespacesorganizationsecrets
   - codespacessecrets
+  - codespacesusersecretrepositorieses
   - codespacesusersecrets
   verbs: [get, list, watch, update, patch]
 - apiGroups: [codespaces.github.hfl.dev]
@@ -199,6 +215,7 @@ rules:
   - codespacesorganizationsecretrepositorieses/status
   - codespacesorganizationsecrets/status
   - codespacessecrets/status
+  - codespacesusersecretrepositorieses/status
   - codespacesusersecrets/status
   verbs: [get, update, patch]
 - apiGroups: [codespaces.github.hfl.dev]
@@ -206,6 +223,7 @@ rules:
   - codespacesorganizationsecretrepositorieses/finalizers
   - codespacesorganizationsecrets/finalizers
   - codespacessecrets/finalizers
+  - codespacesusersecretrepositorieses/finalizers
   - codespacesusersecrets/finalizers
   verbs: [update]
 - apiGroups: [dependabot.github.hfl.dev]
@@ -301,6 +319,24 @@ rules:
   - enterpriseorganizations/finalizers
   - enterprisesecurityanalysissettingses/finalizers
   verbs: [update]
+- apiGroups: [gist.github.hfl.dev]
+  resources:
+  - gistcomments
+  - gists
+  - giststars
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [gist.github.hfl.dev]
+  resources:
+  - gistcomments/status
+  - gists/status
+  - giststars/status
+  verbs: [get, update, patch]
+- apiGroups: [gist.github.hfl.dev]
+  resources:
+  - gistcomments/finalizers
+  - gists/finalizers
+  - giststars/finalizers
+  verbs: [update]
 - apiGroups: [issue.github.hfl.dev]
   resources:
   - issuelabels
@@ -335,6 +371,7 @@ rules:
   resources:
   - organizationblocks
   - organizationbudgets
+  - organizationcampaigns
   - organizationcodescanningaiscans
   - organizationcodesecurityconfigurations
   - organizationcodesecuritydefaults
@@ -343,16 +380,23 @@ rules:
   - organizationcopilotcodereviewsettingses
   - organizationcopilotcodingagentpermissionses
   - organizationcopilotcodingagentrepositorieses
+  - organizationcopilotspaceresources
+  - organizationcopilotspaces
   - organizationcustompropertieses
   - organizationimmutablereleaseses
+  - organizationimmutablereleasesrepositorieses
+  - organizationinteractionlimits
   - organizationnetworkconfigurations
   - organizationprivateregistries
+  - organizationprojectitems
+  - organizationpublicmembers
   - organizationpullrequestcreationcaps
   - organizationrepositoryroles
   - organizationroles
   - organizationroleteams
   - organizationroleusers
   - organizationrulesets
+  - organizationsecretscanningpatternconfigurations
   - organizationsettingses
   - organizationwebhooks
   verbs: [get, list, watch, update, patch]
@@ -360,6 +404,7 @@ rules:
   resources:
   - organizationblocks/status
   - organizationbudgets/status
+  - organizationcampaigns/status
   - organizationcodescanningaiscans/status
   - organizationcodesecurityconfigurations/status
   - organizationcodesecuritydefaults/status
@@ -368,16 +413,23 @@ rules:
   - organizationcopilotcodereviewsettingses/status
   - organizationcopilotcodingagentpermissionses/status
   - organizationcopilotcodingagentrepositorieses/status
+  - organizationcopilotspaceresources/status
+  - organizationcopilotspaces/status
   - organizationcustompropertieses/status
   - organizationimmutablereleaseses/status
+  - organizationimmutablereleasesrepositorieses/status
+  - organizationinteractionlimits/status
   - organizationnetworkconfigurations/status
   - organizationprivateregistries/status
+  - organizationprojectitems/status
+  - organizationpublicmembers/status
   - organizationpullrequestcreationcaps/status
   - organizationrepositoryroles/status
   - organizationroles/status
   - organizationroleteams/status
   - organizationroleusers/status
   - organizationrulesets/status
+  - organizationsecretscanningpatternconfigurations/status
   - organizationsettingses/status
   - organizationwebhooks/status
   verbs: [get, update, patch]
@@ -385,6 +437,7 @@ rules:
   resources:
   - organizationblocks/finalizers
   - organizationbudgets/finalizers
+  - organizationcampaigns/finalizers
   - organizationcodescanningaiscans/finalizers
   - organizationcodesecurityconfigurations/finalizers
   - organizationcodesecuritydefaults/finalizers
@@ -393,16 +446,23 @@ rules:
   - organizationcopilotcodereviewsettingses/finalizers
   - organizationcopilotcodingagentpermissionses/finalizers
   - organizationcopilotcodingagentrepositorieses/finalizers
+  - organizationcopilotspaceresources/finalizers
+  - organizationcopilotspaces/finalizers
   - organizationcustompropertieses/finalizers
   - organizationimmutablereleaseses/finalizers
+  - organizationimmutablereleasesrepositorieses/finalizers
+  - organizationinteractionlimits/finalizers
   - organizationnetworkconfigurations/finalizers
   - organizationprivateregistries/finalizers
+  - organizationprojectitems/finalizers
+  - organizationpublicmembers/finalizers
   - organizationpullrequestcreationcaps/finalizers
   - organizationrepositoryroles/finalizers
   - organizationroles/finalizers
   - organizationroleteams/finalizers
   - organizationroleusers/finalizers
   - organizationrulesets/finalizers
+  - organizationsecretscanningpatternconfigurations/finalizers
   - organizationsettingses/finalizers
   - organizationwebhooks/finalizers
   verbs: [update]
@@ -437,12 +497,15 @@ rules:
   - repositoryenvironments
   - repositoryfiles
   - repositoryimmutablereleaseses
+  - repositoryinteractionlimits
   - repositorymilestones
   - repositorypagessites
   - repositoryprivatevulnerabilityreportings
+  - repositorypullrequestcreationcapbypasses
   - repositorypullrequestcreationcaps
   - repositorypullrequests
   - repositoryrulesets
+  - repositorysubscriptions
   - repositorytopicses
   - repositoryvulnerabilityalertses
   - repositorywebhooks
@@ -466,12 +529,15 @@ rules:
   - repositoryenvironments/status
   - repositoryfiles/status
   - repositoryimmutablereleaseses/status
+  - repositoryinteractionlimits/status
   - repositorymilestones/status
   - repositorypagessites/status
   - repositoryprivatevulnerabilityreportings/status
+  - repositorypullrequestcreationcapbypasses/status
   - repositorypullrequestcreationcaps/status
   - repositorypullrequests/status
   - repositoryrulesets/status
+  - repositorysubscriptions/status
   - repositorytopicses/status
   - repositoryvulnerabilityalertses/status
   - repositorywebhooks/status
@@ -495,18 +561,22 @@ rules:
   - repositoryenvironments/finalizers
   - repositoryfiles/finalizers
   - repositoryimmutablereleaseses/finalizers
+  - repositoryinteractionlimits/finalizers
   - repositorymilestones/finalizers
   - repositorypagessites/finalizers
   - repositoryprivatevulnerabilityreportings/finalizers
+  - repositorypullrequestcreationcapbypasses/finalizers
   - repositorypullrequestcreationcaps/finalizers
   - repositorypullrequests/finalizers
   - repositoryrulesets/finalizers
+  - repositorysubscriptions/finalizers
   - repositorytopicses/finalizers
   - repositoryvulnerabilityalertses/finalizers
   - repositorywebhooks/finalizers
   verbs: [update]
 - apiGroups: [team.github.hfl.dev]
   resources:
+  - teamcopilotcustomizationses
   - teammemberses
   - teammemberships
   - teamrepositories
@@ -516,6 +586,7 @@ rules:
   verbs: [get, list, watch, update, patch]
 - apiGroups: [team.github.hfl.dev]
   resources:
+  - teamcopilotcustomizationses/status
   - teammemberses/status
   - teammemberships/status
   - teamrepositories/status
@@ -525,6 +596,7 @@ rules:
   verbs: [get, update, patch]
 - apiGroups: [team.github.hfl.dev]
   resources:
+  - teamcopilotcustomizationses/finalizers
   - teammemberses/finalizers
   - teammemberships/finalizers
   - teamrepositories/finalizers
@@ -534,21 +606,48 @@ rules:
   verbs: [update]
 - apiGroups: [user.github.hfl.dev]
   resources:
+  - userblockedusers
+  - usercodespaces
+  - usercopilotspaceresources
+  - usercopilotspaces
+  - userfollowedusers
   - usergpgkeys
+  - userinteractionlimits
+  - userprofiles
+  - userprojectitems
   - usersshkeys
   - usersshsigningkeys
+  - userstarredrepositories
   verbs: [get, list, watch, update, patch]
 - apiGroups: [user.github.hfl.dev]
   resources:
+  - userblockedusers/status
+  - usercodespaces/status
+  - usercopilotspaceresources/status
+  - usercopilotspaces/status
+  - userfollowedusers/status
   - usergpgkeys/status
+  - userinteractionlimits/status
+  - userprofiles/status
+  - userprojectitems/status
   - usersshkeys/status
   - usersshsigningkeys/status
+  - userstarredrepositories/status
   verbs: [get, update, patch]
 - apiGroups: [user.github.hfl.dev]
   resources:
+  - userblockedusers/finalizers
+  - usercodespaces/finalizers
+  - usercopilotspaceresources/finalizers
+  - usercopilotspaces/finalizers
+  - userfollowedusers/finalizers
   - usergpgkeys/finalizers
+  - userinteractionlimits/finalizers
+  - userprofiles/finalizers
+  - userprojectitems/finalizers
   - usersshkeys/finalizers
   - usersshsigningkeys/finalizers
+  - userstarredrepositories/finalizers
   verbs: [update]
 - apiGroups: [workflow.github.hfl.dev]
   resources:

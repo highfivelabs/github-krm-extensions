@@ -168,8 +168,36 @@ overrides:
     "/user/ssh_signing_keys/{ssh_signing_key_id}": UserSshSigningKey
     "/orgs/{org}/code-security/configurations/{configuration_id}/defaults": OrganizationCodeSecurityDefault
     "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults": EnterpriseCodeSecurityDefault
+    "/orgs/{org}/agents/secrets/{secret_name}/repositories": AgentsOrganizationSecretRepositories
+    "/orgs/{org}/agents/variables/{name}/repositories": AgentsOrganizationVariableRepositories
+    "/orgs/{org}/actions/runner-groups/{runner_group_id}/runners": ActionsRunnerGroupRunners
+    "/orgs/{org}/settings/immutable-releases/repositories": OrganizationImmutableReleasesRepositories
+    "/orgs/{org}/secret-scanning/pattern-configurations": OrganizationSecretScanningPatternConfiguration
+    "/orgs/{org}/teams/{team_slug}/copilot/customizations": TeamCopilotCustomizations
+    "/orgs/{org}/interaction-limits": OrganizationInteractionLimit
+    "/repos/{owner}/{repo}/interaction-limits": RepositoryInteractionLimit
+    "/user/interaction-limits": UserInteractionLimit
+    "/user/blocks/{username}": UserBlockedUser
+    "/user/following/{username}": UserFollowedUser
+    "/user/starred/{owner}/{repo}": UserStarredRepository
+    "/orgs/{org}/public_members/{username}": OrganizationPublicMember
+    "/repos/{owner}/{repo}/subscription": RepositorySubscription
+    "/gists/{gist_id}": Gist
+    "/gists/{gist_id}/comments/{comment_id}": GistComment
+    "/gists/{gist_id}/star": GistStar
+    "/user/codespaces/secrets/{secret_name}/repositories": CodespacesUserSecretRepositories
+    "/agents/repos/{owner}/{repo}/automations/{automation_id}": AgentsRepositoryAutomation
+    "/orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}": OrganizationCopilotSpaceResource
+    "/users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}": UserCopilotSpaceResource
+    "/orgs/{org}/campaigns/{campaign_number}": OrganizationCampaign
+    "/agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge": AgentsPullRequestMerge
   # A sample value for fields the API lists as optional.
   apiSamples:
+    /repos/{owner}/{repo}/subscription: {subscribed: true}
+    /gists/{gist_id}: {description: Example script, files: {hello.sh: {content: "echo hello"}}, public: false}
+    /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}: &spaceNote {resource_type: free_text, metadata: {name: notes.txt, text: Some helpful notes}}
+    /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}: *spaceNote
+    /orgs/{org}/campaigns/{campaign_number}: {ends_at: "2027-06-01T00:00:00Z", managers: [octocat], code_scanning_alerts: [{repository_id: 1296269, alert_numbers: [1, 2]}]}
     /orgs/{org}/code-security/configurations/{configuration_id}/defaults: {default_for_new_repos: all}
     /enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults: {default_for_new_repos: all}
     /orgs/{org}/code-security/configurations/{configuration_id}: {description: Baseline, secret_scanning: enabled}
@@ -192,8 +220,17 @@ overrides:
     /repos/{owner}/{repo}/actions/cache/storage-limit: {max_cache_size_gb: 10}
     /enterprises/{enterprise}/actions/cache/retention-limit: {max_cache_retention_days: 7}
     /enterprises/{enterprise}/actions/cache/storage-limit: {max_cache_size_gb: 10}
+    /orgs/{org}/actions/runner-groups/{runner_group_id}/runners: {runners: [9, 2]}
+    /orgs/{org}/secret-scanning/pattern-configurations: {provider_pattern_settings: [{token_type: GITHUB_PERSONAL_ACCESS_TOKEN, push_protection_setting: enabled}]}
+    /orgs/{org}/teams/{team_slug}/copilot/customizations: {pluginAssignments: {code-review@acme-marketplace: {state: defaultEnabled}}}
+    /orgs/{org}/interaction-limits: {limit: collaborators_only, expiry: six_months}
+    /repos/{owner}/{repo}/interaction-limits: {limit: collaborators_only, expiry: six_months}
+    /user/interaction-limits: {limit: collaborators_only, expiry: six_months}
+    /agents/repos/{owner}/{repo}/automations/{automation_id}: {triggers: {issue_opened: {query: "is:open"}}}
+    /agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge: {allowed_actions: [fix_ci]}
   # The new item's ID, where the create does not answer it as "id".
   idFrom:
+    /orgs/{org}/campaigns/{campaign_number}: number
     /organizations/{org}/settings/billing/budgets/{budget_id}: budget/id
     /orgs/{org}/private-registries/{secret_name}: name
   # Turned on by an empty PUT and off by DELETE; the read answers 200 either
@@ -201,6 +238,10 @@ overrides:
   absent:
     /repos/{owner}/{repo}/immutable-releases: {enabled: false}
     /repos/{owner}/{repo}/private-vulnerability-reporting: {enabled: false}
+    # No limit, or one that has run out, reads as an empty object.
+    /orgs/{org}/interaction-limits: {limit: null}
+    /repos/{owner}/{repo}/interaction-limits: {limit: null}
+    /user/interaction-limits: {limit: null}
   # Written by PUT and removed by DELETE, never read singly: read by finding
   # the element in the list Terraform reads (go-github's
   # ListTeamsAssignedToOrgRole, ListUsersAssignedToOrgRole, ListUserRepos).
@@ -227,7 +268,7 @@ overrides:
       list: repositories
       field: id
   # The lists above answer 30 elements a page unless asked for more (100 at
-  # most); the runtime reads one page.
+  # most); the runtime follows GitHub's links to the pages after it.
   readQuery:
     /orgs/{org}/organization-roles/teams/{team_slug}/{role_id}: {per_page: 100}
     /orgs/{org}/organization-roles/users/{username}/{role_id}: {per_page: 100}
@@ -259,13 +300,29 @@ overrides:
   # request's head (nor its draft state or source issue) nor an issue's
   # parent.
   createOnly:
+    /gists/{gist_id}: [public]
+    /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}: [resource_type]
+    /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}: [resource_type]
+    /orgs/{org}/campaigns/{campaign_number}: [code_scanning_alerts, generate_issues]
+    # Whether an automation is personal or shared; its update has no type.
+    /agents/repos/{owner}/{repo}/automations/{automation_id}: [type]
     # What a budget covers cannot be changed, only its amount and alerts.
     /organizations/{org}/settings/billing/budgets/{budget_id}: [budget_scope, budget_entity_name, budget_type, budget_product_sku, user]
     /repos/{owner}/{repo}/pulls/{pull_number}: [head, head_repo, issue, draft]
     /repos/{owner}/{repo}/issues/{issue_number}: [parent_issue_id]
+  # While the repository's owner has a limit, GitHub answers 409 and the
+  # repository's own is not in force: the object is let go.
+  deleteOK:
+    /repos/{owner}/{repo}/interaction-limits: [409]
   readable:
     /repos/{owner}/{repo}/environments/{environment_name}: [can_admins_bypass]
   writeOnly:
+    # Written as logins and slugs, read back as whole users and teams.
+    /orgs/{org}/campaigns/{campaign_number}: [managers, team_managers]
+    # Written as IDs and read back as whole runners.
+    /orgs/{org}/actions/runner-groups/{runner_group_id}/runners: [runners]
+    # Sent as GitHub has it now, whatever the spec says (carry, below).
+    /orgs/{org}/secret-scanning/pattern-configurations: [pattern_config_version]
     # The review effort is written as a name and read back as an object of
     # the one configured and the one in effect.
     /orgs/{org}/copilot/code-review/settings: [default_review_effort]
@@ -285,6 +342,8 @@ overrides:
     # the spec changes, not compared.
     /repos/{owner}/{repo}/pulls/{pull_number}: [head, base]
   carry:
+    # GitHub refuses a write that does not name the version it changes.
+    /orgs/{org}/secret-scanning/pattern-configurations: {update: [pattern_config_version]}
     /repos/{owner}/{repo}/contents/{path}: {update: [sha], delete: [sha, message, branch]}
   # A file's path keeps its slashes (docs/README.md in .../contents/docs/README.md),
   # as go-github sends it (v88: GetContents escapes each part between them,
@@ -294,6 +353,9 @@ overrides:
   # The branch a file is read on and written to: always named, since the
   # read asks for it (ref).
   extraFields:
+    # The spec allows a string ("true") too, and reads it back as a boolean.
+    /gists/{gist_id}:
+      public: {type: boolean}
     # The one field of each, and GitHub does not say what leaving it out does.
     /orgs/{org}/code-security/configurations/{configuration_id}/defaults: &codeSecurityDefault
       default_for_new_repos: {type: string, enum: [all, none, private_and_internal, public], required: true}
@@ -359,6 +421,47 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  OrganizationPublicMember:
+    spec.username: The account the token belongs to. GitHub lets nobody else make a membership public.
+  UserCodespace:
+    spec.repository_id: The repository's numeric ID. Fixed when the codespace is made.
+    spec.machine: The machine type. A change applies the next time the codespace starts.
+    spec.retention_period_minutes: How long GitHub keeps the codespace once it is idle, 30 days (43200) at most. The manager makes a new one when it is gone, and that one runs, and costs money, until it is idle again. Set days, not 0.
+  Gist:
+    spec.files: 'The files, each under its name: {hello.sh: {content: ...}}. A file taken out of the spec stays in the gist.'
+    spec.public: Whether anyone can find the gist. Without it, the gist is secret, which is not private; anyone with its URL can read it. Fixed when it is made.
+  RepositorySubscription:
+    spec.subscribed: Whether the token's owner watches the repository.
+    spec.ignored: Whether GitHub sends its owner no notifications from it at all.
+  UserProfile:
+    spec.email: The address shown on the profile; it must be one of the account's verified addresses. GitHub does not answer it while the account keeps its addresses private, so it is written when the spec changes and not compared.
+  AgentsRepositoryAutomation:
+    spec.type: 'Whose name it runs under, fixed when it is made: personal (the default) acts as the user whose token made it, shared as the Copilot app.'
+    spec.enabled: Whether its triggers start it. On unless set to false.
+    spec.require_actor_write_permission: Whether an event starts it only when the person behind the event can write to the repository. Schedules are not affected.
+  OrganizationCampaign:
+    spec.code_scanning_alerts: The alerts the campaign is about, by repository. Fixed when it is made.
+    spec.managers: The login of the campaign's manager; GitHub takes one.
+    spec.generate_issues: Whether GitHub opens issues for the campaign. Only when it is made.
+  OrganizationCopilotSpaceResource:
+    spec.metadata: 'What the resource is, by its type: repository_id; repository_id and file_path; name and text; or repository_id and number.'
+  UserCopilotSpaceResource:
+    spec.metadata: 'What the resource is, by its type: repository_id; repository_id and file_path; name and text; or repository_id and number.'
+  AgentsPullRequestMerge:
+    spec.allowed_actions: What Copilot may do to get the pull request merged.
+  OrganizationInteractionLimit:
+    spec.expiry: How long GitHub keeps the limit; one day unless set. The manager sets the limit again when it has run out.
+  RepositoryInteractionLimit:
+    spec.expiry: How long GitHub keeps the limit; one day unless set. The manager sets the limit again when it has run out.
+  RepositoryPullRequestCreationCapBypass:
+    spec.login: The user's login, in the case GitHub shows it. In another case it works, but is sent again at every sync.
+  UserInteractionLimit:
+    spec.expiry: How long GitHub keeps the limit; one day unless set. The manager sets the limit again when it has run out.
+  OrganizationSecretScanningPatternConfiguration:
+    spec.pattern_config_version: Leave it out. The manager sends the version GitHub has now.
+    spec.custom_pattern_settings: Push protection for custom patterns. custom_pattern_version is the version GitHub has of that pattern's settings; the manager does not fill it in.
+  ActionsRunnerGroupRunners:
+    spec.runners: 'The IDs of the self-hosted runners in the group. The whole list: a runner left out goes back to the default group.'
   AgentsOrganizationSecret:
     spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
     spec.visibility: Which of the organization's repositories can use it; with selected, only those in selected_repository_ids.
