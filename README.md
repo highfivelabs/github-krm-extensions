@@ -133,6 +133,7 @@ and pass `--groups` to the manager.
 | `repository.github.hfl.dev/v1alpha1` `RepositoryDependabotSecurityUpdate` | `github_repository_dependabot_security_updates` | settings | `GET /repos/{owner}/{repo}/automated-security-fixes` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryDeployKey` | `github_repository_deploy_key` | crud | `GET /repos/{owner}/{repo}/keys/{key_id}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryDeploymentBranchPolicy` | `github_repository_deployment_branch_policy`, `github_repository_environment_deployment_policy` | crud | `GET /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}` |
+| `repository.github.hfl.dev/v1alpha1` `RepositoryDiscussionSetting` | `github_repository` | settings | GraphQL `RepositoryDiscussions` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryEnvironment` | `github_repository_environment` | upsert | `GET /repos/{owner}/{repo}/environments/{environment_name}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryFile` | `github_repository_file` | upsert | `GET /repos/{owner}/{repo}/contents/{path}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryMilestone` | `github_repository_milestone` | crud | `GET /repos/{owner}/{repo}/milestones/{milestone_number}` |
@@ -167,7 +168,7 @@ to require the configured rules for administrators as well.
 published by a GitHub Actions workflow, set `spec.build_type: workflow` and
 omit `source`. A new site needs a source or build type. The controller
 applies a configured `cname` and `https_enforced` through the update API
-once the site exists. GitHub requires DNS to point to the site before it
+on a subsequent sync once the site exists. GitHub requires DNS to point to the site before it
 can issue a certificate for a custom domain. Deleting the object disables
 Pages.
 

@@ -29,7 +29,7 @@ var Hooks = func() map[string][]reconciler.Hook {
 	}
 	for _, k := range f.Kinds {
 		if k.IsWriteOnly("encrypted_value") {
-			out[k.Kind] = []reconciler.Hook{EncryptSecret}
+			out[k.Kind] = append(out[k.Kind], EncryptSecret)
 		}
 	}
 	return out
@@ -37,7 +37,7 @@ var Hooks = func() map[string][]reconciler.Hook {
 
 // Existing manifests enable security updates by declaring the object alone.
 func defaultDependabotSecurityUpdates(_ context.Context, _ *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
-	if _, exists := body["enabled"]; !exists {
+	if v, exists := body["enabled"]; !exists || v == nil {
 		body["enabled"] = true
 	}
 	return nil
