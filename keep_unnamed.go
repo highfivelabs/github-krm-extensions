@@ -66,7 +66,8 @@ func keepUnnamedFields(rule keepRule) func(context.Context, *rest.Client, *descr
 		var missing []string
 		for _, f := range rule.fields {
 			_, named := body[f]
-			if !named && !(off && (len(rule.drop) == 0 || slices.Contains(rule.drop, f))) {
+			dropped := off && (len(rule.drop) == 0 || slices.Contains(rule.drop, f))
+			if !named && !dropped {
 				missing = append(missing, f)
 			}
 		}
