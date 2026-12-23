@@ -283,10 +283,16 @@ overrides:
   # request's head (nor its draft state or source issue) nor an issue's
   # parent.
   createOnly:
+    # Whether an automation is personal or shared; its update has no type.
+    /agents/repos/{owner}/{repo}/automations/{automation_id}: [type]
     # What a budget covers cannot be changed, only its amount and alerts.
     /organizations/{org}/settings/billing/budgets/{budget_id}: [budget_scope, budget_entity_name, budget_type, budget_product_sku, user]
     /repos/{owner}/{repo}/pulls/{pull_number}: [head, head_repo, issue, draft]
     /repos/{owner}/{repo}/issues/{issue_number}: [parent_issue_id]
+  # While the repository's owner has a limit, GitHub answers 409 and the
+  # repository's own is not in force: the object is let go.
+  deleteOK:
+    /repos/{owner}/{repo}/interaction-limits: [409]
   readable:
     /repos/{owner}/{repo}/environments/{environment_name}: [can_admins_bypass]
   writeOnly:
@@ -399,6 +405,8 @@ describe:
     spec.expiry: How long GitHub keeps the limit; one day unless set. The manager sets the limit again when it has run out.
   RepositoryInteractionLimit:
     spec.expiry: How long GitHub keeps the limit; one day unless set. The manager sets the limit again when it has run out.
+  RepositoryPullRequestCreationCapBypass:
+    spec.login: The user's login, in the case GitHub shows it. In another case it works, but is sent again at every sync.
   UserInteractionLimit:
     spec.expiry: How long GitHub keeps the limit; one day unless set. The manager sets the limit again when it has run out.
   OrganizationSecretScanningPatternConfiguration:

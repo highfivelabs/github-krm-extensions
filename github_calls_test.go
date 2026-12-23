@@ -22,9 +22,11 @@ import (
 )
 
 // gitHub answers every GET with now (nothing: 204) and keeps the writes. A PUT
-// is answered with set, where there is one, which is then what GitHub has.
+// or POST is answered with set, where there is one, which is then what GitHub
+// has.
 type gitHub struct {
 	now, set any
+	refuse   int // the status every write is refused with, if any
 	writes   []string
 }
 
@@ -32,7 +34,11 @@ func (g *gitHub) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		body, _ := io.ReadAll(r.Body)
 		g.writes = append(g.writes, r.Method+" "+r.URL.Path+" "+string(body))
-		if r.Method != http.MethodPut || g.set == nil {
+		if g.refuse != 0 {
+			http.Error(w, `{"message": "refused"}`, g.refuse)
+			return
+		}
+		if r.Method != http.MethodPut && r.Method != http.MethodPost || g.set == nil {
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
@@ -160,4 +166,29 @@ func TestPatternConfigurationNamesTheCurrentVersion(t *testing.T) {
 	g.now = map[string]any{"pattern_config_version": "v8", "provider_pattern_overrides": []any{}}
 	reconcile()
 	wrote(t, "written already", g)
+}
+
+// GitHub refuses to lift a repository's limit while its owner has one; the
+// object, and its namespace, must not wait for that.
+func TestRepositoryLimitUnderItsOwnersLimit(t *testing.T) {
+	g := &gitHub{now: map[string]any{"limit": "collaborators_only", "origin": "organization", "expires_at": "2027-06-01T00:00:00Z"}}
+	reconcile, remove := g.manage(t, "RepositoryInteractionLimit", map[string]any{"owner": "acme", "repo": "app", "limit": "collaborators_only"})
+	reconcile()
+	g.took()
+	g.refuse = http.StatusConflict
+	remove()
+	wrote(t, "object deleted", g, "DELETE /repos/acme/app/interaction-limits ")
+}
+
+// Whether an automation is personal or shared is fixed when it is made: the
+// update leaves type out.
+func TestAutomationTypeIsOnlyForTheCreate(t *testing.T) {
+	made := map[string]any{"id": "a1", "name": "triage", "prompt": "Triage it.", "type": "shared"}
+	g := &gitHub{set: made}
+	reconcile, _ := g.manage(t, "AgentsRepositoryAutomation", map[string]any{"owner": "acme", "repo": "app", "name": "triage", "prompt": "Triage it.", "type": "shared"})
+	reconcile()
+	wrote(t, "first sync", g, `POST /agents/repos/acme/app/automations {"name":"triage","prompt":"Triage it.","type":"shared"}`)
+	g.now = map[string]any{"id": "a1", "name": "triage", "prompt": "edited on GitHub", "type": "shared"}
+	reconcile()
+	wrote(t, "prompt edited", g, `PATCH /agents/repos/acme/app/automations/a1 {"name":"triage","prompt":"Triage it."}`)
 }

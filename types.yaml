@@ -3675,6 +3675,8 @@ kinds:
   id:
     param: automation_id
     from: id
+  createOnly:
+  - type
   terraform: []
   sample:
     owner: example-owner
@@ -4671,6 +4673,8 @@ kinds:
   delete:
     method: DELETE
     path: /repos/{owner}/{repo}/interaction-limits
+    ok:
+    - 409
   caseInsensitive: *id001
   params:
   - name: owner

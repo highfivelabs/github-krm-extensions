@@ -292,13 +292,22 @@ outside Kubernetes is not seen. The same is true of `ActionsRunnerGroupRunners`
 secrets are used only while the secret, variable or setting they belong to is
 limited to selected repositories.
 
+Give such a list one owner. `AgentsOrganizationSecret`,
+`AgentsOrganizationVariable`, `CodespacesUserSecret` and
+`OrganizationImmutableReleases` have a `selected_repository_ids` of their own
+and send it with each write, which replaces what a list object set and is not
+seen by it. Use the list kinds for a secret, variable or setting managed
+elsewhere.
+
 An interaction limit always runs out, after six months at most.
 `OrganizationInteractionLimit`, `RepositoryInteractionLimit` and
 `UserInteractionLimit` set it again at the first sync after that, so the limit
 holds until the object is deleted, but for the minutes between. A change to
 `expiry` alone made outside Kubernetes is not seen. A limit on the
 organization takes the place of its repositories' own, and GitHub refuses a
-different one on a repository meanwhile.
+different one on a repository meanwhile. Deleting a `RepositoryInteractionLimit`
+then lets the object go and leaves the repository's limit to GitHub, which may
+apply it again, until it runs out, if the organization's is lifted.
 
 `RepositoryPullRequestCreationCapBypass` is one user on the list of those a
 repository's creation cap does not hold back; the others on it are left alone.

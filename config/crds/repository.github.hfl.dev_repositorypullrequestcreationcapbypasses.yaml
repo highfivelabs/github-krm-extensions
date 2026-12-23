@@ -53,6 +53,7 @@ spec:
                 type: string
               login:
                 type: string
+                description: The user's login, in the case GitHub shows it. In another case it works, but is sent again at every sync.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
