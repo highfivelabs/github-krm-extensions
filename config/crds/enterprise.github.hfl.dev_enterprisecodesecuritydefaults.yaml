@@ -102,6 +102,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.configurationID) || (has(self.fieldRefs) && 'configurationID' in self.fieldRefs)
               message: spec.configurationID is required (or set it from spec.fieldRefs.configurationID)
+            - rule: has(self.default_for_new_repos) || (has(self.fieldRefs) && 'default_for_new_repos' in self.fieldRefs) || (has(self.secretRefs) && 'default_for_new_repos' in self.secretRefs)
+              message: spec.default_for_new_repos is required (or set it from spec.fieldRefs.default_for_new_repos or spec.secretRefs.default_for_new_repos)
             - rule: has(self.enterprise) || (has(self.fieldRefs) && 'enterprise' in self.fieldRefs)
               message: spec.enterprise is required (or set it from spec.fieldRefs.enterprise)
           status:

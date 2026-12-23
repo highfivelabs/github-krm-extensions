@@ -17,8 +17,9 @@ import (
 	"github.com/highfivelabs/krm-rest-runtime/rest"
 )
 
-// Hooks fills the Dependabot default and encrypts Secrets for kinds that
-// accept write-only encrypted_value.
+// Hooks fills the Dependabot default, encrypts Secrets for kinds that accept
+// write-only encrypted_value, and keeps settings a spec leaves out as they
+// are (keep_unnamed.go).
 var Hooks = func() map[string][]reconciler.Hook {
 	f, err := descriptor.Parse(Types)
 	if err != nil {
@@ -26,6 +27,12 @@ var Hooks = func() map[string][]reconciler.Hook {
 	}
 	out := map[string][]reconciler.Hook{
 		"RepositoryDependabotSecurityUpdate": {defaultDependabotSecurityUpdates},
+	}
+	for kind, rule := range keepUnnamed {
+		out[kind] = append(out[kind], keepUnnamedFields(rule))
+	}
+	for kind := range needsRepositories {
+		out[kind] = append(out[kind], requireRepositories)
 	}
 	for _, k := range f.Kinds {
 		if k.IsWriteOnly("encrypted_value") {

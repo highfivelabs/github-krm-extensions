@@ -294,6 +294,10 @@ overrides:
   # The branch a file is read on and written to: always named, since the
   # read asks for it (ref).
   extraFields:
+    # The one field of each, and GitHub does not say what leaving it out does.
+    /orgs/{org}/code-security/configurations/{configuration_id}/defaults: &codeSecurityDefault
+      default_for_new_repos: {type: string, enum: [all, none, private_and_internal, public], required: true}
+    /enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults: *codeSecurityDefault
     /repos/{owner}/{repo}/contents/{path}:
       branch: {type: string, required: true}
     # The live GET returns can_admins_bypass. GitHub accepts it on PUT as

@@ -63,6 +63,25 @@ organization's, or environment's) public key. Give the plain value as
 `spec.secretRefs.value`; the manager fetches the public key, encrypts
 the value (libsodium sealed box) and sends `encrypted_value` and `key_id`.
 
+## Settings a manifest leaves out
+
+A settings kind takes over what an organization or repository already has.
+GitHub writes many of these settings with one PUT, and does not say what
+happens to a field the PUT leaves out. So for those kinds the manager first
+reads the setting and sends GitHub's current value for each field the
+manifest does not name (`keep_unnamed.go`): naming one allowed-actions
+pattern does not turn off verified creators, and a new Copilot runner label
+does not drop the runner group. Kinds written with PATCH send only what the
+manifest names.
+
+Two kinds write a list of repositories that GitHub does not read back:
+`AgentsOrganizationSecret` and `OrganizationImmutableReleases`. With
+`selected`, their manifest must give `selected_repository_ids`.
+
+Four older kinds do not do this yet, so name every field when you adopt an
+existing one: `ActionsRepositoryPermissions`, `BranchProtectionV3`,
+`RepositoryEnvironment` and `OrganizationCustomProperties`.
+
 ## Install
 
 ```sh
