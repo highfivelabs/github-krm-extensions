@@ -5,7 +5,7 @@ metadata:
   name: repositorypagessites.repository.github.hfl.dev
   annotations:
     hfl.dev/terraform: github_repository_pages
-    hfl.dev/api-path: /repos/{owner}/{repo}/pages
+    hfl.dev/api-path: POST /repos/{owner}/{repo}/pages; GET /repos/{owner}/{repo}/pages; PUT /repos/{owner}/{repo}/pages; DELETE /repos/{owner}/{repo}/pages
     hfl.dev/readiness: fake
 spec:
   group: repository.github.hfl.dev
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "RepositoryPagesSite: upsert resource at /repos/{owner}/{repo}/pages. Terraform equivalent: github_repository_pages. Fields keep the API's own names."
+        description: "RepositoryPagesSite: upsert resource at POST /repos/{owner}/{repo}/pages; GET /repos/{owner}/{repo}/pages; PUT /repos/{owner}/{repo}/pages; DELETE /repos/{owner}/{repo}/pages. Terraform equivalent: github_repository_pages. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -50,10 +50,30 @@ spec:
             properties:
               owner:
                 type: string
-                description: Fills {owner} in /repos/{owner}/{repo}/pages.
               repo:
                 type: string
-                description: Fills {repo} in /repos/{owner}/{repo}/pages.
+              build_type:
+                type: string
+                enum:
+                - legacy
+                - workflow
+              cname:
+                type: string
+              https_enforced:
+                type: boolean
+              source:
+                type: object
+                properties:
+                  branch:
+                    type: string
+                  path:
+                    type: string
+                    enum:
+                    - /
+                    - /docs
+                required:
+                - branch
+                - path
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

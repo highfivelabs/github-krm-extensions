@@ -1,0 +1,39 @@
+{
+  "summary": "The existing Pages kind can set a branch source or select GitHub Actions publishing so a repository can keep its Pages configuration when it moves to KRM.",
+  "primer": {
+    "question": "How does a repository owner specify how GitHub builds its Pages site?",
+    "use_cases": [
+      {
+        "name": "Keep the Pages publishing method during repository adoption",
+        "teams": ["Repository maintainers"],
+        "resources": ["RepositoryPagesSite"],
+        "decided": [
+          "The kind accepts an existing branch and site directory for branch-based publishing.",
+          "GitHub Actions publishing uses the workflow build type and takes its content from the repository's workflow."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Expose branch source and workflow build type on the existing kind",
+      "rationale": "GitHub enables Pages using a source or a build type. These fields also work for updating the site after adoption. The kind retains its repository identity. Custom domains and HTTPS enforcement use the update API after the site exists.",
+      "example": "A maintainer configures the existing main branch and /docs as the Pages source. When the source changes, the controller updates the repository's site.",
+      "eli5": "A Pages site needs to know where its files come from. A maintainer can point it at a folder on a branch or choose the workflow that supplies its files.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: repository.github.hfl.dev/v1alpha1\nkind: RepositoryPagesSite\nmetadata:\n  name: project-site\nspec:\n  owner: example-owner\n  repo: example-repo\n  build_type: legacy\n  source:\n    branch: main\n    path: /docs"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The declared branch must exist. Use a branch and directory whose contents are intended to be published.",
+    "The workflow build type relies on the repository's Pages workflow and deployment permissions. GitHub can enforce HTTPS for a custom domain after its certificate is available.",
+    "Deleting the object disables Pages unless the runtime deletion policy is set to abandon."
+  ],
+  "questions": []
+}
