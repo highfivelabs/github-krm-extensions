@@ -2062,35 +2062,6 @@ kinds:
     property_name: example-property-name
     value: example-value
   readiness: fake
-- kind: RepositoryDependabotSecurityUpdate
-  group: repository.github.hfl.dev
-  version: v1alpha1
-  plural: repositorydependabotsecurityupdates
-  shape: upsert
-  read:
-    method: GET
-    path: /repos/{owner}/{repo}/automated-security-fixes
-  update:
-    method: PUT
-    path: /repos/{owner}/{repo}/automated-security-fixes
-  delete:
-    method: DELETE
-    path: /repos/{owner}/{repo}/automated-security-fixes
-  caseInsensitive: *id001
-  params:
-  - name: owner
-    field: owner
-  - name: repo
-    field: repo
-  terraform:
-  - github_repository_dependabot_security_updates
-  sample:
-    owner: example-owner
-    repo: example-repo
-  serverFields:
-    enabled: true
-    paused: false
-  readiness: fake
 - kind: RepositoryDeployKey
   group: repository.github.hfl.dev
   version: v1alpha1
@@ -3428,6 +3399,38 @@ kinds:
     full_name: example-owner/example-repo
     html_url: https://github.com/example-owner/example-repo
   readiness: live
+- kind: RepositoryDependabotSecurityUpdate
+  group: repository.github.hfl.dev
+  version: v1alpha1
+  plural: repositorydependabotsecurityupdates
+  shape: settings
+  read:
+    method: GET
+    path: /repos/{owner}/{repo}/automated-security-fixes
+  params:
+  - name: owner
+    field: owner
+  - name: repo
+    field: repo
+  state:
+    field: enabled
+    calls:
+      "true":
+        method: PUT
+        path: /repos/{owner}/{repo}/automated-security-fixes
+      "false":
+        method: DELETE
+        path: /repos/{owner}/{repo}/automated-security-fixes
+    delete: "false"
+  terraform:
+  - github_repository_dependabot_security_updates
+  sample:
+    owner: example-owner
+    repo: example-repo
+  serverFields:
+    enabled: false
+    paused: false
+  readiness: fake
 - kind: RepositoryPagesSite
   group: repository.github.hfl.dev
   version: v1alpha1

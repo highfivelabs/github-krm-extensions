@@ -17,15 +17,16 @@ import (
 	"github.com/highfivelabs/krm-rest-runtime/rest"
 )
 
-// Hooks: every secret kind (those whose body has a write-only
-// encrypted_value) encrypts spec.secretRefs.value with the public key of
-// the secret's scope before it is sent.
+// Hooks fills the Dependabot default and encrypts Secrets for kinds that
+// accept write-only encrypted_value.
 var Hooks = func() map[string][]reconciler.Hook {
 	f, err := descriptor.Parse(Types)
 	if err != nil {
 		panic(err)
 	}
-	out := map[string][]reconciler.Hook{}
+	out := map[string][]reconciler.Hook{
+		"RepositoryDependabotSecurityUpdate": {defaultDependabotSecurityUpdates},
+	}
 	for _, k := range f.Kinds {
 		if k.IsWriteOnly("encrypted_value") {
 			out[k.Kind] = []reconciler.Hook{EncryptSecret}
@@ -33,6 +34,14 @@ var Hooks = func() map[string][]reconciler.Hook {
 	}
 	return out
 }()
+
+// Existing manifests enable security updates by declaring the object alone.
+func defaultDependabotSecurityUpdates(_ context.Context, _ *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
+	if _, exists := body["enabled"]; !exists {
+		body["enabled"] = true
+	}
+	return nil
+}
 
 // EncryptSecret replaces body["value"] with encrypted_value and key_id. The
 // scope's public key is at the secret's path with "public-key" in place of
