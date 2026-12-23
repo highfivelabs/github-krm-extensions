@@ -1,0 +1,27 @@
+# One user who may open pull requests past a repository's creation cap. GitHub
+# adds users with a PUT and removes them with a DELETE, each naming them in its
+# body, and answers the list as users, so no OpenAPI path is one user.
+# Paths and bodies: the pinned REST description (github/rest-api-description
+# 2a33d9c), interactions/{get,set,remove}-pull-request-bypass-list-for-repo.
+apiOnly: true
+kind: RepositoryPullRequestCreationCapBypass
+group: repository
+shape: assoc
+params:
+  owner:
+  repo:
+fields:
+  login: {type: string}
+required: [login]
+sample: {owner: example-owner, repo: example-repo, login: octocat}
+read:
+  method: GET
+  path: /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list
+create:
+  method: PUT
+  path: /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list
+  request: {users: ["{login}"]}
+delete:
+  method: DELETE
+  path: /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list
+  request: {users: ["{login}"]}

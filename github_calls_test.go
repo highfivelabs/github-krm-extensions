@@ -1,0 +1,163 @@
+// Copyright 2026 High Five Labs
+// SPDX-License-Identifier: Apache-2.0
+
+package extensions
+
+import (
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"reflect"
+	"testing"
+
+	"github.com/highfivelabs/krm-rest-runtime/descriptor"
+	"github.com/highfivelabs/krm-rest-runtime/reconciler"
+	corev1 "k8s.io/api/core/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	ctrl "sigs.k8s.io/controller-runtime"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+)
+
+// gitHub answers every GET with now (nothing: 204) and keeps the writes. A PUT
+// is answered with set, where there is one, which is then what GitHub has.
+type gitHub struct {
+	now, set any
+	writes   []string
+}
+
+func (g *gitHub) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		body, _ := io.ReadAll(r.Body)
+		g.writes = append(g.writes, r.Method+" "+r.URL.Path+" "+string(body))
+		if r.Method != http.MethodPut || g.set == nil {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		g.now = g.set
+	}
+	if g.now == nil {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(g.now)
+}
+
+// took returns the writes since the last call.
+func (g *gitHub) took() []string {
+	out := g.writes
+	g.writes = nil
+	return out
+}
+
+// manage makes an object of kind with spec, and returns what reconciles it
+// and what deletes it.
+func (g *gitHub) manage(t *testing.T, kind string, spec map[string]any) (reconcile, remove func()) {
+	t.Helper()
+	srv := httptest.NewServer(g)
+	t.Cleanup(srv.Close)
+	k := kindNamed(t, kind)
+	f, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	obj := &unstructured.Unstructured{Object: map[string]any{"spec": spec}}
+	obj.SetGroupVersionKind(k.GVK())
+	obj.SetName("sample")
+	obj.SetNamespace("default")
+	conn := &unstructured.Unstructured{Object: map[string]any{
+		"spec": map[string]any{"baseURL": srv.URL, "secretRef": map[string]any{"name": "github"}},
+	}}
+	conn.SetGroupVersionKind(f.ConnectionGVK())
+	conn.SetName("default")
+	conn.SetNamespace("default")
+	secret := &corev1.Secret{
+		ObjectMeta: metav1.ObjectMeta{Name: "github", Namespace: "default"},
+		Data:       map[string][]byte{"token": []byte("test")},
+	}
+	kube := fake.NewClientBuilder().WithObjects(obj, conn, secret).WithStatusSubresource(obj).Build()
+	r := &reconciler.Reconciler{Client: kube, Kind: k, Vendor: Vendor, Connection: f.ConnectionGVK(), Hooks: Hooks[kind]}
+	reconcile = func() {
+		t.Helper()
+		if _, err := r.Reconcile(t.Context(), ctrl.Request{NamespacedName: client.ObjectKeyFromObject(obj)}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return reconcile, func() {
+		t.Helper()
+		if err := kube.Delete(t.Context(), obj); err != nil {
+			t.Fatal(err)
+		}
+		reconcile()
+	}
+}
+
+func wrote(t *testing.T, when string, g *gitHub, want ...string) {
+	t.Helper()
+	if got := g.took(); !reflect.DeepEqual(got, want) {
+		t.Fatalf("%s: GitHub got %q, want %q", when, got, want)
+	}
+}
+
+// GitHub lets a limit run out, and then answers {} (or 204 for a user's
+// repositories). The limit is set again, and left alone while it holds.
+func TestInteractionLimitIsRenewed(t *testing.T) {
+	for kind, c := range map[string]struct {
+		path string
+		spec map[string]any
+		none any
+	}{
+		"OrganizationInteractionLimit": {"/orgs/acme/interaction-limits", map[string]any{"org": "acme"}, map[string]any{}},
+		"RepositoryInteractionLimit":   {"/repos/acme/app/interaction-limits", map[string]any{"owner": "acme", "repo": "app"}, map[string]any{}},
+		"UserInteractionLimit":         {"/user/interaction-limits", map[string]any{}, nil},
+	} {
+		t.Run(kind, func(t *testing.T) {
+			g := &gitHub{now: c.none, set: map[string]any{"limit": "collaborators_only", "origin": "repository", "expires_at": "2027-06-01T00:00:00Z"}}
+			c.spec["limit"], c.spec["expiry"] = "collaborators_only", "six_months"
+			reconcile, remove := g.manage(t, kind, c.spec)
+			put := "PUT " + c.path + ` {"expiry":"six_months","limit":"collaborators_only"}`
+			reconcile()
+			wrote(t, "no limit", g, put)
+			reconcile()
+			wrote(t, "limit in place", g)
+			g.now = c.none
+			reconcile()
+			wrote(t, "limit ran out", g, put)
+			remove()
+			wrote(t, "object deleted", g, "DELETE "+c.path+" ")
+		})
+	}
+}
+
+// A user is added to and removed from the bypass list by name; the others on
+// it are not touched.
+func TestCreationCapBypassIsOneUser(t *testing.T) {
+	const path = "/repos/acme/app/interaction-limits/pulls/bypass-list"
+	g := &gitHub{now: []any{map[string]any{"login": "hubot", "id": 2}}}
+	reconcile, remove := g.manage(t, "RepositoryPullRequestCreationCapBypass", map[string]any{"owner": "acme", "repo": "app", "login": "octocat"})
+	reconcile()
+	wrote(t, "not listed", g, "PUT "+path+` {"users":["octocat"]}`)
+	g.now = []any{map[string]any{"login": "hubot", "id": 2}, map[string]any{"login": "octocat", "id": 1}}
+	reconcile()
+	wrote(t, "listed", g)
+	remove()
+	wrote(t, "object deleted", g, "DELETE "+path+` {"users":["octocat"]}`)
+}
+
+// The write names the version GitHub has now, so that it is not refused as
+// one that would overwrite a newer change.
+func TestPatternConfigurationNamesTheCurrentVersion(t *testing.T) {
+	g := &gitHub{now: map[string]any{"pattern_config_version": "v7", "provider_pattern_overrides": []any{}}}
+	reconcile, _ := g.manage(t, "OrganizationSecretScanningPatternConfiguration", map[string]any{
+		"org":                       "acme",
+		"provider_pattern_settings": []any{map[string]any{"token_type": "T", "push_protection_setting": "enabled"}},
+	})
+	reconcile()
+	wrote(t, "first write", g, `PATCH /orgs/acme/secret-scanning/pattern-configurations {"pattern_config_version":"v7","provider_pattern_settings":[{"push_protection_setting":"enabled","token_type":"T"}]}`)
+	g.now = map[string]any{"pattern_config_version": "v8", "provider_pattern_overrides": []any{}}
+	reconcile()
+	wrote(t, "written already", g)
+}

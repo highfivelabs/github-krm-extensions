@@ -168,6 +168,18 @@ overrides:
     "/user/ssh_signing_keys/{ssh_signing_key_id}": UserSshSigningKey
     "/orgs/{org}/code-security/configurations/{configuration_id}/defaults": OrganizationCodeSecurityDefault
     "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults": EnterpriseCodeSecurityDefault
+    "/orgs/{org}/agents/secrets/{secret_name}/repositories": AgentsOrganizationSecretRepositories
+    "/orgs/{org}/agents/variables/{name}/repositories": AgentsOrganizationVariableRepositories
+    "/orgs/{org}/actions/runner-groups/{runner_group_id}/runners": ActionsRunnerGroupRunners
+    "/orgs/{org}/settings/immutable-releases/repositories": OrganizationImmutableReleasesRepositories
+    "/orgs/{org}/secret-scanning/pattern-configurations": OrganizationSecretScanningPatternConfiguration
+    "/orgs/{org}/teams/{team_slug}/copilot/customizations": TeamCopilotCustomizations
+    "/orgs/{org}/interaction-limits": OrganizationInteractionLimit
+    "/repos/{owner}/{repo}/interaction-limits": RepositoryInteractionLimit
+    "/user/interaction-limits": UserInteractionLimit
+    "/user/codespaces/secrets/{secret_name}/repositories": CodespacesUserSecretRepositories
+    "/agents/repos/{owner}/{repo}/automations/{automation_id}": AgentsRepositoryAutomation
+    "/agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge": AgentsPullRequestMerge
   # A sample value for fields the API lists as optional.
   apiSamples:
     /orgs/{org}/code-security/configurations/{configuration_id}/defaults: {default_for_new_repos: all}
@@ -192,6 +204,14 @@ overrides:
     /repos/{owner}/{repo}/actions/cache/storage-limit: {max_cache_size_gb: 10}
     /enterprises/{enterprise}/actions/cache/retention-limit: {max_cache_retention_days: 7}
     /enterprises/{enterprise}/actions/cache/storage-limit: {max_cache_size_gb: 10}
+    /orgs/{org}/actions/runner-groups/{runner_group_id}/runners: {runners: [9, 2]}
+    /orgs/{org}/secret-scanning/pattern-configurations: {provider_pattern_settings: [{token_type: GITHUB_PERSONAL_ACCESS_TOKEN, push_protection_setting: enabled}]}
+    /orgs/{org}/teams/{team_slug}/copilot/customizations: {pluginAssignments: {code-review@acme-marketplace: {state: defaultEnabled}}}
+    /orgs/{org}/interaction-limits: {limit: collaborators_only, expiry: six_months}
+    /repos/{owner}/{repo}/interaction-limits: {limit: collaborators_only, expiry: six_months}
+    /user/interaction-limits: {limit: collaborators_only, expiry: six_months}
+    /agents/repos/{owner}/{repo}/automations/{automation_id}: {triggers: {issue_opened: {query: "is:open"}}}
+    /agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge: {allowed_actions: [fix_ci]}
   # The new item's ID, where the create does not answer it as "id".
   idFrom:
     /organizations/{org}/settings/billing/budgets/{budget_id}: budget/id
@@ -201,6 +221,10 @@ overrides:
   absent:
     /repos/{owner}/{repo}/immutable-releases: {enabled: false}
     /repos/{owner}/{repo}/private-vulnerability-reporting: {enabled: false}
+    # No limit, or one that has run out, reads as an empty object.
+    /orgs/{org}/interaction-limits: {limit: null}
+    /repos/{owner}/{repo}/interaction-limits: {limit: null}
+    /user/interaction-limits: {limit: null}
   # Written by PUT and removed by DELETE, never read singly: read by finding
   # the element in the list Terraform reads (go-github's
   # ListTeamsAssignedToOrgRole, ListUsersAssignedToOrgRole, ListUserRepos).
@@ -266,6 +290,10 @@ overrides:
   readable:
     /repos/{owner}/{repo}/environments/{environment_name}: [can_admins_bypass]
   writeOnly:
+    # Written as IDs and read back as whole runners.
+    /orgs/{org}/actions/runner-groups/{runner_group_id}/runners: [runners]
+    # Sent as GitHub has it now, whatever the spec says (carry, below).
+    /orgs/{org}/secret-scanning/pattern-configurations: [pattern_config_version]
     # The review effort is written as a name and read back as an object of
     # the one configured and the one in effect.
     /orgs/{org}/copilot/code-review/settings: [default_review_effort]
@@ -285,6 +313,8 @@ overrides:
     # the spec changes, not compared.
     /repos/{owner}/{repo}/pulls/{pull_number}: [head, base]
   carry:
+    # GitHub refuses a write that does not name the version it changes.
+    /orgs/{org}/secret-scanning/pattern-configurations: {update: [pattern_config_version]}
     /repos/{owner}/{repo}/contents/{path}: {update: [sha], delete: [sha, message, branch]}
   # A file's path keeps its slashes (docs/README.md in .../contents/docs/README.md),
   # as go-github sends it (v88: GetContents escapes each part between them,
@@ -359,6 +389,22 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  AgentsRepositoryAutomation:
+    spec.type: 'Whose name it runs under, fixed when it is made: personal (the default) acts as the user whose token made it, shared as the Copilot app.'
+    spec.enabled: Whether its triggers start it. On unless set to false.
+    spec.require_actor_write_permission: Whether an event starts it only when the person behind the event can write to the repository. Schedules are not affected.
+  AgentsPullRequestMerge:
+    spec.allowed_actions: What Copilot may do to get the pull request merged.
+  OrganizationInteractionLimit:
+    spec.expiry: How long GitHub keeps the limit; one day unless set. The manager sets the limit again when it has run out.
+  RepositoryInteractionLimit:
+    spec.expiry: How long GitHub keeps the limit; one day unless set. The manager sets the limit again when it has run out.
+  UserInteractionLimit:
+    spec.expiry: How long GitHub keeps the limit; one day unless set. The manager sets the limit again when it has run out.
+  OrganizationSecretScanningPatternConfiguration:
+    spec.pattern_config_version: Leave it out. The manager sends the version GitHub has now.
+  ActionsRunnerGroupRunners:
+    spec.runners: 'The IDs of the self-hosted runners in the group. The whole list: a runner left out goes back to the default group.'
   AgentsOrganizationSecret:
     spec.encrypted_value: The secret, already encrypted with a LibSodium sealed box using the public key GitHub gives for this scope. Plain text is not accepted.
     spec.visibility: Which of the organization's repositories can use it; with selected, only those in selected_repository_ids.

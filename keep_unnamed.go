@@ -47,6 +47,7 @@ var keepUnnamed = map[string]keepRule{
 	"ActionsRepositoryOidcSubjectClaimCustomizationTemplate":   {fields: []string{"include_claim_keys", "use_immutable_subject"}, off: "use_default", vals: []any{true}, drop: []string{"include_claim_keys"}},
 	// A standard runner takes no labels and no group.
 	"OrganizationCopilotCodeReviewRunner": {fields: []string{"runner_labels", "runner_group_name", "allow_repository_customization"}, off: "runner_type", vals: []any{"standard"}, drop: []string{"runner_labels", "runner_group_name"}},
+	"TeamCopilotCustomizations":           {fields: []string{"pluginAssignments", "extraKnownMarketplaces"}},
 	"RepositoryDependabotRunnerSettings":  {fields: []string{"runner_labels", "runner_group"}, off: "runner_type", vals: []any{"standard"}, drop: []string{"runner_labels", "runner_group"}},
 }
 

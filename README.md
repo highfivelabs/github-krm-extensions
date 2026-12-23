@@ -14,8 +14,8 @@ our own kinds (HFL-777).
 
 By the numbers: `integrations/github` is the #20 Terraform provider by
 downloads (421,560,601), and version 6.13.0 has 88 resources. This
-repository has **134 kinds**: 84 stand in for **83** of the 88 (some
-resources take several kinds, some kinds several resources), and 50 cover
+repository has **147 kinds**: 84 stand in for **83** of the 88 (some
+resources take several kinds, some kinds several resources), and 63 cover
 settings Terraform has no resource for. The other 5 Terraform resources
 will not be built ("Not covered", below). Each kind is listed below with
 its Terraform equivalent.
@@ -141,10 +141,15 @@ and pass `--groups` to the manager.
 | `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryPrivateForkWorkflows` | — | settings | `GET /repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsRunnerGroup` | `github_actions_runner_group` | crud | `GET /orgs/{org}/actions/runner-groups/{runner_group_id}` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsRunnerGroupRepositories` | `github_actions_runner_group` | settings | `GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsRunnerGroupRunners` | — | settings | `GET /orgs/{org}/actions/runner-groups/{runner_group_id}/runners` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsSecret` | `github_actions_secret` | upsert | `GET /repos/{owner}/{repo}/actions/secrets/{secret_name}` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsVariable` | `github_actions_variable` | crud | `GET /repos/{owner}/{repo}/actions/variables/{name}` |
 | `agents.github.hfl.dev/v1alpha1` `AgentsOrganizationSecret` | — | upsert | `GET /orgs/{org}/agents/secrets/{secret_name}` |
+| `agents.github.hfl.dev/v1alpha1` `AgentsOrganizationSecretRepositories` | — | settings | `GET /orgs/{org}/agents/secrets/{secret_name}/repositories` |
 | `agents.github.hfl.dev/v1alpha1` `AgentsOrganizationVariable` | — | crud | `GET /orgs/{org}/agents/variables/{name}` |
+| `agents.github.hfl.dev/v1alpha1` `AgentsOrganizationVariableRepositories` | — | settings | `GET /orgs/{org}/agents/variables/{name}/repositories` |
+| `agents.github.hfl.dev/v1alpha1` `AgentsPullRequestMerge` | — | upsert | `GET /agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge` |
+| `agents.github.hfl.dev/v1alpha1` `AgentsRepositoryAutomation` | — | crud | `GET /agents/repos/{owner}/{repo}/automations/{automation_id}` |
 | `agents.github.hfl.dev/v1alpha1` `AgentsRepositorySecret` | — | upsert | `GET /repos/{owner}/{repo}/agents/secrets/{secret_name}` |
 | `agents.github.hfl.dev/v1alpha1` `AgentsRepositoryVariable` | — | crud | `GET /repos/{owner}/{repo}/agents/variables/{name}` |
 | `app.github.hfl.dev/v1alpha1` `AppInstallationRepository` | `github_app_installation_repository` | upsert | `GET /user/installations/{installation_id}/repositories`, the element whose `id` is `{repository_id}` |
@@ -158,6 +163,7 @@ and pass `--groups` to the manager.
 | `codespaces.github.hfl.dev/v1alpha1` `CodespacesOrganizationSecretRepositories` | `github_codespaces_organization_secret_repositories` | settings | `GET /orgs/{org}/codespaces/secrets/{secret_name}/repositories` |
 | `codespaces.github.hfl.dev/v1alpha1` `CodespacesSecret` | `github_codespaces_secret` | upsert | `GET /repos/{owner}/{repo}/codespaces/secrets/{secret_name}` |
 | `codespaces.github.hfl.dev/v1alpha1` `CodespacesUserSecret` | `github_codespaces_user_secret` | upsert | `GET /user/codespaces/secrets/{secret_name}` |
+| `codespaces.github.hfl.dev/v1alpha1` `CodespacesUserSecretRepositories` | — | settings | `GET /user/codespaces/secrets/{secret_name}/repositories` |
 | `dependabot.github.hfl.dev/v1alpha1` `DependabotOrganizationSecret` | `github_dependabot_organization_secret` | upsert | `GET /orgs/{org}/dependabot/secrets/{secret_name}` |
 | `dependabot.github.hfl.dev/v1alpha1` `DependabotOrganizationSecretRepository` | `github_dependabot_organization_secret_repositories`, `github_dependabot_organization_secret_repository` | settings | `GET /orgs/{org}/dependabot/secrets/{secret_name}/repositories` |
 | `dependabot.github.hfl.dev/v1alpha1` `DependabotSecret` | `github_dependabot_secret` | upsert | `GET /repos/{owner}/{repo}/dependabot/secrets/{secret_name}` |
@@ -196,6 +202,8 @@ and pass `--groups` to the manager.
 | `organization.github.hfl.dev/v1alpha1` `OrganizationCopilotCodingAgentRepositories` | — | settings | `GET /orgs/{org}/copilot/coding-agent/permissions/repositories` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationCustomProperties` | `github_organization_custom_properties` | upsert | `GET /orgs/{org}/properties/schema/{custom_property_name}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationImmutableReleases` | — | settings | `GET /orgs/{org}/settings/immutable-releases` |
+| `organization.github.hfl.dev/v1alpha1` `OrganizationImmutableReleasesRepositories` | — | settings | `GET /orgs/{org}/settings/immutable-releases/repositories` |
+| `organization.github.hfl.dev/v1alpha1` `OrganizationInteractionLimit` | — | upsert | `GET /orgs/{org}/interaction-limits` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationNetworkConfiguration` | — | crud | `GET /orgs/{org}/settings/network-configurations/{network_configuration_id}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationPrivateRegistry` | — | crud | `GET /orgs/{org}/private-registries/{secret_name}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationPullRequestCreationCap` | — | settings | `GET /orgs/{org}/interaction-limits/pulls/creation-cap` |
@@ -204,6 +212,7 @@ and pass `--groups` to the manager.
 | `organization.github.hfl.dev/v1alpha1` `OrganizationRoleTeam` | `github_organization_role_team`, `github_organization_role_team_assignment`, `github_organization_security_manager` | upsert | `GET /orgs/{org}/organization-roles/{role_id}/teams`, the element whose `slug` is `{team_slug}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationRoleUser` | `github_organization_role_user` | upsert | `GET /orgs/{org}/organization-roles/{role_id}/users`, the element whose `login` is `{username}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationRuleset` | `github_organization_ruleset` | crud | `GET /orgs/{org}/rulesets/{ruleset_id}` |
+| `organization.github.hfl.dev/v1alpha1` `OrganizationSecretScanningPatternConfiguration` | — | settings | `GET /orgs/{org}/secret-scanning/pattern-configurations` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationSettings` | `github_organization_settings` | settings | `GET /orgs/{id}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationWebhook` | `github_organization_webhook` | crud | `GET /orgs/{org}/hooks/{hook_id}` |
 | `release.github.hfl.dev/v1alpha1` `Release` | `github_release` | crud | `GET /repos/{owner}/{repo}/releases/{release_id}` |
@@ -224,22 +233,26 @@ and pass `--groups` to the manager.
 | `repository.github.hfl.dev/v1alpha1` `RepositoryEnvironmentProtectionRule` | — | crud | `GET /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryFile` | `github_repository_file` | upsert | `GET /repos/{owner}/{repo}/contents/{path}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryImmutableReleases` | — | upsert | `GET /repos/{owner}/{repo}/immutable-releases` |
+| `repository.github.hfl.dev/v1alpha1` `RepositoryInteractionLimit` | — | upsert | `GET /repos/{owner}/{repo}/interaction-limits` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryMilestone` | `github_repository_milestone` | crud | `GET /repos/{owner}/{repo}/milestones/{milestone_number}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryPagesSite` | `github_repository_pages` | upsert | `GET /repos/{owner}/{repo}/pages` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryPrivateVulnerabilityReporting` | — | upsert | `GET /repos/{owner}/{repo}/private-vulnerability-reporting` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryPullRequest` | `github_repository_pull_request` | crud | `GET /repos/{owner}/{repo}/pulls/{pull_number}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryPullRequestCreationCap` | — | settings | `GET /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap` |
+| `repository.github.hfl.dev/v1alpha1` `RepositoryPullRequestCreationCapBypass` | — | assoc | `GET /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryRuleset` | `github_repository_ruleset` | crud | `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryTopics` | `github_repository_topics` | settings | `GET /repos/{owner}/{repo}/topics` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryVulnerabilityAlerts` | `github_repository_vulnerability_alerts` | upsert | `GET /repos/{owner}/{repo}/vulnerability-alerts` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryWebhook` | `github_repository_webhook` | crud | `GET /repos/{owner}/{repo}/hooks/{hook_id}` |
 | `team.github.hfl.dev/v1alpha1` `Team` | `github_team` | crud | `GET /orgs/{org}/teams/{id}` |
+| `team.github.hfl.dev/v1alpha1` `TeamCopilotCustomizations` | — | upsert | `GET /orgs/{org}/teams/{team_slug}/copilot/customizations` |
 | `team.github.hfl.dev/v1alpha1` `TeamMembers` | `github_team_members` | set | `GET /orgs/{org}/teams/{team_slug}/members`, every element |
 | `team.github.hfl.dev/v1alpha1` `TeamMembership` | `github_team_membership` | upsert | `GET /teams/{team_id}/memberships/{username}` |
 | `team.github.hfl.dev/v1alpha1` `TeamRepository` | `github_team_repository` | upsert | `GET /teams/{team_id}/repos/{owner}/{repo}` |
 | `team.github.hfl.dev/v1alpha1` `TeamSettings` | `github_team_settings` | settings | GraphQL `TeamReviewAssignment` |
 | `team.github.hfl.dev/v1alpha1` `TeamSyncGroupMapping` | `github_team_sync_group_mapping` | settings | `GET /orgs/{org}/teams/{team_slug}/team-sync/group-mappings` |
 | `user.github.hfl.dev/v1alpha1` `UserGpgKey` | `github_user_gpg_key` | crud | `GET /user/gpg_keys/{gpg_key_id}` |
+| `user.github.hfl.dev/v1alpha1` `UserInteractionLimit` | — | upsert | `GET /user/interaction-limits` |
 | `user.github.hfl.dev/v1alpha1` `UserSshKey` | `github_user_ssh_key` | crud | `GET /user/keys/{key_id}` |
 | `user.github.hfl.dev/v1alpha1` `UserSshSigningKey` | — | crud | `GET /user/ssh_signing_keys/{ssh_signing_key_id}` |
 | `workflow.github.hfl.dev/v1alpha1` `WorkflowRepositoryPermissions` | `github_workflow_repository_permissions` | settings | `GET /repos/{owner}/{repo}/actions/permissions/workflow` |
@@ -272,7 +285,33 @@ with `visibility: selected`; the group's own `selected_repository_ids` or
 
 These lists of IDs hold the whole set and are written when the spec changes.
 GitHub reads them back as repositories or organizations, so a change made
-outside Kubernetes is not seen.
+outside Kubernetes is not seen. The same is true of `ActionsRunnerGroupRunners`
+(which self-hosted runners are in a group), `AgentsOrganizationSecretRepositories`,
+`AgentsOrganizationVariableRepositories`, `CodespacesUserSecretRepositories` and
+`OrganizationImmutableReleasesRepositories`. All but the user's Codespaces
+secrets are used only while the secret, variable or setting they belong to is
+limited to selected repositories.
+
+An interaction limit always runs out, after six months at most.
+`OrganizationInteractionLimit`, `RepositoryInteractionLimit` and
+`UserInteractionLimit` set it again at the first sync after that, so the limit
+holds until the object is deleted, but for the minutes between. A change to
+`expiry` alone made outside Kubernetes is not seen. A limit on the
+organization takes the place of its repositories' own, and GitHub refuses a
+different one on a repository meanwhile.
+
+`RepositoryPullRequestCreationCapBypass` is one user on the list of those a
+repository's creation cap does not hold back; the others on it are left alone.
+
+`OrganizationSecretScanningPatternConfiguration` sets push protection for the
+patterns it names. GitHub reads the settings back in another form, so a change
+made outside Kubernetes is not seen. It also refuses a write that does not
+name the current version, which the manager reads and sends by itself.
+
+`AgentsRepositoryAutomation` runs a Copilot agent on a schedule or an event. A
+`personal` one, the default, acts as the user whose token made it; a `shared`
+one acts as the Copilot app. `AgentsPullRequestMerge` lets Copilot fix a pull
+request and merge it. Both need the repository's "Allow automations" setting.
 
 The kinds for artifact and log retention, fork pull requests, self-hosted
 runners and cache limits have no Terraform equivalent. Like every settings
@@ -421,6 +460,11 @@ since a read answers it re-encoded. `spec.path` keeps its slashes
 | `github_repository_project` | not built | Projects (classic): GitHub has removed its REST API (the pinned REST description has only `projectsV2`; the classic `/projects/...` and `.../projects` paths are gone). |
 | `github_user_invitation_accepter` | not built | An action (accept an invitation: `PATCH /user/repository_invitations/{invitation_id}`), not a resource to keep in a state: the invitation is gone once accepted, and nothing reads or undoes the acceptance. |
 <!-- END generated: not covered -->
+
+API resources without a kind, whether Terraform has them or not, are in
+[`docs/coverage/priority.csv`](docs/coverage/priority.csv), each with the
+reason: covered by another kind, an action, runtime data, or not built yet. A
+test fails when a resource has neither a kind nor a reason.
 
 ## For agents (MCP)
 
