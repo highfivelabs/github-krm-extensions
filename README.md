@@ -14,7 +14,9 @@ our own kinds (HFL-777).
 
 By the numbers: `integrations/github` is the #20 Terraform provider by
 downloads (421,560,601), and version 6.13.0 has 88 resources. This
-repository has **101 kinds**: 83 stand in for **83** of them, and 18 cover
+repository has **101 kinds**: 83 stand in for **83** of the 88 (some
+resources take several kinds, some kinds several resources), and 18 cover
+settings Terraform has no resource for. The other 5 Terraform resources
 will not be built ("Not covered", below). Each kind is listed below with
 its Terraform equivalent.
 
