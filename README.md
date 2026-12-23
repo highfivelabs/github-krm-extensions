@@ -14,7 +14,7 @@ our own kinds (HFL-777).
 
 By the numbers: `integrations/github` is the #20 Terraform provider by
 downloads (421,560,601), and version 6.13.0 has 88 resources. This
-repository has **75 kinds**, standing in for **83** of them. The other 5
+repository has **101 kinds**: 83 stand in for **83** of them, and 18 cover
 will not be built ("Not covered", below). Each kind is listed below with
 its Terraform equivalent.
 
@@ -84,17 +84,33 @@ and pass `--groups` to the manager.
 | `actions.github.hfl.dev/v1alpha1` `ActionsEnvironmentSecret` | `github_actions_environment_secret` | upsert | `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsEnvironmentVariable` | `github_actions_environment_variable` | crud | `GET /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsHostedRunner` | `github_actions_hosted_runner` | crud | `GET /orgs/{org}/actions/hosted-runners/{hosted_runner_id}` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationAllowedActions` | `github_actions_organization_permissions` | settings | `GET /orgs/{org}/actions/permissions/selected-actions` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationArtifactRetention` | — | settings | `GET /orgs/{org}/actions/permissions/artifact-and-log-retention` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationCacheRetention` | — | settings | `GET /organizations/{org}/actions/cache/retention-limit` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationCacheStorage` | — | settings | `GET /organizations/{org}/actions/cache/storage-limit` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationEnabledRepositories` | `github_actions_organization_permissions` | settings | `GET /orgs/{org}/actions/permissions/repositories` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationForkPullRequestApproval` | — | settings | `GET /orgs/{org}/actions/permissions/fork-pr-contributor-approval` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationOidcSubjectClaimCustomizationTemplate` | `github_actions_organization_oidc_subject_claim_customization_template` | settings | `GET /orgs/{org}/actions/oidc/customization/sub` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationPermissions` | `github_actions_organization_permissions` | settings | `GET /orgs/{org}/actions/permissions` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationPrivateForkWorkflows` | — | settings | `GET /orgs/{org}/actions/permissions/fork-pr-workflows-private-repos` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationSecret` | `github_actions_organization_secret` | upsert | `GET /orgs/{org}/actions/secrets/{secret_name}` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationSecretRepository` | `github_actions_organization_secret_repositories`, `github_actions_organization_secret_repository` | settings | `GET /orgs/{org}/actions/secrets/{secret_name}/repositories` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationSelfHostedRunnerRepositories` | — | settings | `GET /orgs/{org}/actions/permissions/self-hosted-runners/repositories` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationSelfHostedRunners` | — | settings | `GET /orgs/{org}/actions/permissions/self-hosted-runners` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationVariable` | `github_actions_organization_variable` | crud | `GET /orgs/{org}/actions/variables/{name}` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationVariableRepository` | `github_actions_organization_variable_repositories`, `github_actions_organization_variable_repository` | settings | `GET /orgs/{org}/actions/variables/{name}/repositories` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsOrganizationWorkflowPermissions` | `github_actions_organization_workflow_permissions` | settings | `GET /orgs/{org}/actions/permissions/workflow` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryAccessLevel` | `github_actions_repository_access_level` | settings | `GET /repos/{owner}/{repo}/actions/permissions/access` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryAllowedActions` | `github_actions_repository_permissions` | settings | `GET /repos/{owner}/{repo}/actions/permissions/selected-actions` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryArtifactRetention` | — | settings | `GET /repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryCacheRetention` | — | settings | `GET /repos/{owner}/{repo}/actions/cache/retention-limit` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryCacheStorage` | — | settings | `GET /repos/{owner}/{repo}/actions/cache/storage-limit` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryForkPullRequestApproval` | — | settings | `GET /repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryOidcSubjectClaimCustomizationTemplate` | `github_actions_repository_oidc_subject_claim_customization_template` | settings | `GET /repos/{owner}/{repo}/actions/oidc/customization/sub` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryPermissions` | `github_actions_repository_permissions` | settings | `GET /repos/{owner}/{repo}/actions/permissions` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsRepositoryPrivateForkWorkflows` | — | settings | `GET /repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsRunnerGroup` | `github_actions_runner_group` | crud | `GET /orgs/{org}/actions/runner-groups/{runner_group_id}` |
+| `actions.github.hfl.dev/v1alpha1` `ActionsRunnerGroupRepositories` | `github_actions_runner_group` | settings | `GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsSecret` | `github_actions_secret` | upsert | `GET /repos/{owner}/{repo}/actions/secrets/{secret_name}` |
 | `actions.github.hfl.dev/v1alpha1` `ActionsVariable` | `github_actions_variable` | crud | `GET /repos/{owner}/{repo}/actions/variables/{name}` |
 | `app.github.hfl.dev/v1alpha1` `AppInstallationRepository` | `github_app_installation_repository` | upsert | `GET /user/installations/{installation_id}/repositories`, the element whose `id` is `{repository_id}` |
@@ -110,8 +126,17 @@ and pass `--groups` to the manager.
 | `dependabot.github.hfl.dev/v1alpha1` `DependabotOrganizationSecret` | `github_dependabot_organization_secret` | upsert | `GET /orgs/{org}/dependabot/secrets/{secret_name}` |
 | `dependabot.github.hfl.dev/v1alpha1` `DependabotOrganizationSecretRepository` | `github_dependabot_organization_secret_repositories`, `github_dependabot_organization_secret_repository` | settings | `GET /orgs/{org}/dependabot/secrets/{secret_name}/repositories` |
 | `dependabot.github.hfl.dev/v1alpha1` `DependabotSecret` | `github_dependabot_secret` | upsert | `GET /repos/{owner}/{repo}/dependabot/secrets/{secret_name}` |
+| `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsAllowedActions` | `github_enterprise_actions_permissions` | settings | `GET /enterprises/{enterprise}/actions/permissions/selected-actions` |
+| `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsArtifactRetention` | — | settings | `GET /enterprises/{enterprise}/actions/permissions/artifact-and-log-retention` |
+| `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsCacheRetention` | — | settings | `GET /enterprises/{enterprise}/actions/cache/retention-limit` |
+| `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsCacheStorage` | — | settings | `GET /enterprises/{enterprise}/actions/cache/storage-limit` |
+| `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsEnabledOrganizations` | `github_enterprise_actions_permissions` | settings | `GET /enterprises/{enterprise}/actions/permissions/organizations` |
+| `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsForkPullRequestApproval` | — | settings | `GET /enterprises/{enterprise}/actions/permissions/fork-pr-contributor-approval` |
 | `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsPermissions` | `github_enterprise_actions_permissions` | settings | `GET /enterprises/{enterprise}/actions/permissions` |
+| `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsPrivateForkWorkflows` | — | settings | `GET /enterprises/{enterprise}/actions/permissions/fork-pr-workflows-private-repos` |
 | `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsRunnerGroup` | `github_enterprise_actions_runner_group` | crud | `GET /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}` |
+| `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsRunnerGroupOrganizations` | `github_enterprise_actions_runner_group` | settings | `GET /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations` |
+| `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsSelfHostedRunners` | — | settings | `GET /enterprises/{enterprise}/actions/permissions/self-hosted-runners` |
 | `enterprise.github.hfl.dev/v1alpha1` `EnterpriseActionsWorkflowPermissions` | `github_enterprise_actions_workflow_permissions` | settings | `GET /enterprises/{enterprise}/actions/permissions/workflow` |
 | `enterprise.github.hfl.dev/v1alpha1` `EnterpriseIpAllowListEntry` | `github_enterprise_ip_allow_list_entry` | crud | GraphQL `IpAllowListEntry` |
 | `enterprise.github.hfl.dev/v1alpha1` `EnterpriseOrganization` | `github_enterprise_organization` | crud | GraphQL `CreateEnterpriseOrganization`, then `GET /orgs/{id}` |
@@ -122,12 +147,17 @@ and pass `--groups` to the manager.
 | `issue.github.hfl.dev/v1alpha1` `IssueLabelSet` | `github_issue_labels` | set | `GET /repos/{owner}/{repo}/labels`, every element |
 | `membership.github.hfl.dev/v1alpha1` `Membership` | `github_membership` | upsert | `GET /orgs/{org}/memberships/{username}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationBlock` | `github_organization_block` | upsert | `GET /orgs/{org}/blocks/{username}` |
+| `organization.github.hfl.dev/v1alpha1` `OrganizationCustomProperties` | `github_organization_custom_properties` | upsert | `GET /orgs/{org}/properties/schema/{custom_property_name}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationRepositoryRole` | `github_organization_custom_role`, `github_organization_repository_role` | crud | `GET /orgs/{org}/custom-repository-roles/{role_id}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationRole` | `github_organization_role` | crud | `GET /orgs/{org}/organization-roles/{role_id}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationRoleTeam` | `github_organization_role_team`, `github_organization_role_team_assignment`, `github_organization_security_manager` | upsert | `GET /orgs/{org}/organization-roles/{role_id}/teams`, the element whose `slug` is `{team_slug}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationRoleUser` | `github_organization_role_user` | upsert | `GET /orgs/{org}/organization-roles/{role_id}/users`, the element whose `login` is `{username}` |
+| `organization.github.hfl.dev/v1alpha1` `OrganizationRuleset` | `github_organization_ruleset` | crud | `GET /orgs/{org}/rulesets/{ruleset_id}` |
+| `organization.github.hfl.dev/v1alpha1` `OrganizationSettings` | `github_organization_settings` | settings | `GET /orgs/{id}` |
 | `organization.github.hfl.dev/v1alpha1` `OrganizationWebhook` | `github_organization_webhook` | crud | `GET /orgs/{org}/hooks/{hook_id}` |
 | `release.github.hfl.dev/v1alpha1` `Release` | `github_release` | crud | `GET /repos/{owner}/{repo}/releases/{release_id}` |
+| `repository.github.hfl.dev/v1alpha1` `Repository` | `github_repository` | crud | `GET /repos/{owner}/{id}` |
+| `repository.github.hfl.dev/v1alpha1` `RepositoryAutolinkReference` | `github_repository_autolink_reference` | crud | `GET /repos/{owner}/{repo}/autolinks/{autolink_id}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryCollaborator` | `github_repository_collaborator`, `github_repository_collaborators` | upsert | `GET /repos/{owner}/{repo}/collaborators/{username}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryCustomProperty` | `github_repository_custom_property` | upsert | `GET /repos/{owner}/{repo}/properties/values` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryDependabotSecurityUpdate` | `github_repository_dependabot_security_updates` | settings | `GET /repos/{owner}/{repo}/automated-security-fixes` |
@@ -139,8 +169,12 @@ and pass `--groups` to the manager.
 | `repository.github.hfl.dev/v1alpha1` `RepositoryMilestone` | `github_repository_milestone` | crud | `GET /repos/{owner}/{repo}/milestones/{milestone_number}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryPagesSite` | `github_repository_pages` | upsert | `GET /repos/{owner}/{repo}/pages` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryPullRequest` | `github_repository_pull_request` | crud | `GET /repos/{owner}/{repo}/pulls/{pull_number}` |
+| `repository.github.hfl.dev/v1alpha1` `RepositoryRuleset` | `github_repository_ruleset` | crud | `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryTopics` | `github_repository_topics` | settings | `GET /repos/{owner}/{repo}/topics` |
 | `repository.github.hfl.dev/v1alpha1` `RepositoryVulnerabilityAlerts` | `github_repository_vulnerability_alerts` | upsert | `GET /repos/{owner}/{repo}/vulnerability-alerts` |
+| `repository.github.hfl.dev/v1alpha1` `RepositoryWebhook` | `github_repository_webhook` | crud | `GET /repos/{owner}/{repo}/hooks/{hook_id}` |
+| `team.github.hfl.dev/v1alpha1` `Team` | `github_team` | crud | `GET /orgs/{org}/teams/{id}` |
+| `team.github.hfl.dev/v1alpha1` `TeamMembers` | `github_team_members` | set | `GET /orgs/{org}/teams/{team_slug}/members`, every element |
 | `team.github.hfl.dev/v1alpha1` `TeamMembership` | `github_team_membership` | upsert | `GET /teams/{team_id}/memberships/{username}` |
 | `team.github.hfl.dev/v1alpha1` `TeamRepository` | `github_team_repository` | upsert | `GET /teams/{team_id}/repos/{owner}/{repo}` |
 | `team.github.hfl.dev/v1alpha1` `TeamSettings` | `github_team_settings` | settings | GraphQL `TeamReviewAssignment` |
@@ -163,6 +197,27 @@ unchanged.
 can bypass the environment's deployment protection rules. Set it to `false`
 to require the configured rules for administrators as well.
 
+Terraform's Actions permissions resources hold settings GitHub keeps apart,
+so each is a kind of its own. `ActionsOrganizationAllowedActions`,
+`ActionsRepositoryAllowedActions` and `EnterpriseActionsAllowedActions` list
+the actions that may run, and GitHub takes them only while the matching
+permissions kind has `allowed_actions: selected`.
+`ActionsOrganizationEnabledRepositories` and
+`EnterpriseActionsEnabledOrganizations` need `enabled_repositories` or
+`enabled_organizations: selected` there. `ActionsRunnerGroupRepositories` and
+`EnterpriseActionsRunnerGroupOrganizations` change who may use a runner group
+with `visibility: selected`; the group's own `selected_repository_ids` or
+`selected_organization_ids` is used only when the group is made.
+
+These lists of IDs hold the whole set and are written when the spec changes.
+GitHub reads them back as repositories or organizations, so a change made
+outside Kubernetes is not seen.
+
+The kinds for artifact and log retention, fork pull requests, self-hosted
+runners and cache limits have no Terraform equivalent. Like every settings
+kind, deleting the object leaves the setting as it is. An organization or
+enterprise can limit what a repository may set, and GitHub refuses more.
+
 `RepositoryPagesSite` uses `spec.source` for branch-based publishing. Set its
 `branch` to an existing branch and `path` to `/` or `/docs`. For a site
 published by a GitHub Actions workflow, set `spec.build_type: workflow` and
@@ -174,8 +229,7 @@ Pages.
 
 ### GitHub Enterprise Cloud kinds
 
-`EnterpriseActionsPermissions`, `EnterpriseActionsRunnerGroup`,
-`EnterpriseActionsWorkflowPermissions`, `EnterpriseOrganization`,
+The `EnterpriseActions...` kinds, `EnterpriseOrganization`,
 `EnterpriseSecurityAnalysisSettings`, `EmuGroupMapping`,
 `OrganizationRepositoryRole`, `OrganizationRole` and `TeamSyncGroupMapping`
 use GitHub Enterprise Cloud APIs. They are served by the same host,
@@ -185,8 +239,9 @@ settings and security analysis settings, `manage_runners:enterprise` for
 `EnterpriseActionsRunnerGroup`, and `admin:org` for the others (GitHub's API
 reference for each operation says so); the account must be on Enterprise
 Cloud. GitHub's api.github.com spec
-leaves these operations out, so `hack/gen/supplement/ghec.yaml` copies them
-from GitHub's own GHEC description at the same pinned commit.
+leaves most of these operations out, so `hack/gen/supplement/ghec.yaml` and
+`ghec-actions.yaml` take them from GitHub's own GHEC description at the same
+pinned commit.
 
 `OrganizationRoleTeam`, `OrganizationRoleUser` and `AppInstallationRepository`
 are links GitHub makes with a PUT and removes with a DELETE but never reads

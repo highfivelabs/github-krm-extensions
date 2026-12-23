@@ -504,3 +504,21 @@ kinds:
   skip: "an enterprise's IP allow list needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
 - kind: EmuGroupMapping
   skip: "needs an Enterprise Managed Users organization with an identity provider group; the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseActionsAllowedActions
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseActionsEnabledOrganizations
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseActionsRunnerGroupOrganizations
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseActionsArtifactRetention
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseActionsForkPullRequestApproval
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseActionsPrivateForkWorkflows
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseActionsSelfHostedRunners
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseActionsCacheRetention
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
+- kind: EnterpriseActionsCacheStorage
+  skip: "needs GitHub Enterprise Cloud (an enterprise account); the test organization is on the free plan (KLIVE3: left fake)"
