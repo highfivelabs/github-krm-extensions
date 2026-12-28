@@ -3,9 +3,9 @@
  "generatedBy": "factory upjet sync (upjet/README.md in highfivelabs/factory)",
  "provider": {
   "repo": "crossplane-contrib/provider-upjet-github",
-  "tag": "v0.23.0",
-  "commit": "8b7a377813c13f612161eef31f43f2de170627a5",
-  "commitDate": "2026-11-22T22:37:12Z",
+  "tag": "v0.24.0",
+  "commit": "e4682348a80161a64bc1ee9800a856a14fffe738",
+  "commitDate": "2026-12-19T09:02:45Z",
   "licence": "Apache-2.0"
  },
  "join": "types.yaml terraform",
