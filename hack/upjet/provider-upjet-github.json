@@ -10,11 +10,11 @@
  },
  "join": "types.yaml terraform",
  "counts": {
-  "ours": 75,
-  "matched": 69,
-  "references": 61,
-  "referencesOur": 61,
-  "handExamples": 75,
+  "ours": 84,
+  "matched": 76,
+  "references": 66,
+  "referencesOur": 66,
+  "handExamples": 83,
   "notTested": 0
  },
  "entries": [
@@ -86,7 +86,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ],
     "github_repository_environment": [
      "repository.github.hfl.dev/RepositoryEnvironment"
@@ -164,7 +165,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ],
     "github_repository_environment": [
      "repository.github.hfl.dev/RepositoryEnvironment"
@@ -237,6 +239,170 @@
      "kind": "HostedRunner",
      "shortGroup": "actions",
      "at": "config/cluster/actionshostedrunner/config.go:8"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "ActionsOrganizationAllowedActions",
+    "group": "actions.github.hfl.dev"
+   },
+   "facts": {
+    "terraform": "github_actions_organization_permissions",
+    "group": "actions.github.upbound.io",
+    "version": "v1alpha1",
+    "kind": "OrganizationPermissions",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:33"
+    },
+    "examples": [
+     {
+      "id": "actions/v1alpha1/organizationpermissions",
+      "at": "examples-generated/cluster/actions/v1alpha1/organizationpermissions.yaml",
+      "origin": "generated",
+      "with": [
+       "github_repository"
+      ],
+      "fields": [
+       "allowed_actions",
+       "allowed_actions_config",
+       "allowed_actions_config.github_owned_allowed",
+       "allowed_actions_config.patterns_allowed",
+       "allowed_actions_config.verified_allowed",
+       "enabled_repositories",
+       "enabled_repositories_config",
+       "enabled_repositories_config.repository_ids"
+      ]
+     },
+     {
+      "id": "actions/v1alpha1/organizationpermissions",
+      "at": "examples/cluster/actions/v1alpha1/organizationpermissions.yaml",
+      "origin": "hand",
+      "with": [
+       "github_repository"
+      ],
+      "fields": [
+       "allowed_actions",
+       "allowed_actions_config",
+       "allowed_actions_config.github_owned_allowed",
+       "allowed_actions_config.patterns_allowed",
+       "allowed_actions_config.verified_allowed",
+       "enabled_repositories",
+       "enabled_repositories_config",
+       "enabled_repositories_config.repository_ids"
+      ],
+      "values": {
+       "allowed_actions": "selected",
+       "allowed_actions_config": [
+        {
+         "github_owned_allowed": true,
+         "patterns_allowed": [
+          "actions/cache@*",
+          "actions/checkout@*"
+         ],
+         "verified_allowed": true
+        }
+       ],
+       "enabled_repositories": "selected",
+       "enabled_repositories_config": [
+        {
+         "repository_ids": [
+          123456789
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "renamed": {
+     "shortGroup": "actions",
+     "at": "config/cluster/actionsorganizationpermissions/config.go:9"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "ActionsOrganizationEnabledRepositories",
+    "group": "actions.github.hfl.dev"
+   },
+   "facts": {
+    "terraform": "github_actions_organization_permissions",
+    "group": "actions.github.upbound.io",
+    "version": "v1alpha1",
+    "kind": "OrganizationPermissions",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:33"
+    },
+    "examples": [
+     {
+      "id": "actions/v1alpha1/organizationpermissions",
+      "at": "examples-generated/cluster/actions/v1alpha1/organizationpermissions.yaml",
+      "origin": "generated",
+      "with": [
+       "github_repository"
+      ],
+      "fields": [
+       "allowed_actions",
+       "allowed_actions_config",
+       "allowed_actions_config.github_owned_allowed",
+       "allowed_actions_config.patterns_allowed",
+       "allowed_actions_config.verified_allowed",
+       "enabled_repositories",
+       "enabled_repositories_config",
+       "enabled_repositories_config.repository_ids"
+      ]
+     },
+     {
+      "id": "actions/v1alpha1/organizationpermissions",
+      "at": "examples/cluster/actions/v1alpha1/organizationpermissions.yaml",
+      "origin": "hand",
+      "with": [
+       "github_repository"
+      ],
+      "fields": [
+       "allowed_actions",
+       "allowed_actions_config",
+       "allowed_actions_config.github_owned_allowed",
+       "allowed_actions_config.patterns_allowed",
+       "allowed_actions_config.verified_allowed",
+       "enabled_repositories",
+       "enabled_repositories_config",
+       "enabled_repositories_config.repository_ids"
+      ],
+      "values": {
+       "allowed_actions": "selected",
+       "allowed_actions_config": [
+        {
+         "github_owned_allowed": true,
+         "patterns_allowed": [
+          "actions/cache@*",
+          "actions/checkout@*"
+         ],
+         "verified_allowed": true
+        }
+       ],
+       "enabled_repositories": "selected",
+       "enabled_repositories_config": [
+        {
+         "repository_ids": [
+          123456789
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "renamed": {
+     "shortGroup": "actions",
+     "at": "config/cluster/actionsorganizationpermissions/config.go:9"
     }
    }
   },
@@ -653,7 +819,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -922,7 +1089,97 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "ActionsRepositoryAllowedActions",
+    "group": "actions.github.hfl.dev"
+   },
+   "facts": {
+    "terraform": "github_actions_repository_permissions",
+    "group": "actions.github.upbound.io",
+    "version": "v1alpha1",
+    "kind": "RepositoryPermissions",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:41"
+    },
+    "references": [
+     {
+      "field": "repository",
+      "target": "github_repository",
+      "targetKind": "repo.github.upbound.io/Repository",
+      "source": "both",
+      "at": "config/cluster/actionsrepositorypermissions/config.go:11"
+     }
+    ],
+    "examples": [
+     {
+      "id": "actions/v1alpha1/repositorypermissions",
+      "at": "examples-generated/cluster/actions/v1alpha1/repositorypermissions.yaml",
+      "origin": "generated",
+      "with": [
+       "github_repository"
+      ],
+      "fields": [
+       "allowed_actions",
+       "allowed_actions_config",
+       "allowed_actions_config.github_owned_allowed",
+       "allowed_actions_config.patterns_allowed",
+       "allowed_actions_config.verified_allowed"
+      ],
+      "refFields": [
+       "repository"
+      ]
+     },
+     {
+      "id": "actions/v1alpha1/repositorypermissions",
+      "at": "examples/cluster/actions/v1alpha1/repositorypermissions.yaml",
+      "origin": "hand",
+      "with": [
+       "github_repository"
+      ],
+      "fields": [
+       "allowed_actions",
+       "allowed_actions_config",
+       "allowed_actions_config.github_owned_allowed",
+       "allowed_actions_config.patterns_allowed",
+       "allowed_actions_config.verified_allowed"
+      ],
+      "refFields": [
+       "repository"
+      ],
+      "values": {
+       "allowed_actions": "selected",
+       "allowed_actions_config": [
+        {
+         "github_owned_allowed": true,
+         "patterns_allowed": [
+          "actions/cache@*",
+          "actions/checkout@*"
+         ],
+         "verified_allowed": true
+        }
+       ]
+      }
+     }
+    ],
+    "renamed": {
+     "shortGroup": "actions",
+     "at": "config/cluster/actionsrepositorypermissions/config.go:9"
+    }
+   },
+   "targetsOurs": {
+    "github_repository": [
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -1000,7 +1257,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -1088,13 +1346,72 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
   {
    "ours": {
     "kind": "ActionsRunnerGroup",
+    "group": "actions.github.hfl.dev"
+   },
+   "facts": {
+    "terraform": "github_actions_runner_group",
+    "group": "actions.github.upbound.io",
+    "version": "v1alpha1",
+    "kind": "RunnerGroup",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:27"
+    },
+    "examples": [
+     {
+      "id": "actions/v1alpha1/runnergroup",
+      "at": "examples-generated/cluster/actions/v1alpha1/runnergroup.yaml",
+      "origin": "generated",
+      "with": [
+       "github_repository"
+      ],
+      "fields": [
+       "name",
+       "selected_repository_ids",
+       "visibility"
+      ]
+     },
+     {
+      "id": "actions/v1alpha1/runnergroup",
+      "at": "examples/cluster/actions/v1alpha1/runnergroup.yaml",
+      "origin": "hand",
+      "with": [
+       "github_repository"
+      ],
+      "fields": [
+       "name",
+       "selected_repository_ids",
+       "visibility"
+      ],
+      "values": {
+       "name": "example-runner-group",
+       "selected_repository_ids": [
+        123456789
+       ],
+       "visibility": "selected"
+      }
+     }
+    ],
+    "renamed": {
+     "shortGroup": "actions",
+     "at": "config/cluster/actions/config.go:9"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "ActionsRunnerGroupRepositories",
     "group": "actions.github.hfl.dev"
    },
    "facts": {
@@ -1211,7 +1528,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -1279,7 +1597,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -1350,7 +1669,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -1418,7 +1738,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -1496,7 +1817,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -1570,7 +1892,8 @@
      "branch.github.hfl.dev/Branch"
     ],
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -1705,7 +2028,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -1805,7 +2129,112 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
+    ],
+    "github_team": [
+     "team.github.hfl.dev/Team"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "BranchProtectionV3Signatures",
+    "group": "branch.github.hfl.dev"
+   },
+   "facts": {
+    "terraform": "github_branch_protection_v3",
+    "group": "repo.github.upbound.io",
+    "version": "v1alpha1",
+    "kind": "BranchProtectionv3",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:59"
+    },
+    "references": [
+     {
+      "field": "repository",
+      "target": "github_repository",
+      "targetKind": "repo.github.upbound.io/Repository",
+      "source": "both",
+      "at": "config/cluster/branchprotectionv3/config.go:11"
+     },
+     {
+      "field": "required_pull_request_reviews.bypass_pull_request_allowances.teams",
+      "target": "github_team",
+      "targetKind": "team.github.upbound.io/Team",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"slug\",true)",
+      "source": "inferred",
+      "at": "apis/cluster/repo/v1alpha1/zz_branchprotectionv3_types.go:407"
+     },
+     {
+      "field": "required_pull_request_reviews.dismissal_teams",
+      "target": "github_team",
+      "targetKind": "team.github.upbound.io/Team",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"slug\",true)",
+      "source": "inferred",
+      "at": "apis/cluster/repo/v1alpha1/zz_branchprotectionv3_types.go:262"
+     },
+     {
+      "field": "restrictions.teams",
+      "target": "github_team",
+      "targetKind": "team.github.upbound.io/Team",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"slug\",true)",
+      "source": "inferred",
+      "at": "apis/cluster/repo/v1alpha1/zz_branchprotectionv3_types.go:483"
+     }
+    ],
+    "examples": [
+     {
+      "id": "repo/v1alpha1/branchprotectionv3",
+      "at": "examples-generated/cluster/repo/v1alpha1/branchprotectionv3.yaml",
+      "origin": "generated",
+      "fields": [
+       "branch",
+       "restrictions",
+       "restrictions.users"
+      ],
+      "refFields": [
+       "repository"
+      ]
+     },
+     {
+      "id": "repo/v1alpha1/branchprotectionv3",
+      "at": "examples/cluster/repo/v1alpha1/branchprotectionv3.yaml",
+      "origin": "hand",
+      "fields": [
+       "branch",
+       "restrictions",
+       "restrictions.users"
+      ],
+      "refFields": [
+       "repository"
+      ],
+      "values": {
+       "branch": "main",
+       "restrictions": [
+        {
+         "users": [
+          "foo-user"
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "renamed": {
+     "kind": "BranchProtectionv3",
+     "shortGroup": "repo",
+     "at": "config/cluster/branchprotectionv3/config.go:8"
+    }
+   },
+   "targetsOurs": {
+    "github_repository": [
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ],
     "github_team": [
      "team.github.hfl.dev/Team"
@@ -1988,7 +2417,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -2111,6 +2541,76 @@
   {
    "ours": {
     "kind": "EnterpriseActionsRunnerGroup",
+    "group": "enterprise.github.hfl.dev"
+   },
+   "facts": {
+    "terraform": "github_enterprise_actions_runner_group",
+    "group": "enterprise.github.upbound.io",
+    "version": "v1alpha1",
+    "kind": "ActionsRunnerGroup",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:71"
+    },
+    "examples": [
+     {
+      "id": "enterprise/v1alpha1/actionsrunnergroup",
+      "at": "examples-generated/cluster/enterprise/v1alpha1/actionsrunnergroup.yaml",
+      "origin": "generated",
+      "with": [
+       "github_enterprise_organization"
+      ],
+      "fields": [
+       "allows_public_repositories",
+       "enterprise_slug",
+       "name",
+       "restricted_to_workflows",
+       "selected_organization_ids",
+       "selected_workflows",
+       "visibility"
+      ]
+     },
+     {
+      "id": "enterprise/v1alpha1/actionsrunnergroup",
+      "at": "examples/cluster/enterprise/v1alpha1/actionsrunnergroup.yaml",
+      "origin": "hand",
+      "fields": [
+       "allows_public_repositories",
+       "enterprise_slug",
+       "name",
+       "restricted_to_workflows",
+       "selected_organization_ids",
+       "selected_workflows",
+       "visibility"
+      ],
+      "values": {
+       "allows_public_repositories": true,
+       "enterprise_slug": "my-enterprise",
+       "name": "my-awesome-runner-group",
+       "restricted_to_workflows": true,
+       "selected_organization_ids": [
+        123456
+       ],
+       "selected_workflows": [
+        "my-organization/my-repo/.github/workflows/cool-workflow.yaml@refs/tags/v1"
+       ],
+       "visibility": "selected"
+      }
+     }
+    ],
+    "renamed": {
+     "kind": "ActionsRunnerGroup",
+     "shortGroup": "enterprise",
+     "at": "config/cluster/enterpriseactionsrunnergroup/config.go:8"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "EnterpriseActionsRunnerGroupOrganizations",
     "group": "enterprise.github.hfl.dev"
    },
    "facts": {
@@ -2441,7 +2941,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -2509,7 +3010,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -2586,7 +3088,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -3192,7 +3695,8 @@
      "branch.github.hfl.dev/Branch"
     ],
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -3362,7 +3866,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -3430,7 +3935,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -3519,7 +4025,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ],
     "github_team": [
      "team.github.hfl.dev/Team"
@@ -3578,7 +4085,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -3649,7 +4157,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -3743,7 +4252,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -3824,11 +4334,108 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ],
     "github_repository_environment": [
      "repository.github.hfl.dev/RepositoryEnvironment"
     ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "RepositoryDiscussionSetting",
+    "group": "repository.github.hfl.dev"
+   },
+   "facts": {
+    "terraform": "github_repository",
+    "group": "repo.github.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Repository",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:105"
+    },
+    "lateInitIgnored": [
+     {
+      "field": "private",
+      "at": "config/cluster/repository/config.go:13"
+     },
+     {
+      "field": "default_branch",
+      "at": "config/cluster/repository/config.go:13"
+     }
+    ],
+    "customCode": [
+     {
+      "what": "custom diff",
+      "expr": "repositoryCustomDiff",
+      "at": "config/cluster/repository/config.go:17"
+     }
+    ],
+    "examples": [
+     {
+      "id": "repo/v1alpha1/repository",
+      "at": "examples-generated/cluster/repo/v1alpha1/repository.yaml",
+      "origin": "generated",
+      "fields": [
+       "description",
+       "name",
+       "template",
+       "template.include_all_branches",
+       "template.owner",
+       "template.repository",
+       "visibility"
+      ]
+     },
+     {
+      "id": "repo/v1alpha1/repository",
+      "at": "examples/cluster/repo/v1alpha1/repository.yaml",
+      "origin": "hand",
+      "fields": [
+       "description",
+       "name",
+       "template",
+       "template.include_all_branches",
+       "template.owner",
+       "template.repository",
+       "visibility"
+      ],
+      "values": {
+       "description": "My awesome codebase",
+       "name": "example",
+       "template": [
+        {
+         "include_all_branches": true,
+         "owner": "github",
+         "repository": "terraform-template-module"
+        }
+       ],
+       "visibility": "public"
+      }
+     },
+     {
+      "at": "examples/cluster/repository/repository.yaml",
+      "origin": "hand",
+      "fields": [
+       "gitignore_template",
+       "name",
+       "visibility"
+      ],
+      "values": {
+       "gitignore_template": "Terraform",
+       "name": "hello-provider-github",
+       "visibility": "public"
+      }
+     }
+    ],
+    "renamed": {
+     "shortGroup": "repo",
+     "at": "config/cluster/repository/config.go:11"
+    }
    }
   },
   {
@@ -3924,7 +4531,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -4023,7 +4631,8 @@
      "branch.github.hfl.dev/Branch"
     ],
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -4091,7 +4700,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -4174,7 +4784,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -4257,7 +4868,8 @@
      "branch.github.hfl.dev/Branch"
     ],
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -4406,7 +5018,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -4474,7 +5087,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -4545,7 +5159,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -4663,7 +5278,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   },
@@ -4964,7 +5580,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ],
     "github_team": [
      "team.github.hfl.dev/Team"
@@ -5293,7 +5910,8 @@
    },
    "targetsOurs": {
     "github_repository": [
-     "repository.github.hfl.dev/Repository"
+     "repository.github.hfl.dev/Repository",
+     "repository.github.hfl.dev/RepositoryDiscussionSetting"
     ]
    }
   }
@@ -5302,6 +5920,8 @@
   "dependabot.github.hfl.dev/DependabotOrganizationSecret",
   "dependabot.github.hfl.dev/DependabotOrganizationSecretRepository",
   "dependabot.github.hfl.dev/DependabotSecret",
+  "enterprise.github.hfl.dev/EnterpriseActionsAllowedActions",
+  "enterprise.github.hfl.dev/EnterpriseActionsEnabledOrganizations",
   "enterprise.github.hfl.dev/EnterpriseActionsPermissions",
   "organization.github.hfl.dev/OrganizationCustomProperties",
   "organization.github.hfl.dev/OrganizationSettings"
